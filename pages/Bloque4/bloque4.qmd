@@ -1,0 +1,26 @@
+---
+title: "Bloque IV Comunicación"
+author: "Javier Ribal del Río"
+date: "2027-04-09"
+date-modified: today
+affiliation: "Hyperloop UPV"
+---
+
+El objetivo del bloque 4 es conectar nuestras aplicaciones React con un servidor, tal y como hacemos en el subsistema para mostrar la telemetría del vehículo.
+
+En este bloque se estudiará el protocolo HTTP y sus métodos, los WebSockets para la comunicación en tiempo real, los *hooks* personalizados y la representación de datos con Recharts. Todo ello se pondrá en práctica en el [Proyecto Final](../final.qmd).
+
+Este bloque se compone de 1 semana.
+
+## Contenido
+
+| Semana | Fecha      | Contenido  | Contenido de la clase                                                           | Tarea Clase | Material Extra | Tarea Extra |
+|--------|------------|------------|---------------------------------------------------------------------------------|-------------|----------------|-------------|
+| 12     | 09/04/2027 | Protocolos | HTTP (GET, POST, PUT, DELETE, HEAD), WebSockets, *hooks* personalizados y Recharts | -           | -              | -           |
+
+## Material
+
+- [MDN HTTP](https://developer.mozilla.org/es/docs/Web/HTTP): protocolo HTTP
+- [MDN WebSocket API](https://developer.mozilla.org/es/docs/Web/API/WebSockets_API): WebSockets en el navegador
+- [React: *hooks* personalizados](https://es.react.dev/learn/reusing-logic-with-custom-hooks): reutilizar lógica entre componentes
+- [Recharts](https://recharts.github.io/): gráficas en React

@@ -1,0 +1,32 @@
+---
+title: "Bloque III Interacción"
+author: "Javier Ribal del Río"
+date: "2027-02-05"
+date-modified: today
+affiliation: "Hyperloop UPV"
+---
+
+El objetivo del bloque 3 es dotar de interactividad a las páginas web. Partiremos de la manipulación directa del DOM con JavaScript y daremos el salto a React, la librería que utilizamos en el subsistema para construir interfaces.
+
+En este bloque se trabajará el árbol del DOM y sus eventos, la sintaxis JSX, los componentes y las *props*, el estado, los *controlled inputs*, los *hooks* `useState`, `useEffect` y `useContext`, la descarga de datos con `fetch` y la navegación con *React Router*.
+
+Este bloque se compone de 6 semanas y 3 tareas de clase.
+
+## Contenido
+
+| Semana | Fecha      | Contenido          | Contenido de la clase                                                        | Tarea Clase            | Material Extra                                          | Tarea Extra |
+|--------|------------|--------------------|------------------------------------------------------------------------------|------------------------|---------------------------------------------------------|-------------|
+| 6      | 05/02/2027 | DOM                | Árbol del DOM, selectores, eventos y modificación de elementos               | T6: Romancero Gitano I | CSS Flex y Grid                                         | -           |
+| 7      | 12/02/2027 | Sesión de Proyecto | Dudas, preguntas y recomendaciones sobre el proyecto                         | Proyecto Subsistema    | -                                                       | -           |
+| 8      | 19/02/2027 | React I            | Sintaxis JSX, componentes, *props*, eventos y creación de una app con Vite   | -                      | -                                                       | -           |
+| 9      | 26/02/2027 | React II           | Estado, `useState`, renderizado condicional y comunicación entre componentes | -                      | -                                                       | -           |
+| 10     | 05/03/2027 | React III          | *Controlled inputs*, `useEffect`, `fetch` y `async`/`await`                  | -                      | *Uncontrolled fields* y `useRef`, Entorno del navegador | -           |
+| 11     | 12/03/2027 | React IV           | Ecosistema npm, *React Router*, parámetros de URL y `useContext`             | T10: Quiz app!         | -                                                       | -           |
+
+## Material
+
+- [MDN DOM](https://developer.mozilla.org/es/docs/Web/API/Document_Object_Model): referencia del DOM
+- [React](https://es.react.dev/learn): documentación oficial en español
+- [Vite](https://vite.dev/guide/): creación de proyectos React
+- [React Router](https://reactrouter.com/): navegación en React
+- [PokéAPI](https://pokeapi.co/): API utilizada en los ejemplos

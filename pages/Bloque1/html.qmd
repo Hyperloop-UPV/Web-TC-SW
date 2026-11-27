@@ -2,20 +2,20 @@
 title: "HTML"
 subtitle: "Estructura HTML, etiquetas básicas y diseño web"
 author: "Javier Ribal del Río"
-date: "2025-11-28"
+date: "2026-12-04"
 date-modified: today
 affiliation: "Hyperloop UPV"
 
 format:
   html: default
-  revealjs: 
+  revealjs:
     history: false
     chalkboard: true
-    output-file: ehtml.html
+    output-file: html-reveal.html
     parallax-background-image: ../../img/fondo.png
-    parallax-background-size: "cover" 
+    parallax-background-size: "cover"
   pdf: default
-format-links: 
+format-links:
   - pdf
   - format: revealjs
     text: Presentación
@@ -32,8 +32,7 @@ format-links:
   - Tablas
   - Bloques `span` y `div`
   - Formularios
-- Reglas del diseño elementales
-
+- Primer *repo* de Git
 
 
 ::: {.content-visible when-format="revealjs"}
@@ -57,7 +56,7 @@ Una página web es un **documento digital accesible desde un navegador**, compue
 
 ### ¿Qué partes tiene una página web? (externas)
 
-![](../../img/S1-01.png)
+![](../../img/S1-01.png){fig-alt="Partes externas de una página web"}
 
 ::: {.content-visible when-format="revealjs"}
 
@@ -78,7 +77,7 @@ HTML es un lenguaje de marcas que permite definir la estructura y el contenido d
 
 :::
 
-### Estructura básica 
+### Estructura básica
 
 ```{.html code-line-numbers="|1|2,12|3,5|7,11|9"}
 <!DOCTYPE html>
@@ -90,12 +89,11 @@ HTML es un lenguaje de marcas que permite definir la estructura y el contenido d
 <body>
 
   <p>Clase 1 del TC</p>
-  
+
 </body>
 </html>
 
 ```
-
 
 
 ::: {.content-visible when-format="revealjs"}
@@ -105,13 +103,13 @@ HTML es un lenguaje de marcas que permite definir la estructura y el contenido d
 :::
 
 En el código aparecen varias **etiquetas HTML**, y cada una tiene una **etiqueta de apertura** y una **etiqueta de cierre** (por ejemplo, `<p>` y `</p>`).  
-Estas etiquetas delimitan y organizan el contenido del documento:  
-- `<head>` agrupa la información del documento,  
-- `<body>` contiene lo que verá el usuario,  
+Estas etiquetas delimitan y organizan el contenido del documento:
+
+- `<head>` agrupa la información del documento.
+- `<body>` contiene lo que verá el usuario.
 - `<p>` define un párrafo.
 
 La función de las etiquetas es indicar al navegador qué es cada parte del documento y cómo debe interpretarla.
-
 
 
 ::: {.content-visible when-format="revealjs"}
@@ -141,11 +139,10 @@ También se utiliza para almacenar los metadatos de la web, así como *scripts* 
 <body>
 
   <p>Clase 1 del TC</p>
-  
+
 </body>
 </html>
 ```
-
 
 
 ::: {.content-visible when-format="revealjs"}
@@ -157,11 +154,11 @@ También se utiliza para almacenar los metadatos de la web, así como *scripts* 
 
 ### Body
 
-Se corresponde con todo el contenido de la página dentro podemos utilizar multitud de etiquetas, acontinuación expondremos las más importantes.
+Se corresponde con todo el contenido de la página; dentro podemos utilizar multitud de etiquetas, a continuación expondremos las más importantes.
 
-Hasta el momento hemos trabajado únicamente con etiquietas invividuales, pero pronto veremos como podemos juntar varias etiquetas simples para obtener estructuras más complejas como tablas o formularios.
+Hasta el momento hemos trabajado únicamente con etiquetas individuales, pero pronto veremos cómo podemos juntar varias etiquetas simples para obtener estructuras más complejas como tablas o formularios.
 
-Todo el código mostrado a partir de ahora se asume que esta correctamente ubicado dentro de una etiqueta `body`
+Todo el código mostrado a partir de ahora se asume que está correctamente ubicado dentro de una etiqueta `body`.
 
 
 ::: {.content-visible when-format="revealjs"}
@@ -191,14 +188,14 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor i
 
 #### `<br>` *Break Line*
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation 
+Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation
 
 ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
 
 ```{.html}
 <p>
   Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation
-  <br></br>
+  <br>
   ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
 </p>
 
@@ -240,8 +237,8 @@ ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor i
 
 ```{.html}
 <ol>
-  <li>Recepción </li>
-  <li>Discruso del Rector</li>
+  <li>Recepción</li>
+  <li>Discurso del Rector</li>
   <li>Despedida</li>
 </ol>
 ```
@@ -271,7 +268,7 @@ ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor i
 
 #### `<div>` *Divisor*  y `<span>` *Span*
 
-Etiquetas contenedores, utilizadas para agrupar otras etiquetas, no presentan ningún efecto visible intrínsico, salvo que tras utilizar `<div>`  se produce un salto de línea. Por lo que utilizaremos `<div>` para agrupar grandes grupos de etiquetas y `<span>` para fragementos más pequeños
+Etiquetas contenedores, utilizadas para agrupar otras etiquetas, no presentan ningún efecto visible intrínseco, salvo que tras utilizar `<div>` se produce un salto de línea. Por lo que utilizaremos `<div>` para agrupar grandes grupos de etiquetas y `<span>` para fragmentos más pequeños.
 
 
 ::: {.content-visible when-format="revealjs"}
@@ -280,18 +277,18 @@ Etiquetas contenedores, utilizadas para agrupar otras etiquetas, no presentan ni
 
 :::
 
-##### `<div>` 
+##### `<div>`
 
 ```{.html}
 <div>
   <h2>Capítulo 2 </h2>
   <p>
-    Mio Cid Ruy Díaz por Burgos entró,<br></br>
-    en su conpaña sessaenta pendones.<br></br>
-    Exiénlo ver mugieres e varones,<br></br>
-    burgeses e burgesas por las finiestras son,<br></br>
-    plorando de los ojos, tanto avién el dolor,<br></br>
-    de las sus bocas todos dizían una razón:<br></br>
+    Mio Cid Ruy Díaz por Burgos entró,<br>
+    en su conpaña sessaenta pendones.<br>
+    Exiénlo ver mugieres e varones,<br>
+    burgeses e burgesas por las finiestras son,<br>
+    plorando de los ojos, tanto avién el dolor,<br>
+    de las sus bocas todos dizían una razón:<br>
     — ¡Dios, qué buen vassallo, si oviesse buen señor!—
   </p>
 </div>
@@ -331,12 +328,10 @@ Etiquetas contenedores, utilizadas para agrupar otras etiquetas, no presentan ni
 Etiqueta invisible
 
 
-
-
 ```{.html}
 <p>Etiqueta invisible</p>
 
-<!-- Soy un comenario -->
+<!-- Soy un comentario -->
 ```
 
 
@@ -345,7 +340,6 @@ Etiqueta invisible
 ---
 
 :::
-
 
 
 #### Tablas
@@ -394,7 +388,6 @@ Etiqueta invisible
 :::
 
 
-
 ```html
 <table>
   <thead>
@@ -441,16 +434,14 @@ Etiqueta invisible
 :::
 
 
-
-#### `<a>` Link
+#### `<a>` *Link*
 
 [HyperloopUPV](https://hyperloopupv.com/)
 
 ```html
-<!-- ¿Qué pasa con la URL -->
+<!-- ¿Qué pasa con la URL? -->
 <a>Hyperloop UPV</a>
 ```
-
 
 
 ::: {.content-visible when-format="revealjs"}
@@ -459,11 +450,11 @@ Etiqueta invisible
 
 :::
 
-##### Propiedades HTML
+##### Atributos HTML
 
-Las etiquetas o elementos html disponen de atributos que nos permiten modificar su comportamiento interno.
+Las etiquetas o elementos HTML disponen de atributos que nos permiten modificar su comportamiento interno.
 
-En el caso de las etiquetas `<a>` debemos de especificar en los atributos la referncia en cuestión
+En el caso de las etiquetas `<a>` debemos de especificar en los atributos la referencia en cuestión:
 
 ```html
   <a href="https://hyperloopupv.com/"> HyperloopUPV </a>
@@ -483,7 +474,7 @@ En el caso de las etiquetas `<a>` debemos de especificar en los atributos la ref
 
 
 ```html
-<img src="../pr.jpg" alt="Plaza con una fuente en el centro alrdedor casetas y fincas">
+<img src="../pr.jpg" alt="Plaza con una fuente en el centro alrededor casetas y fincas">
 ```
 
 ::: {.content-visible when-format="revealjs"}
@@ -509,7 +500,7 @@ Ampliamente utilizados en HTML, trabajan sobre la etiqueta `<input>` la cual tie
 <form>
 
   <label for="first-name">Nombre:</label>
-  <input type="text" name="first-name"/>
+  <input type="text" id="first-name" name="first-name"/>
 
 </form>
 
@@ -518,9 +509,9 @@ Ampliamente utilizados en HTML, trabajan sobre la etiqueta `<input>` la cual tie
 
   <label for="first-name">Nombre:</label>
 
-  <input type="text" name="first-name"/>
+  <input type="text" id="first-name" name="first-name"/>
 </form>
-``` 
+```
 
 ::: {.content-visible when-format="revealjs"}
 
@@ -533,12 +524,10 @@ Ampliamente utilizados en HTML, trabajan sobre la etiqueta `<input>` la cual tie
 
 <form>
 
-  <label for="first-name">Edad:</label>
-  <input type="number" name="first-name"/>
+  <label for="age">Edad:</label>
+  <input type="number" id="age" name="age"/>
 
 </form>
-
-
 
 
 ```html
@@ -546,9 +535,9 @@ Ampliamente utilizados en HTML, trabajan sobre la etiqueta `<input>` la cual tie
 
   <label for="age">Edad:</label>
 
-  <input type="number" name="age" />
+  <input type="number" id="age" name="age" />
 </form>
-``` 
+```
 
 
 ::: {.content-visible when-format="revealjs"}
@@ -563,35 +552,34 @@ Ampliamente utilizados en HTML, trabajan sobre la etiqueta `<input>` la cual tie
 
 <form>
 
-  <label for="sub">Subsistema: </label><br />
+  <label>Subsistema: </label><br />
   <input type="radio" name="sub" value="software" /> Software <br />
   <input type="radio" name="sub" value="firmware" /> Firmware <br />
 
 </form>
-
-
 
 
 ```html
 <form>
 
-  <label for="sub">Subsistema: </label><br />
+  <label>Subsistema: </label><br />
   <input type="radio" name="sub" value="software" /> Software <br />
   <input type="radio" name="sub" value="firmware" /> Firmware <br />
 
 </form>
-``` 
+```
 ::: {.content-visible when-format="revealjs"}
 
 ---
 
 :::
+
 ##### `<input type="submit">`
 
 <form>
 
   <label for="first-name">Nombre:</label>
-  <input type="text" name="first-name"/> <br />
+  <input type="text" id="first-name" name="first-name"/> <br />
 
   <input type="submit"/>
 
@@ -601,13 +589,13 @@ Ampliamente utilizados en HTML, trabajan sobre la etiqueta `<input>` la cual tie
 <form>
 
   <label for="first-name">Nombre:</label>
-  <input type="text" name="first-name"/>
+  <input type="text" id="first-name" name="first-name"/>
 
   <br/>
 
   <input type="submit"/>
 </form>
-``` 
+```
 
 
 ::: {.content-visible when-format="revealjs"}
@@ -642,28 +630,40 @@ Por ahora no los utilizaremos, pero es importante saber que existen
 2. Repository Name
 3. Description of the repo
 4. Visibility
-5. Add `README` 
+5. Add `README`
 6. Crear repositorio
 
+::: {.content-visible when-format="revealjs"}
+
 ---
+
+:::
 
 7. Desde la ventana del repositorio creado
 8. Code <> > Clone > HTTPS > *Copiar URL*
-9. Desde VScode
-10. Clonar repositorio (si no aparece  F1, paleta de comandos *Clonar Repositorio*)
+9. Desde VSCode
+10. Clonar repositorio (si no aparece, F1, paleta de comandos *Clonar Repositorio*)
 11. Pegar la *URL* del repo
 12. Presionar intro (equivalente a `git clone`)
 
+::: {.content-visible when-format="revealjs"}
+
 ---
 
+:::
+
 13. Realizar cambios
-14. Desde la barra derecha seleccionar menú de Git (3 nodos interconectados por dos aristas)
+14. Desde la barra lateral seleccionar el menú de Git (3 nodos interconectados por dos aristas)
 15. Agregar presionando el + los archivos a la *staging area* (equivalente a `git add <file>`)
 16. Escribir mensaje de *commit* y presionar botón de confirmación (equivalente a `git commit`)
 
+::: {.content-visible when-format="revealjs"}
+
 ---
 
-Una vez se hayan realizados todos los commits deseados presionar la rueda de sincronización en la barra de estado. Este último cambio es equivalente a ejecutar `git pull` y `git push`.
+:::
 
-`push` sube los cambios al repositorio remoto
-`pull` actualiza los cambios de repositorio remoto por el local
+Una vez se hayan realizado todos los *commits* deseados, presionar la rueda de sincronización en la barra de estado. Este último cambio es equivalente a ejecutar `git pull` y `git push`.
+
+- `push` sube los cambios al repositorio remoto.
+- `pull` descarga los cambios del repositorio remoto al local.

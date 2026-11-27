@@ -2,20 +2,20 @@
 title: "React IV"
 subtitle: "Ecosistema npm, *React Router*, `useContext`"
 author: "Javier Ribal del Río"
-date: "2026-03-06"
+date: "2027-03-12"
 date-modified: today
 affiliation: "Hyperloop UPV"
 
 format:
   html: default
-  revealjs: 
+  revealjs:
     history: false
     chalkboard: true
-    output-file: presentacion-reactIV.html
+    output-file: ReactIV-reveal.html
     parallax-background-image: ../../img/fondo.png
-    parallax-background-size: "cover" 
+    parallax-background-size: "cover"
   pdf: default
-format-links: 
+format-links:
   - pdf
   - format: revealjs
     text: Presentación
@@ -36,11 +36,11 @@ format-links:
 
 :::
 
-## Ecosistema Node
+## Ecosistema Node.js
 
 Hasta ahora hemos trabajado únicamente con **React y JavaScript**.
 
-Sin embargo, en el desarrollo real de aplicaciones es muy común utilizar **librerías externas**, para ello podemos recurrir `Node.JS`.
+Sin embargo, en el desarrollo real de aplicaciones es muy común utilizar **librerías externas**, para ello podemos recurrir a Node.js.
 
 React está diseñado para funcionar dentro de un **ecosistema de paquetes**.
 
@@ -57,7 +57,7 @@ Ejemplos habituales:
 - Axios → peticiones HTTP
 - Chart.js → gráficas
 - Zustand / Redux → gestión de estado
-- Librerías de UI: Tailwind, Bootstrap, Booswatch
+- Librerías de UI: Tailwind, Bootstrap, Bootswatch
 
 ::: {.content-visible when-format="revealjs"}
 
@@ -67,7 +67,7 @@ Ejemplos habituales:
 
 ## npm
 
-npm (**Node Package Manager**) es el sistema que permite instalar y gestionar librerías de JavaScript. Como su nombre indica, está desarrollado por Node.JS
+npm (**Node Package Manager**) es el sistema que permite instalar y gestionar librerías de JavaScript. Como su nombre indica, es el gestor de paquetes de Node.js y se instala junto con él.
 
 Cada proyecto tiene un archivo:
 
@@ -88,8 +88,8 @@ Ejemplo:
 ```json
 {
   "dependencies": {
-    "react": "^18.0.0",
-    "react-router-dom": "^6.0.0"
+    "react": "^19.0.0",
+    "react-router-dom": "^7.0.0"
   }
 }
 ```
@@ -111,7 +111,7 @@ npm install react-router-dom
 Esto hace tres cosas:
 
 1. Descarga el paquete
-2. Lo guarda en `node_modules` (capreta donde se guardan las librerías externas)
+2. Lo guarda en `node_modules` (carpeta donde se guardan las librerías externas)
 3. Añade la dependencia en `package.json`
 
 ::: {.content-visible when-format="revealjs"}
@@ -141,11 +141,11 @@ Para gestionar esto utilizamos **React Router**.
 
 :::
 
-El usuario percibirá que el sitio web está divido en diferentes subpáginas
+El usuario percibirá que el sitio web está dividido en diferentes subpáginas:
 
 - `/`
-- `pokemons`
-- `pokemons/pikachu`
+- `/pokemons`
+- `/pokemons/pikachu`
 
 ::: {.content-visible when-format="revealjs"}
 
@@ -162,22 +162,15 @@ Los elementos fundamentales son:
 - `Route`
 - `Link`
 
-Ejemplo básico:
-
 ::: {.content-visible when-format="revealjs"}
 
 ---
 
 :::
 
+Ejemplo básico:
 
-
-
-
-
-
-
-```jsx {.html code-line-numbers="|5,15|7,13|9,11,|9|11"}
+```{.jsx code-line-numbers="|5,15|7,13|9,11|9|11"}
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 function App() {
@@ -244,7 +237,7 @@ import { Link } from "react-router-dom";
 
 <Link to="/">Inicio</Link>
 
-<Link to="/pokemon">Pokemon</Link>
+<Link to="/pokemons">Pokemons</Link>
 ```
 
 A diferencia de `<a>`:
@@ -265,14 +258,14 @@ Podemos crear rutas dinámicas.
 Ejemplo:
 
 ```
-/pokemon/25
-/pokemon/7
+/pokemons/25
+/pokemons/7
 ```
 
 Definición de la ruta:
 
 ```jsx
-<Route path="/pokemon/:id" element={<PokemonDetail />} />
+<Route path="/pokemons/:id" element={<PokemonDetail />} />
 ```
 
 ::: {.content-visible when-format="revealjs"}
@@ -281,7 +274,7 @@ Definición de la ruta:
 
 :::
 
-#### useParams
+#### `useParams`
 
 Para acceder al parámetro utilizamos el hook `useParams` de *React Router*.
 
@@ -447,9 +440,3 @@ function Profile() {
 
 }
 ```
-
-::: {.content-visible when-format="revealjs"}
-
----
-
-:::

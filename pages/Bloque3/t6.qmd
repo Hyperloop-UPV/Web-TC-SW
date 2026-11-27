@@ -1,7 +1,7 @@
 ---
 title: "T6: Romancero Gitano I"
 author: "Javier Ribal del Río"
-date: "2025-12-19"
+date: "2027-02-05"
 date-modified: today
 affiliation: "Hyperloop UPV"
 ---
@@ -12,7 +12,6 @@ El objetivo de esta tarea es aplicar los conceptos básicos de HTML, CSS y JavaS
 
 
 [Resultado esperado](romancero_gitano_web_interactiva.html)
-
 
 
 ## Estructura HTML
@@ -41,10 +40,10 @@ En JavaScript se debe definir un **array de objetos**, donde cada objeto represe
 
 El cambio de poema debe hacerse recorriendo este array de forma cíclica (cola circular) mediante el botón.
 
-[Descargar poemas](poemas.js) (click derecho guardar enlace como)
+[Descargar poemas](poemas.js) (click derecho, guardar enlace como)
 
 
-###  Manipulación del DOM
+### Manipulación del DOM
 
 El comportamiento de la página debe implementarse **exclusivamente con DOM nativo**, cumpliendo lo siguiente:
 
@@ -67,13 +66,14 @@ Lorca utiliza las metáforas y la alegoría como elemento principal sobre el que
 El color no se utiliza aquí solo como elemento decorativo, sino como un recurso semántico: cada color representa un símbolo literario presente en el poema.
 
 Desde el punto de vista técnico:
+
 - Los **colores de fondo y de texto** deben definirse en **clases CSS**.
 - JavaScript no decide colores, únicamente decide qué clase aplicar según el contenido del poema.
 
 
 ### Palabras clave y colores asociados
 
-Se debe detectar el texto del poema las siguientes **palabras clave** y aplicar el **color de fondo correspondiente**:
+Se deben detectar en el texto del poema las siguientes **palabras clave** y aplicar el **color de fondo correspondiente**:
 
 - **guardia civil** → fondo **verde militar**
 - **sangre** → fondo **granate oscuro**
@@ -85,7 +85,6 @@ El color del texto debe elegirse siempre de forma que exista **contraste suficie
 Si el poema contiene varias palabras clave, solo debe aplicarse **un único estilo**, siguiendo un orden de prioridad definido previamente.
 
 Si el poema no contiene ninguna de estas palabras, se aplicará un **estilo por defecto** con colores aleatorios.
-
 
 
 ## Extra opcional: símbolo *aurora* 🌈
@@ -153,6 +152,7 @@ body {
 ```
 
 Gracias a esta transición:
+
 - Cuando JavaScript cambia una clase o un color,
 - el navegador interpola automáticamente entre el color anterior y el nuevo.
 
@@ -161,11 +161,10 @@ No es necesario programar animaciones en JavaScript: **CSS se encarga de todo el
 
 ### Búsqueda de una palabra
 
-Para buscar si determinada palabra determinada se debe utilizar la función `includes` de la clase string
+Para buscar si aparece una palabra determinada se debe utilizar el método `includes` de los strings:
 
 ```js
-
-texto = "hoy nieva";
+const texto = "hoy nieva";
 
 texto.includes("nieva");    //TRUE
 texto.includes("llueve");   //FALSE
@@ -174,13 +173,13 @@ texto.includes("llueve");   //FALSE
 
 ### Generación del color aleatorio
 
-Para la generacióndel color aleatorio de puede utilizar la siguiente función 
+Para la generación del color aleatorio se puede utilizar la siguiente función:
 
 ```js
-const randomColor = () => '#' + Math.floor(Math.random() * 16777215).toString(16);
+const randomColor = () => '#' + Math.floor(Math.random() * 16777215).toString(16).padStart(6, '0');
 ```
 
-### Conteo versos y estrofas
+### Conteo de versos y estrofas
 
 El recuento de versos y estrofas debe hacerse **a partir del texto del poema**, no con valores escritos a mano. A continuación se dan algunas **pistas técnicas** para abordar este problema.
 
@@ -189,6 +188,7 @@ El recuento de versos y estrofas debe hacerse **a partir del texto del poema**, 
 Un verso puede considerarse, a efectos prácticos en esta tarea, como **una línea de texto no vacía**.
 
 Una estrategia habitual consiste en:
+
 - Separar el texto por saltos de línea.
 - Eliminar las líneas vacías o formadas solo por espacios.
 - Contar cuántas líneas válidas quedan.
@@ -209,6 +209,7 @@ Este enfoque es suficiente para la mayoría de los poemas del *Romancero gitano*
 Una estrofa puede entenderse como un **bloque de versos separado de otros bloques por una línea en blanco**.
 
 Una posible estrategia es:
+
 - Separar el texto usando dos (o más) saltos de línea consecutivos.
 - Eliminar bloques vacíos.
 - Contar los bloques resultantes.
@@ -223,20 +224,19 @@ const estrofas = texto
 ```
 
 
-
 **Entrega:** un único archivo HTML funcional.
 
 ## Recomendaciones para afrontar la tarea
 
-Al enfrentarnos a un proyecto de cierta complejitud, el como afrontarlo resulta de cricial para el desarollo del mismo por ello a a continuación dejo un esquema de implementación modular.  Sería mejor no utilizarlo, pero puede ser un buen punto de partida si no se sabe como empezar la app, no es el único proceso de implementación válido ni es más correcto que cualquier otro
+Al enfrentarnos a un proyecto de cierta complejidad, el cómo afrontarlo resulta crucial para su desarrollo, por ello a continuación dejo un esquema de implementación modular. Sería mejor no utilizarlo, pero puede ser un buen punto de partida si no se sabe cómo empezar la app; no es el único proceso de implementación válido ni es más correcto que cualquier otro.
 
-1. Estructura de HTML básica contadores de versos y estrofas *placeholders* de poema y título y botón
+1. Estructura HTML básica: contadores de versos y estrofas, *placeholders* de poema y título, y botón
 2. Formateo CSS parte estática: centrado, tamaño (todo lo que no sea color)
 3. Definir clases con colores predeterminados
 4. Lógica interna con JS
-  - Buscar palabra
-  - Contar estrofas
-  - Conteo versos
-  - Selección de clase 
-  - Generar color aleatorio si procede
+   - Buscar palabra
+   - Contar estrofas
+   - Contar versos
+   - Selección de clase
+   - Generar color aleatorio si procede
 5. Integración con DOM

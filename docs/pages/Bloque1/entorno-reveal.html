@@ -6,11 +6,11 @@
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="../../site_libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.8.27">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.9.38">
 
   <meta name="author" content="Javier Ribal del Río">
-  <meta name="dcterms.date" content="2025-10-11">
+  <meta name="dcterms.date" content="2026-11-27">
   <title>Training Center SW – Preparación del entorno de trabajo</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -18,6 +18,9 @@
   <link rel="stylesheet" href="../../site_libs/revealjs/dist/reset.css">
   <link rel="stylesheet" href="../../site_libs/revealjs/dist/reveal.css">
   <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
     code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
     div.columns{display: flex; gap: min(4vw, 1.5em);}
@@ -30,7 +33,7 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="../../site_libs/revealjs/dist/theme/quarto-534cd8e3a96973385dffff3f4709048d.css">
+  <link rel="stylesheet" href="../../site_libs/revealjs/dist/theme/quarto-2740581606dc327e82f18f789b69d8a0.css">
   <link href="../../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="../../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -131,7 +134,7 @@
 
 <section id="title-slide" class="quarto-title-block center">
   <h1 class="title">Preparación del entorno de trabajo</h1>
-  <p class="subtitle">Instalación del VSCode, Extensión LiveServer, NodeJS, Git y GitHub</p>
+  <p class="subtitle">Instalación del VSCode, Extensión LiveServer, Node.js, Git y GitHub</p>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
@@ -141,7 +144,7 @@ Javier Ribal del Río
 </div>
 </div>
 
-  <p class="date">2025-10-11</p>
+  <p class="date">2026-11-27</p>
 </section>
 <section class="slide level2">
 
@@ -150,14 +153,14 @@ Javier Ribal del Río
 <li>Concepto de IDE</li>
 <li>Instalación del <strong>Visual Studio Code</strong> (VSCode)</li>
 <li>Configuración del VSCode, extensión LiveServer</li>
-<li>Instalación de NodeJS y <code>npm</code></li>
+<li>Instalación de Node.js y <code>npm</code></li>
 <li>Introducción a Git y GitHub</li>
 </ul>
 </section>
 <section id="ide" class="slide level2">
 <h2>IDE</h2>
 <h3 id="qué-es-una-ide">¿Qué es una IDE?</h3>
-<p>Las Integrated development environment (IDE) son aplicaciones diseñadas para facilitar la programación a los programadores.</p>
+<p>Las <em>Integrated Development Environment</em> (IDE) son aplicaciones diseñadas para facilitar la programación a los programadores.</p>
 <p>Aunque no hay una lista de características propias de las IDE, suelen tener características comunes, por ejemplo:</p>
 <ul>
 <li><em>Debugger</em> integrado en la interfaz</li>
@@ -177,19 +180,19 @@ Javier Ribal del Río
 <section class="slide level2">
 
 <h3 id="qué-ide-utilizaremos-nosotros">¿Qué IDE utilizaremos nosotros?</h3>
-<p>Principalmente trabajaremos con VSCode una IDE de proposito general que configuraremos para el desarrollo frontend</p>
+<p>Principalmente trabajaremos con VSCode, una IDE de propósito general que configuraremos para el desarrollo frontend.</p>
 </section>
 <section class="slide level2">
 
-<h4 id="instalación-de-vscode">Instalación de VScode</h4>
+<h4 id="instalación-de-vscode">Instalación de VSCode</h4>
 
-<img data-src="../../img/S0-01.png" class="r-stretch"><p><a href="https://code.visualstudio.com/download">Enlace</a></p>
+<img data-src="../../img/S0-01.png" alt="Página de descarga de Visual Studio Code" class="r-stretch"><p><a href="https://code.visualstudio.com/download">Enlace</a></p>
 </section>
 <section class="slide level2">
 
 <h4 id="familiarizarse-con-vscode">Familiarizarse con VSCode</h4>
 
-<img data-src="../../img/S0-02.png" class="r-stretch"></section>
+<img data-src="../../img/S0-02.png" alt="Interfaz de VSCode: barra lateral y área de edición" class="r-stretch"></section>
 <section class="slide level2">
 
 <p><strong>Barra lateral:</strong></p>
@@ -205,31 +208,34 @@ Javier Ribal del Río
 <section class="slide level2">
 
 <h3 id="extensiones">Extensiones</h3>
-<p>Las extensiones son aplicaciones software desarolladas por empresas o por particulares para modificar o agregar una nueva funcionalidad a las IDE. Pueden ir desde pequeñas modificaciones del tema o de la UI, o incorporar nuevas funcionalidades como la interacción con bases de datos.</p>
+<p>Las extensiones son aplicaciones software desarrolladas por empresas o por particulares para modificar o agregar una nueva funcionalidad a las IDE. Pueden ir desde pequeñas modificaciones del tema o de la UI, o incorporar nuevas funcionalidades como la interacción con bases de datos.</p>
 </section>
 <section class="slide level2">
 
 <h4 id="liveserver">LiveServer</h4>
-<p>Nosotros para el transcurso del curso utilizaremos la extensión Liveserver que nos permitirá desplegar comodamente un pequeño servidor para la programación con HTML (Ahondaremos más la próxima semana)</p>
+<p>Nosotros para el transcurso del curso utilizaremos la extensión LiveServer que nos permitirá desplegar cómodamente un pequeño servidor para la programación con HTML (ahondaremos más la próxima semana).</p>
 </section>
 <section class="slide level2">
 
 <h5 id="instalación-de-liveserver">Instalación de LiveServer</h5>
 
-<img data-src="../../img/S0-03.png" class="r-stretch"></section>
+<img data-src="../../img/S0-03.png" alt="Instalación de la extensión LiveServer desde el menú de extensiones" class="r-stretch"></section>
+<section class="slide level2">
+
+</section>
 <section id="node.js-y-npm" class="slide level2">
-<h2>Node.JS y NPM</h2>
-<h3 id="qué-es-node-js">¿Qué es node JS?</h3>
+<h2>Node.js y npm</h2>
+<h3 id="qué-es-node.js">¿Qué es Node.js?</h3>
 <p><strong>Node.js</strong> es un <strong>entorno de ejecución de JavaScript</strong> basado en el motor V8 de Google Chrome.<br>
 Permite ejecutar código JavaScript directamente en el sistema operativo, sin depender de un navegador.<br>
 De este modo, el mismo lenguaje puede usarse tanto en el frontend como en el backend.</p>
 </section>
 <section class="slide level2">
 
-<h3 id="qué-es-npm">¿Qué es NPM?</h3>
-<p><strong>NPM (Node Package Manager)</strong> es el gestor de paquetes de Node.js.<br>
+<h3 id="qué-es-npm">¿Qué es npm?</h3>
+<p><strong>npm (Node Package Manager)</strong> es el gestor de paquetes de Node.js.<br>
 Facilita la instalación, actualización y gestión de librerías que amplían las funcionalidades de los proyectos.</p>
-<p>Descarga node y npm <a href="https://nodejs.org">nodejs.org</a></p>
+<p>Descarga Node.js y npm: <a href="https://nodejs.org">nodejs.org</a></p>
 </section>
 <section id="git-y-github" class="slide level2">
 <h2>Git y GitHub</h2>
@@ -243,23 +249,23 @@ Facilita la instalación, actualización y gestión de librerías que amplían l
 </section>
 <section class="slide level2">
 
-<h3 id="git-frente-github">Git frente GitHub</h3>
+<h3 id="git-frente-a-github">Git frente a GitHub</h3>
 <ul>
-<li><p>Git es la herramienta de control de versiones.(Software Libre, Linux Fundation)</p></li>
-<li><p>GitHub es la plataforma online donde se alojan los repositorios y se facilita el trabajo en equipo. (Coporativa Microsoft)</p></li>
+<li><p>Git es la herramienta de control de versiones (software libre, creado por Linus Torvalds).</p></li>
+<li><p>GitHub es la plataforma online donde se alojan los repositorios y se facilita el trabajo en equipo (propiedad de Microsoft).</p></li>
 </ul>
 </section>
 <section class="slide level2">
 
 <h3 id="uso-de-git-y-github">Uso de Git y GitHub</h3>
-<p>En Hyperloop UPV, tanto en los subsistemas de Software y Firmware utilizamos GitHub como herramienta de gestión de código.</p>
-<p>Nosotros en el TC, también trataremos de facilitarnos con esta herramienta</p>
+<p>En Hyperloop UPV, tanto en el subsistema de Software como en el de Firmware utilizamos GitHub como herramienta de gestión de código.</p>
+<p>Nosotros en el TC también trataremos de familiarizarnos con esta herramienta.</p>
 </section>
 <section class="slide level2">
 
 <h3 id="instalación-de-git-y-cuenta-de-github">Instalación de Git y Cuenta de GitHub</h3>
 <ul>
-<li><a href="git-scm.com/install/">Instalación de Git</a></li>
+<li><a href="https://git-scm.com/downloads">Instalación de Git</a></li>
 <li><a href="https://github.com/">Cuenta de GitHub</a></li>
 </ul>
 </section>
@@ -267,14 +273,14 @@ Facilita la instalación, actualización y gestión de librerías que amplían l
 
 <h3 id="diagrama-de-trabajo-de-git">Diagrama de trabajo de Git</h3>
 
-<img data-src="../../img/mapa-git.png" class="r-stretch"></section>
+<img data-src="../../img/mapa-git.png" alt="Diagrama del flujo de trabajo de Git" class="r-stretch"></section>
 <section class="slide level2">
 
-<h4 id="git-en-vscode">Git en VScode</h4>
+<h4 id="git-en-vscode">Git en VSCode</h4>
 
 
 
-<img data-src="../../img/S0-04.png" class="r-stretch"></section>
+<img data-src="../../img/S0-04.png" alt="Menú de Git en VSCode" class="r-stretch"></section>
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">

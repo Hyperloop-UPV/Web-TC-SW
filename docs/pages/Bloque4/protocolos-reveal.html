@@ -6,18 +6,21 @@
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="../../site_libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.8.27">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.9.38">
 
   <meta name="author" content="Javier Ribal del Río">
-  <meta name="dcterms.date" content="2026-03-06">
-  <title>Training Center SW – React IV</title>
+  <meta name="dcterms.date" content="2027-04-09">
+  <title>Training Center SW – Protocolos de Comunicación</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
   <link rel="stylesheet" href="../../site_libs/revealjs/dist/reset.css">
   <link rel="stylesheet" href="../../site_libs/revealjs/dist/reveal.css">
   <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
     code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
     div.columns{display: flex; gap: min(4vw, 1.5em);}
@@ -96,7 +99,7 @@
     code span.vs { color: #20794d; } /* VerbatimString */
     code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
   </style>
-  <link rel="stylesheet" href="../../site_libs/revealjs/dist/theme/quarto-534cd8e3a96973385dffff3f4709048d.css">
+  <link rel="stylesheet" href="../../site_libs/revealjs/dist/theme/quarto-2740581606dc327e82f18f789b69d8a0.css">
   <link href="../../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="../../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -196,8 +199,8 @@
     <div class="slides">
 
 <section id="title-slide" class="quarto-title-block center">
-  <h1 class="title">React IV</h1>
-  <p class="subtitle">Ecosistema npm, <em>React Router</em>, <code>useContext</code></p>
+  <h1 class="title">Protocolos de Comunicación</h1>
+  <p class="subtitle">HTTP, WebSockets, Hooks personalizados y Recharts</p>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
@@ -207,279 +210,367 @@ Javier Ribal del Río
 </div>
 </div>
 
-  <p class="date">2026-03-06</p>
+  <p class="date">2027-04-09</p>
 </section>
 <section class="slide level2">
 
 <p><strong>Contenido</strong></p>
 <ul>
-<li>Ecosistema React y paquetes npm</li>
-<li>Librerías externas</li>
-<li>React Router</li>
-<li>Parámetros de URL</li>
-<li><code>useContext</code></li>
+<li>HTTP básico para desarrollo web</li>
+<li>Métodos GET, POST, PUT, DELETE, HEAD</li>
+<li>WebSockets</li>
+<li>Hook personalizado para conexión en tiempo real</li>
+<li>Gráficas con Recharts</li>
 </ul>
 </section>
-<section id="ecosistema-node" class="slide level2">
-<h2>Ecosistema Node</h2>
-<p>Hasta ahora hemos trabajado únicamente con <strong>React y JavaScript</strong>.</p>
-<p>Sin embargo, en el desarrollo real de aplicaciones es muy común utilizar <strong>librerías externas</strong>, para ello podemos recurrir <code>Node.JS</code>.</p>
-<p>React está diseñado para funcionar dentro de un <strong>ecosistema de paquetes</strong>.</p>
+<section id="http" class="slide level2">
+<h2>HTTP</h2>
+<h3 id="qué-es-http">¿Qué es HTTP?</h3>
+<p>HTTP (<em>HyperText Transfer Protocol</em>) es el protocolo fundamental de la web.</p>
+<p>Define cómo:</p>
+<ul>
+<li>El cliente (navegador o app)</li>
+<li>Solicita recursos</li>
+<li>A un servidor</li>
+</ul>
 </section>
 <section class="slide level2">
 
-<p>Ejemplos habituales:</p>
-<ul>
-<li>React Router → navegación</li>
-<li>Axios → peticiones HTTP</li>
-<li>Chart.js → gráficas</li>
-<li>Zustand / Redux → gestión de estado</li>
-<li>Librerías de UI: Tailwind, Bootstrap, Booswatch</li>
-</ul>
+<p>Modelo conceptual:</p>
+<pre><code>Cliente → Solicitud HTTP → Servidor
+Cliente ← Respuesta HTTP ← Servidor</code></pre>
+<p>HTTP es <strong>sin estado (stateless)</strong>.</p>
+<p>Cada petición es independiente.</p>
 </section>
-<section id="npm" class="slide level2">
-<h2>npm</h2>
-<p>npm (<strong>Node Package Manager</strong>) es el sistema que permite instalar y gestionar librerías de JavaScript. Como su nombre indica, está desarrollado por Node.JS</p>
-<p>Cada proyecto tiene un archivo:</p>
-<pre><code>package.json</code></pre>
-<p>En este archivo se registran las <strong>dependencias del proyecto</strong>.</p>
+<section class="slide level2">
+
+<h3 id="componentes-de-una-petición">Componentes de una petición</h3>
+<p>Una petición HTTP contiene:</p>
+<ul>
+<li>Método</li>
+<li>URL</li>
+<li>Cabeceras (<em>headers</em>)</li>
+<li>Cuerpo (<em>body</em>, opcional)</li>
+</ul>
+<p>Ejemplo conceptual:</p>
+<pre><code>GET /users HTTP/1.1
+Host: api.example.com
+Authorization: Bearer token</code></pre>
+</section>
+<section class="slide level2">
+
+<h3 id="métodos-http-principales">Métodos HTTP principales</h3>
+<h4 id="get">GET</h4>
+<ul>
+<li>Solicita datos</li>
+<li>No modifica el servidor</li>
+<li>Debe ser idempotente</li>
+</ul>
+<p>Ejemplo:</p>
+<pre><code>GET /users</code></pre>
+</section>
+<section class="slide level2">
+
+<p>Uso típico en React:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource js number-lines code-with-copy"><code class="sourceCode javascript"><span id="cb4-1"><a></a><span class="fu">fetch</span>(<span class="st">"/api/users"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section class="slide level2">
+
+<h4 id="post">POST</h4>
+<ul>
+<li>Envía datos al servidor</li>
+<li>Crea recursos nuevos</li>
+<li>Tiene cuerpo</li>
+</ul>
 </section>
 <section class="slide level2">
 
 <p>Ejemplo:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource json number-lines code-with-copy"><code class="sourceCode json"><span id="cb2-1"><a></a><span class="fu">{</span></span>
-<span id="cb2-2"><a></a>  <span class="dt">"dependencies"</span><span class="fu">:</span> <span class="fu">{</span></span>
-<span id="cb2-3"><a></a>    <span class="dt">"react"</span><span class="fu">:</span> <span class="st">"^18.0.0"</span><span class="fu">,</span></span>
-<span id="cb2-4"><a></a>    <span class="dt">"react-router-dom"</span><span class="fu">:</span> <span class="st">"^6.0.0"</span></span>
-<span id="cb2-5"><a></a>  <span class="fu">}</span></span>
-<span id="cb2-6"><a></a><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource js number-lines code-with-copy"><code class="sourceCode javascript"><span id="cb5-1"><a></a><span class="fu">fetch</span>(<span class="st">"/api/users"</span><span class="op">,</span> {</span>
+<span id="cb5-2"><a></a>  <span class="dt">method</span><span class="op">:</span> <span class="st">"POST"</span><span class="op">,</span></span>
+<span id="cb5-3"><a></a>  <span class="dt">body</span><span class="op">:</span> <span class="bu">JSON</span><span class="op">.</span><span class="fu">stringify</span>({ <span class="dt">name</span><span class="op">:</span> <span class="st">"Ana"</span> })<span class="op">,</span></span>
+<span id="cb5-4"><a></a>  <span class="dt">headers</span><span class="op">:</span> { <span class="st">"Content-Type"</span><span class="op">:</span> <span class="st">"application/json"</span> }</span>
+<span id="cb5-5"><a></a>})<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section class="slide level2">
 
-<h3 id="instalación-de-paquetes">Instalación de paquetes</h3>
-<p>Las librerías se instalan desde la terminal.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a></a><span class="ex">npm</span> install react-router-dom</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Esto hace tres cosas:</p>
-<ol type="1">
-<li>Descarga el paquete</li>
-<li>Lo guarda en <code>node_modules</code> (capreta donde se guardan las librerías externas)</li>
-<li>Añade la dependencia en <code>package.json</code></li>
-</ol>
-</section>
-<section id="react-router" class="slide level2">
-<h2>React Router</h2>
-<p>En una aplicación web tradicional cada enlace carga <strong>una página nueva</strong>.</p>
-<p>En React normalmente trabajamos con <strong>Single Page Applications (SPA)</strong>.</p>
-<p>En una SPA:</p>
+<h4 id="put">PUT</h4>
 <ul>
-<li>el navegador no recarga la página</li>
-<li>React cambia los componentes que se muestran</li>
+<li>Actualiza completamente un recurso existente</li>
+<li>Idempotente</li>
 </ul>
-<p>Para gestionar esto utilizamos <strong>React Router</strong>.</p>
-<p><em>Realmente es la misma página, solo que el usuario lo percibe como distintas páginas</em></p>
+<pre><code>PUT /users/3</code></pre>
 </section>
 <section class="slide level2">
 
-<p>El usuario percibirá que el sitio web está divido en diferentes subpáginas</p>
+<h4 id="delete">DELETE</h4>
 <ul>
-<li><code>/</code></li>
-<li><code>pokemons</code></li>
-<li><code>pokemons/pikachu</code></li>
+<li>Elimina un recurso</li>
+</ul>
+<pre><code>DELETE /users/3</code></pre>
+</section>
+<section class="slide level2">
+
+<h4 id="head">HEAD</h4>
+<ul>
+<li>Igual que GET</li>
+<li>No devuelve cuerpo</li>
+<li>Solo cabeceras</li>
+</ul>
+<p>Se utiliza para:</p>
+<ul>
+<li>Comprobar existencia</li>
+<li>Tamaño</li>
+<li>Metadatos</li>
 </ul>
 </section>
-<section class="slide level2">
-
-<h3 id="componentes-principales-de-react-router">Componentes principales de React Router</h3>
-<p>Los elementos fundamentales son:</p>
+<section id="http-vs-comunicación-en-tiempo-real" class="slide level2">
+<h2>HTTP vs Comunicación en tiempo real</h2>
+<p>HTTP funciona bajo el modelo:</p>
+<blockquote>
+<p>Petición → Respuesta → Fin</p>
+</blockquote>
+<p>Si queremos datos continuamente:</p>
 <ul>
-<li><code>BrowserRouter</code></li>
-<li><code>Routes</code></li>
-<li><code>Route</code></li>
-<li><code>Link</code></li>
+<li>Debemos repetir peticiones</li>
+<li>Introduce latencia</li>
+<li>Ineficiente</li>
 </ul>
-<p>Ejemplo básico:</p>
+<p>Solución: <strong>WebSockets</strong></p>
 </section>
-<section class="slide level2">
-
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" data-code-line-numbers="|5,15|7,13|9,11,|9|11"><pre class="sourceCode numberSource jsx html number-lines code-with-copy"><code class="sourceCode javascriptreact"><span id="cb4-1"><a></a><span class="im">import</span> { BrowserRouter<span class="op">,</span> Routes<span class="op">,</span> Route } <span class="im">from</span> <span class="st">"react-router-dom"</span><span class="op">;</span></span>
-<span id="cb4-2"><a></a></span>
-<span id="cb4-3"><a></a><span class="kw">function</span> <span class="fu">App</span>() {</span>
-<span id="cb4-4"><a></a>  <span class="cf">return</span> (</span>
-<span id="cb4-5"><a></a>    <span class="fu">&lt;BrowserRouter&gt;</span></span>
-<span id="cb4-6"><a></a></span>
-<span id="cb4-7"><a></a>      <span class="fu">&lt;Routes&gt;</span></span>
-<span id="cb4-8"><a></a></span>
-<span id="cb4-9"><a></a>        <span class="fu">&lt;Route</span> <span class="ot">path</span><span class="op">=</span><span class="st">"/"</span> <span class="ot">element</span><span class="op">=</span><span class="va">{</span><span class="fu">&lt;Home</span> <span class="fu">/&gt;</span><span class="va">}</span> <span class="fu">/&gt;</span></span>
-<span id="cb4-10"><a></a></span>
-<span id="cb4-11"><a></a>        <span class="fu">&lt;Route</span> <span class="ot">path</span><span class="op">=</span><span class="st">"/pokemons"</span> <span class="ot">element</span><span class="op">=</span><span class="va">{</span><span class="fu">&lt;PokemonList</span> <span class="fu">/&gt;</span><span class="va">}</span> <span class="fu">/&gt;</span></span>
-<span id="cb4-12"><a></a></span>
-<span id="cb4-13"><a></a>      <span class="fu">&lt;/Routes&gt;</span></span>
-<span id="cb4-14"><a></a></span>
-<span id="cb4-15"><a></a>    <span class="fu">&lt;/BrowserRouter&gt;</span></span>
-<span id="cb4-16"><a></a>  )<span class="op">;</span></span>
-<span id="cb4-17"><a></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</section>
-<section class="slide level2">
-
-<p><strong>Elementos del código</strong></p>
+<section id="websockets" class="slide level2">
+<h2>WebSockets</h2>
+<p>WebSockets permiten comunicación bidireccional persistente.</p>
+<p>Características:</p>
 <ul>
-<li><strong><code>BrowserRouter</code></strong><br>
-Es el componente que activa el sistema de navegación de React Router. Utiliza la API de historial del navegador para cambiar la URL sin recargar la página.</li>
-<li><strong><code>Routes</code></strong><br>
-Es el contenedor donde se definen todas las rutas de la aplicación. React Router examina las rutas dentro de este componente para decidir qué componente mostrar.</li>
-<li><strong><code>Route</code></strong><br>
-Define una ruta concreta de la aplicación.</li>
+<li>Conexión permanente</li>
+<li>Cliente y servidor pueden enviar datos</li>
+<li>Baja latencia</li>
+<li>Ideal para tiempo real</li>
 </ul>
 </section>
 <section class="slide level2">
 
+<p>Ejemplos:</p>
 <ul>
-<li><strong><code>path</code></strong><br>
-Indica la URL que activa la ruta.<br>
-Ejemplo: <code>/</code> corresponde a la página principal.</li>
-<li><strong><code>element</code></strong><br>
-Es el componente de React que se renderiza cuando la URL coincide con el <code>path</code>.</li>
-<li><strong><code>&lt;Home /&gt;</code></strong><br>
-Componente que se muestra cuando el usuario accede a la ruta <code>/</code>.</li>
-<li><strong><code>&lt;PokemonList /&gt;</code></strong><br>
-Componente que se muestra cuando el usuario accede a la ruta <code>/pokemons</code>.</li>
+<li>Chats</li>
+<li>Juegos online</li>
+<li>Telemetría</li>
+<li>Trading</li>
+<li>Sistemas IoT</li>
 </ul>
 </section>
 <section class="slide level2">
 
-<h3 id="navegación">Navegación</h3>
-<p>Para navegar entre páginas utilizamos el componente <code>Link</code>.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource jsx number-lines code-with-copy"><code class="sourceCode javascriptreact"><span id="cb5-1"><a></a><span class="im">import</span> { Link } <span class="im">from</span> <span class="st">"react-router-dom"</span><span class="op">;</span></span>
-<span id="cb5-2"><a></a></span>
-<span id="cb5-3"><a></a><span class="fu">&lt;Link</span> <span class="ot">to</span><span class="op">=</span><span class="st">"/"</span><span class="fu">&gt;</span>Inicio<span class="fu">&lt;/Link&gt;</span></span>
-<span id="cb5-4"><a></a></span>
-<span id="cb5-5"><a></a><span class="fu">&lt;Link</span> <span class="ot">to</span><span class="op">=</span><span class="st">"/pokemon"</span><span class="fu">&gt;</span>Pokemon<span class="fu">&lt;/Link&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>A diferencia de <code>&lt;a&gt;</code>:</p>
+<h3 id="flujo-conceptual">Flujo conceptual</h3>
+<pre><code>Cliente ↔ Servidor
+     conexión abierta</code></pre>
+<p>No se crea una nueva conexión por mensaje.</p>
+</section>
+<section class="slide level2">
+
+<h3 id="creación-de-un-websocket-en-javascript">Creación de un WebSocket en JavaScript</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource js number-lines code-with-copy"><code class="sourceCode javascript"><span id="cb9-1"><a></a><span class="kw">const</span> socket <span class="op">=</span> <span class="kw">new</span> <span class="bu">WebSocket</span>(<span class="st">"ws://localhost:3002"</span>)<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Eventos principales:</p>
 <ul>
-<li><strong>no recarga la página</strong></li>
-<li>React cambia el componente visible</li>
+<li><code>onopen</code></li>
+<li><code>onmessage</code></li>
+<li><code>onclose</code></li>
+<li><code>onerror</code></li>
 </ul>
 </section>
 <section class="slide level2">
 
-<h3 id="parámetros-dinámicos">Parámetros dinámicos</h3>
-<p>Podemos crear rutas dinámicas.</p>
-<p>Ejemplo:</p>
-<pre><code>/pokemon/25
-/pokemon/7</code></pre>
-<p>Definición de la ruta:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource jsx number-lines code-with-copy"><code class="sourceCode javascriptreact"><span id="cb7-1"><a></a><span class="fu">&lt;Route</span> <span class="ot">path</span><span class="op">=</span><span class="st">"/pokemon/:id"</span> <span class="ot">element</span><span class="op">=</span><span class="va">{</span><span class="fu">&lt;PokemonDetail</span> <span class="fu">/&gt;</span><span class="va">}</span> <span class="fu">/&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<h3 id="recepción-de-mensajes">Recepción de mensajes</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource js number-lines code-with-copy"><code class="sourceCode javascript"><span id="cb10-1"><a></a>socket<span class="op">.</span><span class="at">onmessage</span> <span class="op">=</span> (<span class="bu">event</span>) <span class="kw">=&gt;</span> {</span>
+<span id="cb10-2"><a></a>  <span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="st">"Mensaje:"</span><span class="op">,</span> <span class="bu">event</span><span class="op">.</span><span class="at">data</span>)<span class="op">;</span></span>
+<span id="cb10-3"><a></a>}<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section class="slide level2">
 
-<h4 id="useparams">useParams</h4>
-<p>Para acceder al parámetro utilizamos el hook <code>useParams</code> de <em>React Router</em>.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource jsx number-lines code-with-copy"><code class="sourceCode javascriptreact"><span id="cb8-1"><a></a><span class="im">import</span> { useParams } <span class="im">from</span> <span class="st">"react-router-dom"</span><span class="op">;</span></span>
-<span id="cb8-2"><a></a></span>
-<span id="cb8-3"><a></a><span class="kw">function</span> <span class="fu">PokemonDetail</span>() {</span>
-<span id="cb8-4"><a></a></span>
-<span id="cb8-5"><a></a>  <span class="kw">const</span> { id } <span class="op">=</span> <span class="fu">useParams</span>()<span class="op">;</span></span>
-<span id="cb8-6"><a></a></span>
-<span id="cb8-7"><a></a>  <span class="cf">return </span><span class="kw">&lt;p&gt;</span>Pokemon <span class="va">{</span>id<span class="va">}</span><span class="kw">&lt;/p&gt;</span><span class="op">;</span></span>
-<span id="cb8-8"><a></a></span>
-<span id="cb8-9"><a></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Este parámetro puede utilizarse para realizar peticiones a una API.</p>
+<h3 id="envío-de-mensajes">Envío de mensajes</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode numberSource js number-lines code-with-copy"><code class="sourceCode javascript"><span id="cb11-1"><a></a>socket<span class="op">.</span><span class="fu">send</span>(<span class="st">"Hola servidor"</span>)<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="context-api" class="slide level2">
-<h2>Context API</h2>
-<p>En aplicaciones grandes aparece un problema frecuente.</p>
-<p>Muchos componentes necesitan acceder a la <strong>misma información</strong>.</p>
-<p>Por ejemplo:</p>
+<section id="hooks-personalizados" class="slide level2">
+<h2>Hooks personalizados</h2>
+<p>Si usamos WebSockets directamente dentro del componente:</p>
 <ul>
-<li>usuario</li>
-<li>tema visual</li>
-<li>idioma</li>
-<li>configuración</li>
+<li>Mezclamos lógica de conexión con renderizado</li>
+<li>Código difícil de reutilizar</li>
+<li>Problemas de ciclo de vida</li>
 </ul>
-<p>Si pasamos la información mediante <em>props</em>, los datos deben atravesar muchos componentes.</p>
+<p>Solución: <strong><em>Hook</em> personalizado</strong></p>
 </section>
 <section class="slide level2">
 
-<p>Representación conceptual:</p>
-<pre><code>App
- └ Layout
-    └ Page
-       └ Component</code></pre>
-<p>Si todos necesitan <code>user</code>, debemos pasar la prop continuamente.</p>
-<p>Este problema se conoce como <strong>prop drilling</strong>.</p>
+<h3 id="qué-es-un-hook-personalizado">¿Qué es un <em>hook</em> personalizado?</h3>
+<p>Un <em>hook</em> personalizado es:</p>
+<blockquote>
+<p>Una función que utiliza hooks internos para encapsular lógica reutilizable</p>
+</blockquote>
+<p>Convención:</p>
+<pre><code>useNombre()</code></pre>
 </section>
 <section class="slide level2">
 
-<h3 id="context">Context</h3>
-<p>React proporciona una solución llamada <strong>Context</strong>.</p>
-<p>Context permite <strong>compartir información entre múltiples componentes</strong> sin pasar props manualmente.</p>
-<p>El proceso tiene tres pasos:</p>
-<ol type="1">
-<li>Crear el contexto</li>
-<li>Proveer el contexto</li>
-<li>Consumir el contexto</li>
-</ol>
-</section>
-<section class="slide level2">
-
-<h4 id="crear-un-contexto">Crear un contexto</h4>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource jsx number-lines code-with-copy"><code class="sourceCode javascriptreact"><span id="cb10-1"><a></a><span class="im">import</span> { createContext } <span class="im">from</span> <span class="st">"react"</span><span class="op">;</span></span>
-<span id="cb10-2"><a></a></span>
-<span id="cb10-3"><a></a><span class="kw">const</span> UserContext <span class="op">=</span> <span class="fu">createContext</span>()<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Esto crea un contenedor que puede almacenar información compartida.</p>
-</section>
-<section class="slide level2">
-
-<h4 id="provider">Provider</h4>
-<p>El <code>Provider</code> permite que los componentes hijos accedan al contexto.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode numberSource jsx number-lines code-with-copy"><code class="sourceCode javascriptreact"><span id="cb11-1"><a></a><span class="fu">&lt;UserContext.Provider</span> <span class="ot">value</span><span class="op">=</span><span class="va">{</span>user<span class="va">}</span><span class="fu">&gt;</span></span>
-<span id="cb11-2"><a></a></span>
-<span id="cb11-3"><a></a>  <span class="fu">&lt;App</span> <span class="fu">/&gt;</span></span>
-<span id="cb11-4"><a></a></span>
-<span id="cb11-5"><a></a><span class="fu">&lt;/UserContext.Provider&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Todos los componentes dentro del <code>Provider</code> pueden acceder al valor.</p>
-</section>
-<section class="slide level2">
-
-<h4 id="consumir-el-contexto">Consumir el contexto</h4>
-<p>Para acceder al contexto utilizamos el hook <code>useContext</code>.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode numberSource jsx number-lines code-with-copy"><code class="sourceCode javascriptreact"><span id="cb12-1"><a></a><span class="im">import</span> { useContext } <span class="im">from</span> <span class="st">"react"</span><span class="op">;</span></span>
-<span id="cb12-2"><a></a></span>
-<span id="cb12-3"><a></a><span class="kw">const</span> user <span class="op">=</span> <span class="fu">useContext</span>(UserContext)<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>El componente obtiene directamente el valor almacenado en el contexto.</p>
-</section>
-<section class="slide level2">
-
-<h4 id="ejemplo-completo">Ejemplo completo</h4>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode numberSource jsx number-lines code-with-copy"><code class="sourceCode javascriptreact"><span id="cb13-1"><a></a><span class="im">import</span> { createContext<span class="op">,</span> useContext } <span class="im">from</span> <span class="st">"react"</span><span class="op">;</span></span>
+<h3 id="hook-usewebsocket">Hook <code>useWebSocket</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode numberSource jsx number-lines code-with-copy"><code class="sourceCode javascriptreact"><span id="cb13-1"><a></a><span class="im">import</span> { useEffect<span class="op">,</span> useState } <span class="im">from</span> <span class="st">"react"</span><span class="op">;</span></span>
 <span id="cb13-2"><a></a></span>
-<span id="cb13-3"><a></a><span class="kw">const</span> UserContext <span class="op">=</span> <span class="fu">createContext</span>()<span class="op">;</span></span>
+<span id="cb13-3"><a></a><span class="im">export</span> <span class="kw">function</span> <span class="fu">useWebSocket</span>(url) {</span>
 <span id="cb13-4"><a></a></span>
-<span id="cb13-5"><a></a><span class="kw">function</span> <span class="fu">App</span>() {</span>
+<span id="cb13-5"><a></a>  <span class="kw">const</span> [data<span class="op">,</span> setData] <span class="op">=</span> <span class="fu">useState</span>(<span class="kw">null</span>)<span class="op">;</span></span>
 <span id="cb13-6"><a></a></span>
-<span id="cb13-7"><a></a>  <span class="kw">const</span> user <span class="op">=</span> { <span class="dt">name</span><span class="op">:</span> <span class="st">"Javier"</span> }<span class="op">;</span></span>
+<span id="cb13-7"><a></a>  <span class="fu">useEffect</span>(() <span class="kw">=&gt;</span> {</span>
 <span id="cb13-8"><a></a></span>
-<span id="cb13-9"><a></a>  <span class="cf">return</span> (</span>
+<span id="cb13-9"><a></a>    <span class="kw">const</span> socket <span class="op">=</span> <span class="kw">new</span> <span class="bu">WebSocket</span>(url)<span class="op">;</span></span>
 <span id="cb13-10"><a></a></span>
-<span id="cb13-11"><a></a>    <span class="fu">&lt;UserContext.Provider</span> <span class="ot">value</span><span class="op">=</span><span class="va">{</span>user<span class="va">}</span><span class="fu">&gt;</span></span>
-<span id="cb13-12"><a></a></span>
-<span id="cb13-13"><a></a>      <span class="fu">&lt;Profile</span> <span class="fu">/&gt;</span></span>
+<span id="cb13-11"><a></a>    socket<span class="op">.</span><span class="at">onmessage</span> <span class="op">=</span> (<span class="bu">event</span>) <span class="kw">=&gt;</span> {</span>
+<span id="cb13-12"><a></a>      <span class="fu">setData</span>(<span class="bu">event</span><span class="op">.</span><span class="at">data</span>)<span class="op">;</span></span>
+<span id="cb13-13"><a></a>    }<span class="op">;</span></span>
 <span id="cb13-14"><a></a></span>
-<span id="cb13-15"><a></a>    <span class="fu">&lt;/UserContext.Provider&gt;</span></span>
+<span id="cb13-15"><a></a>    <span class="cf">return</span> () <span class="kw">=&gt;</span> socket<span class="op">.</span><span class="fu">close</span>()<span class="op">;</span></span>
 <span id="cb13-16"><a></a></span>
-<span id="cb13-17"><a></a>  )<span class="op">;</span></span>
-<span id="cb13-18"><a></a>}</span>
-<span id="cb13-19"><a></a></span>
-<span id="cb13-20"><a></a><span class="kw">function</span> <span class="fu">Profile</span>() {</span>
-<span id="cb13-21"><a></a></span>
-<span id="cb13-22"><a></a>  <span class="kw">const</span> user <span class="op">=</span> <span class="fu">useContext</span>(UserContext)<span class="op">;</span></span>
-<span id="cb13-23"><a></a></span>
-<span id="cb13-24"><a></a>  <span class="cf">return </span><span class="kw">&lt;h1&gt;</span><span class="va">{</span>user<span class="op">.</span><span class="at">name</span><span class="va">}</span><span class="kw">&lt;/h1&gt;</span><span class="op">;</span></span>
-<span id="cb13-25"><a></a></span>
-<span id="cb13-26"><a></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb13-17"><a></a>  }<span class="op">,</span> [url])<span class="op">;</span></span>
+<span id="cb13-18"><a></a></span>
+<span id="cb13-19"><a></a>  <span class="cf">return</span> data<span class="op">;</span></span>
+<span id="cb13-20"><a></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section class="slide level2">
 
+<h3 id="análisis-conceptual">Análisis conceptual</h3>
+<ul>
+<li>Se crea la conexión al montar</li>
+<li>Se actualiza el estado al recibir datos</li>
+<li>Se cierra al desmontar</li>
+<li>El componente solo consume datos</li>
+</ul>
+</section>
+<section class="slide level2">
+
+<h3 id="uso-del-hook">Uso del hook</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode numberSource jsx number-lines code-with-copy"><code class="sourceCode javascriptreact"><span id="cb14-1"><a></a><span class="kw">function</span> <span class="fu">Monitor</span>() {</span>
+<span id="cb14-2"><a></a></span>
+<span id="cb14-3"><a></a>  <span class="kw">const</span> data <span class="op">=</span> <span class="fu">useWebSocket</span>(<span class="st">"ws://localhost:3002"</span>)<span class="op">;</span></span>
+<span id="cb14-4"><a></a></span>
+<span id="cb14-5"><a></a>  <span class="cf">return</span> (</span>
+<span id="cb14-6"><a></a>    <span class="kw">&lt;div&gt;</span></span>
+<span id="cb14-7"><a></a>      <span class="kw">&lt;h2&gt;</span>Datos en tiempo real<span class="kw">&lt;/h2&gt;</span></span>
+<span id="cb14-8"><a></a>      <span class="kw">&lt;p&gt;</span><span class="va">{</span>data<span class="va">}</span><span class="kw">&lt;/p&gt;</span></span>
+<span id="cb14-9"><a></a>    <span class="kw">&lt;/div&gt;</span></span>
+<span id="cb14-10"><a></a>  )<span class="op">;</span></span>
+<span id="cb14-11"><a></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section class="slide level2">
+
+<p>Flujo:</p>
+<ol type="1">
+<li>Componente se renderiza</li>
+<li>Hook abre conexión</li>
+<li>Llegan datos</li>
+<li>Estado cambia</li>
+<li>Nuevo render</li>
+</ol>
+</section>
+<section id="visualización-de-datos" class="slide level2">
+<h2>Visualización de datos</h2>
+<p>En aplicaciones reales no basta con mostrar texto.</p>
+<p>Necesitamos:</p>
+<ul>
+<li>Gráficas</li>
+<li>Paneles de control</li>
+<li>Visualización clara</li>
+</ul>
+<p>Una librería popular para React es <strong>Recharts</strong>.</p>
+</section>
+<section id="recharts" class="slide level2">
+<h2>Recharts</h2>
+<p>Recharts es una librería basada en:</p>
+<ul>
+<li>Componentes React</li>
+<li>SVG</li>
+<li>Composición declarativa</li>
+</ul>
+<p>Instalación:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb15-1"><a></a><span class="ex">npm</span> install recharts</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section class="slide level2">
+
+<h3 id="ejemplo-básico">Ejemplo básico</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode numberSource jsx number-lines code-with-copy"><code class="sourceCode javascriptreact"><span id="cb16-1"><a></a><span class="im">import</span> {</span>
+<span id="cb16-2"><a></a>  LineChart<span class="op">,</span> Line<span class="op">,</span> XAxis<span class="op">,</span> YAxis<span class="op">,</span></span>
+<span id="cb16-3"><a></a>  CartesianGrid<span class="op">,</span> Tooltip</span>
+<span id="cb16-4"><a></a>} <span class="im">from</span> <span class="st">"recharts"</span><span class="op">;</span></span>
+<span id="cb16-5"><a></a></span>
+<span id="cb16-6"><a></a><span class="kw">const</span> data <span class="op">=</span> [</span>
+<span id="cb16-7"><a></a>  { <span class="dt">t</span><span class="op">:</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">v</span><span class="op">:</span> <span class="dv">10</span> }<span class="op">,</span></span>
+<span id="cb16-8"><a></a>  { <span class="dt">t</span><span class="op">:</span> <span class="dv">2</span><span class="op">,</span> <span class="dt">v</span><span class="op">:</span> <span class="dv">15</span> }<span class="op">,</span></span>
+<span id="cb16-9"><a></a>  { <span class="dt">t</span><span class="op">:</span> <span class="dv">3</span><span class="op">,</span> <span class="dt">v</span><span class="op">:</span> <span class="dv">8</span> }</span>
+<span id="cb16-10"><a></a>]<span class="op">;</span></span>
+<span id="cb16-11"><a></a></span>
+<span id="cb16-12"><a></a><span class="kw">function</span> <span class="fu">Grafica</span>() {</span>
+<span id="cb16-13"><a></a>  <span class="cf">return</span> (</span>
+<span id="cb16-14"><a></a>    <span class="fu">&lt;LineChart</span> <span class="ot">width</span><span class="op">=</span><span class="va">{</span><span class="dv">400</span><span class="va">}</span> <span class="ot">height</span><span class="op">=</span><span class="va">{</span><span class="dv">300</span><span class="va">}</span> <span class="ot">data</span><span class="op">=</span><span class="va">{</span>data<span class="va">}</span><span class="fu">&gt;</span></span>
+<span id="cb16-15"><a></a>      <span class="fu">&lt;CartesianGrid</span> <span class="ot">stroke</span><span class="op">=</span><span class="st">"#ccc"</span> <span class="fu">/&gt;</span></span>
+<span id="cb16-16"><a></a>      <span class="fu">&lt;XAxis</span> <span class="ot">dataKey</span><span class="op">=</span><span class="st">"t"</span> <span class="fu">/&gt;</span></span>
+<span id="cb16-17"><a></a>      <span class="fu">&lt;YAxis</span> <span class="fu">/&gt;</span></span>
+<span id="cb16-18"><a></a>      <span class="fu">&lt;Tooltip</span> <span class="fu">/&gt;</span></span>
+<span id="cb16-19"><a></a>      <span class="fu">&lt;Line</span> <span class="ot">type</span><span class="op">=</span><span class="st">"monotone"</span> <span class="ot">dataKey</span><span class="op">=</span><span class="st">"v"</span> <span class="ot">stroke</span><span class="op">=</span><span class="st">"#8884d8"</span> <span class="fu">/&gt;</span></span>
+<span id="cb16-20"><a></a>    <span class="fu">&lt;/LineChart&gt;</span></span>
+<span id="cb16-21"><a></a>  )<span class="op">;</span></span>
+<span id="cb16-22"><a></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section class="slide level2">
+
+<h3 id="interpretación">Interpretación</h3>
+<p>Cada objeto representa un punto.</p>
+<pre><code>{ t: 1, v: 10 }</code></pre>
+<ul>
+<li><code>t</code> → eje X</li>
+<li><code>v</code> → eje Y</li>
+</ul>
+</section>
+<section id="integración-completa" class="slide level2">
+<h2>Integración completa</h2>
+<p>WebSocket + Hook + Recharts</p>
+<p>Objetivo:</p>
+<blockquote>
+<p>Visualizar datos en tiempo real</p>
+</blockquote>
+</section>
+<section class="slide level2">
+
+<h3 id="ejemplo-conceptual">Ejemplo conceptual</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode numberSource jsx number-lines code-with-copy"><code class="sourceCode javascriptreact"><span id="cb18-1"><a></a><span class="kw">function</span> <span class="fu">Dashboard</span>() {</span>
+<span id="cb18-2"><a></a></span>
+<span id="cb18-3"><a></a>  <span class="kw">const</span> data <span class="op">=</span> <span class="fu">useWebSocket</span>(<span class="st">"ws://localhost:3002"</span>)<span class="op">;</span></span>
+<span id="cb18-4"><a></a></span>
+<span id="cb18-5"><a></a>  <span class="kw">const</span> chartData <span class="op">=</span> data</span>
+<span id="cb18-6"><a></a>    <span class="op">?</span> <span class="bu">JSON</span><span class="op">.</span><span class="fu">parse</span>(data)</span>
+<span id="cb18-7"><a></a>    <span class="op">:</span> []<span class="op">;</span></span>
+<span id="cb18-8"><a></a></span>
+<span id="cb18-9"><a></a>  <span class="cf">return</span> (</span>
+<span id="cb18-10"><a></a>    <span class="fu">&lt;LineChart</span> <span class="ot">width</span><span class="op">=</span><span class="va">{</span><span class="dv">500</span><span class="va">}</span> <span class="ot">height</span><span class="op">=</span><span class="va">{</span><span class="dv">300</span><span class="va">}</span> <span class="ot">data</span><span class="op">=</span><span class="va">{</span>chartData<span class="va">}</span><span class="fu">&gt;</span></span>
+<span id="cb18-11"><a></a>      <span class="fu">&lt;XAxis</span> <span class="ot">dataKey</span><span class="op">=</span><span class="st">"time"</span> <span class="fu">/&gt;</span></span>
+<span id="cb18-12"><a></a>      <span class="fu">&lt;YAxis</span> <span class="fu">/&gt;</span></span>
+<span id="cb18-13"><a></a>      <span class="fu">&lt;Tooltip</span> <span class="fu">/&gt;</span></span>
+<span id="cb18-14"><a></a>      <span class="fu">&lt;Line</span> <span class="ot">dataKey</span><span class="op">=</span><span class="st">"value"</span> <span class="ot">stroke</span><span class="op">=</span><span class="st">"#82ca9d"</span> <span class="fu">/&gt;</span></span>
+<span id="cb18-15"><a></a>    <span class="fu">&lt;/LineChart&gt;</span></span>
+<span id="cb18-16"><a></a>  )<span class="op">;</span></span>
+<span id="cb18-17"><a></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section class="slide level2">
+
+<h3 id="flujo-completo-de-una-app-moderna">Flujo completo de una app moderna</h3>
+<pre><code>Servidor → WebSocket → Hook → Estado → React → Gráfica</code></pre>
+<p>Arquitectura típica de sistemas en tiempo real.</p>
+</section>
+<section id="material" class="slide level2">
+<h2>Material</h2>
+<p>Servidor de testing en <em>Python</em>: <a href="Server.py">Enlace</a> (click derecho, guardar enlace como). Expone HTTP en el puerto <code>3001</code> (acepta GET, POST, PUT, DELETE y HEAD) y WebSocket en el puerto <code>3002</code>, que envía cada segundo un array con los últimos 20 puntos <code>{ time, value }</code>.</p>
+<p>Se ejecuta con <code>python Server.py</code>.</p>
+<p>Instalar <code>websockets</code> con <code>pip install websockets</code>.</p>
+<p>Tester de prueba: <a href="tester_http_ws_basic.html">Enlace</a> (click derecho, guardar enlace como)</p>
+<p>Documentación de Recharts: <a href="https://recharts.github.io/">recharts.github.io</a></p>
 
 
 </section>

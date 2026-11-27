@@ -1,0 +1,26 @@
+---
+title: "Bloque II Programación"
+author: "Javier Ribal del Río"
+date: "2026-12-18"
+date-modified: today
+affiliation: "Hyperloop UPV"
+---
+
+El objetivo del bloque 2 es dar una base sólida de programación con JavaScript, el lenguaje que utilizaremos durante el resto del curso tanto con el DOM como con React.
+
+En este bloque se hará un repaso intensivo del lenguaje: variables y tipos, estructuras de control, funciones, arrays, objetos y funciones de array. Además, se introducirá la programación orientada a objetos mediante las clases de ES6.
+
+Este bloque se compone de 1 semana, 1 tarea de clase y 1 tarea voluntaria.
+
+## Contenido
+
+| Semana           | Fecha      | Contenido  | Contenido de la clase                                                                    | Tarea Clase       | Material Extra | Tarea Extra                          |
+|------------------|------------|------------|------------------------------------------------------------------------------------------|-------------------|----------------|--------------------------------------|
+| Repaso Intensivo | 18/12/2026 | JavaScript | Variables y tipos, operadores, control de flujo, funciones, arrays, objetos y funciones de array | TI: Ejercicios JS | Clases ES6     | TAI: La objetización de las personas |
+
+## Material
+
+- [MDN JavaScript](https://developer.mozilla.org/es/docs/Web/JavaScript): referencia del lenguaje
+- [JavaScript.info](https://es.javascript.info/): tutorial de JavaScript moderno
+- [MDN Clases](https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Classes): clases ES6
+- [Node.js](https://nodejs.org/): ejecutar JavaScript desde la terminal (`node archivo.js`)

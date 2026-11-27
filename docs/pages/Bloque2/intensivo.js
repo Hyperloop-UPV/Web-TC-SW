@@ -25,7 +25,7 @@ let ordenador = null;     // Null vacío
 
 let direccion;            // Variable undefined
 
-// Shadowing: propiedad por el cual las variables pueden cambiar de tipo
+// Tipado dinámico: una misma variable puede cambiar de tipo (no confundir con shadowing)
 
 
 nombre = 23;    // Funcional

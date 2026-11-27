@@ -1,22 +1,16 @@
-
 project:
   type: website
   output-dir: docs
 
-  resources: ["img/**", public/**]   
+  resources: ["img/**", "public/**", "CNAME"]
 
-  preview: 
+  preview:
     browser: false
     port: 3000
 
 execute:
   freeze: auto
   cache: true
-
-metadata: 
- side-photo: "img/curva.png"
-
-
 
 website:
   title: "Training Center SW"
@@ -32,10 +26,9 @@ website:
     contents:
       - index.qmd
       - section: pages/Bloque1/bloque1.qmd
-        
         contents:
           - section: "Semana 0"
-            contents: 
+            contents:
               - pages/Bloque1/entorno.qmd
           - section: "Semana 1"
             contents:
@@ -49,44 +42,44 @@ website:
               - pages/Bloque1/t2.qmd
               - pages/Bloque1/MAcss.qmd
               - pages/Bloque1/t2a.qmd
-      - section: "Bloque II Programación"
+      - section: pages/Bloque2/bloque2.qmd
         contents:
           - section: "Repaso Intensivo"
-            contents: 
-            - pages/Bloque2/intensivo.qmd
-            - pages/Bloque2/ti.qmd
-            - pages/Bloque2/MAclases.qmd
-            - pages/Bloque2/tia.qmd
-            
-      - section: "Bloque III Interacción"
+            contents:
+              - pages/Bloque2/intensivo.qmd
+              - pages/Bloque2/ti.qmd
+              - pages/Bloque2/MAclases.qmd
+              - pages/Bloque2/tia.qmd
+      - section: pages/Bloque3/bloque3.qmd
         contents:
           - section: "Semana 6"
-            contents: 
-            - pages/Bloque3/DOM.qmd
-            - pages/Bloque3/t6.qmd
-            - pages/Bloque3/MAcss2.qmd
-
+            contents:
+              - pages/Bloque3/DOM.qmd
+              - pages/Bloque3/t6.qmd
+              - pages/Bloque3/MAcss2.qmd
           - section: "Semana 7"
-            contents: 
-            - pages/Bloque3/ReactI.qmd
-            - pages/Bloque3/ps.qmd
-          
+            contents:
+              - pages/Bloque3/ps.qmd
+          - section: "Semana 8"
+            contents:
+              - pages/Bloque3/ReactI.qmd
           - section: "Semana 9"
-            contents: 
-            - pages/Bloque3/Intermedio.qmd
-            - pages/Bloque3/MARef.qmd
-          
+            contents:
+              - pages/Bloque3/ReactII.qmd
           - section: "Semana 10"
-            contents: 
-            - pages/Bloque3/ReactIV.qmd
-
-            - pages/Bloque3/t10.qmd
-      - section: "Bloque IV Comunicación"
-        contents:
+            contents:
+              - pages/Bloque3/Intermedio.qmd
+              - pages/Bloque3/MARef.qmd
+              - pages/Bloque3/MAentorno.qmd
           - section: "Semana 11"
-            contents: 
-            - pages/Bloque4/protocolos.qmd
-
+            contents:
+              - pages/Bloque3/ReactIV.qmd
+              - pages/Bloque3/t10.qmd
+      - section: pages/Bloque4/bloque4.qmd
+        contents:
+          - section: "Semana 12"
+            contents:
+              - pages/Bloque4/protocolos.qmd
       - pages/rubric.qmd
       - pages/final.qmd
 
@@ -112,4 +105,3 @@ format:
     geometry:
       - margin=2.5cm
     include-in-header: headfoot.tex
-          

@@ -1,19 +1,16 @@
 ---
-title: "Proyecto Subsistema "
+title: "Proyecto Subsistema"
 author: "Javier Ribal del Río"
-date: "2025-12-19"
+date: "2027-02-12"
 date-modified: today
 affiliation: "Hyperloop UPV"
 ---
 
-
-
-
-
 ## Objetivo
+
 Desarrollar una pequeña aplicación web para gestionar una lista de tareas utilizando **HTML, CSS y JavaScript**, trabajando directamente con el **DOM**.
 
-[base](ps-ac.html)
+Base: [Ejemplo](ps-ac.html)
 
 ---
 
@@ -43,7 +40,7 @@ Desarrollar una pequeña aplicación web para gestionar una lista de tareas util
 - La solución mínima funcional es sencilla.
 - **Se espera que el alumnado mejore notablemente el aspecto visual usando CSS**.
 - El diseño, la usabilidad y la presentación formarán parte de la evaluación.
-- Aquellos que completen la funcionalidad básica de la tarea podrán preguntarle al profesor como mejorar la tarea o que agregar para ampliar funcionalidades
+- Aquellos que completen la funcionalidad básica de la tarea podrán preguntarle al profesor cómo mejorar la tarea o qué agregar para ampliar funcionalidades.
 
 ---
 

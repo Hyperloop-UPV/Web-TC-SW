@@ -6,11 +6,11 @@
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="../../site_libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.8.27">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.9.38">
 
   <meta name="author" content="Javier Ribal del Río">
-  <meta name="dcterms.date" content="2026-02-27">
+  <meta name="dcterms.date" content="2027-03-05">
   <title>Training Center SW – React III</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -18,6 +18,9 @@
   <link rel="stylesheet" href="../../site_libs/revealjs/dist/reset.css">
   <link rel="stylesheet" href="../../site_libs/revealjs/dist/reveal.css">
   <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
     code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
     div.columns{display: flex; gap: min(4vw, 1.5em);}
@@ -96,7 +99,7 @@
     code span.vs { color: #20794d; } /* VerbatimString */
     code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
   </style>
-  <link rel="stylesheet" href="../../site_libs/revealjs/dist/theme/quarto-534cd8e3a96973385dffff3f4709048d.css">
+  <link rel="stylesheet" href="../../site_libs/revealjs/dist/theme/quarto-2740581606dc327e82f18f789b69d8a0.css">
   <link href="../../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="../../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -207,7 +210,7 @@ Javier Ribal del Río
 </div>
 </div>
 
-  <p class="date">2026-02-27</p>
+  <p class="date">2027-03-05</p>
 </section>
 <section class="slide level2">
 
@@ -217,6 +220,7 @@ Javier Ribal del Río
 <li>Concepto de Hook</li>
 <li><em>Hook</em> <code>useEffect</code></li>
 <li>Introducción a API para la descarga de datos</li>
+<li><code>async</code> y <code>await</code></li>
 </ul>
 </section>
 <section id="controlled-inputs" class="slide level2">
@@ -231,13 +235,13 @@ Javier Ribal del Río
 </section>
 <section class="slide level2">
 
-<p>Recordemos que en HTML puro o, el valor de un <code>&lt;input&gt;</code> está gestionado directamente por el DOM.</p>
+<p>Recordemos que en HTML puro, el valor de un <code>&lt;input&gt;</code> está gestionado directamente por el DOM.</p>
 <p>En React, podemos hacer que el valor del input esté controlado por el estado del componente.</p>
 <p>A esto lo llamamos <strong>controlled input</strong>.</p>
 </section>
 <section class="slide level2">
 
-<h3 id="qué-es-un-controlled-input">¿Qué es un controlled input?</h3>
+<h3 id="qué-es-un-controlled-input">¿Qué es un <em>controlled input</em>?</h3>
 <p>Un <em>controlled input</em> es un elemento de formulario cuyo valor:</p>
 <ul>
 <li>Está almacenado en el estado del componente</li>
@@ -248,7 +252,7 @@ Javier Ribal del Río
 </section>
 <section class="slide level2">
 
-<h3 id="estructura-del-componente-controlled">Estructura del componente controlled</h3>
+<h3 id="estructura-del-componente-controlled">Estructura del componente <em>controlled</em></h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-code-line-numbers="|4|6,7,8|4,13|6,7,8,14|1,16"><pre class="sourceCode numberSource jsx number-lines code-with-copy"><code class="sourceCode javascriptreact"><span id="cb1-1"><a></a><span class="im">import</span> { useState } <span class="im">from</span> <span class="st">"react"</span><span class="op">;</span></span>
 <span id="cb1-2"><a></a><span class="kw">function</span> <span class="fu">FormularioNombre</span>() {</span>
 <span id="cb1-3"><a></a></span>
@@ -260,7 +264,7 @@ Javier Ribal del Río
 <span id="cb1-9"><a></a></span>
 <span id="cb1-10"><a></a>  <span class="cf">return</span> (</span>
 <span id="cb1-11"><a></a>    <span class="kw">&lt;div&gt;</span></span>
-<span id="cb1-12"><a></a>      <span class="kw">&lt;input</span> <span class="ot">type</span><span class="op">=</span><span class="st">"text"</span> </span>
+<span id="cb1-12"><a></a>      <span class="kw">&lt;input</span> <span class="ot">type</span><span class="op">=</span><span class="st">"text"</span></span>
 <span id="cb1-13"><a></a>       <span class="ot">value</span><span class="op">=</span><span class="va">{</span>nombre<span class="va">}</span></span>
 <span id="cb1-14"><a></a>        <span class="ot">onChange</span><span class="op">=</span><span class="va">{</span>manejarCambio<span class="va">}</span></span>
 <span id="cb1-15"><a></a>      <span class="kw">/&gt;</span></span>
@@ -274,15 +278,20 @@ Javier Ribal del Río
 <h4 id="análisis-del-ejemplo">Análisis del ejemplo</h4>
 <p>El valor del input se sincroniza con el estado</p>
 <ol type="1">
-<li>Declaramos una variable de estado: nombre</li>
-<li>Asociamos el atributo value del input a ese estado</li>
-<li>Capturamos el evento onChange</li>
-<li>Actualizamos el estado con setNombre</li>
+<li>Declaramos una variable de estado: <code>nombre</code></li>
+<li>Asociamos el atributo <code>value</code> del input a ese estado</li>
+<li>Capturamos el evento <code>onChange</code></li>
+<li>Actualizamos el estado con <code>setNombre</code></li>
 </ol>
 </section>
 <section class="slide level2">
 
-<p>Cada vez que el estado cambia: El componente se vuelve a ejecutar El JSX se vuelve a generar El valor del input se sincroniza con el estado</p>
+<p>Cada vez que el estado cambia:</p>
+<ul>
+<li>El componente se vuelve a ejecutar</li>
+<li>El JSX se vuelve a generar</li>
+<li>El valor del input se sincroniza con el estado</li>
+</ul>
 </section>
 <section class="slide level2">
 
@@ -308,7 +317,7 @@ Javier Ribal del Río
 <span id="cb2-19"><a></a></span>
 <span id="cb2-20"><a></a>  <span class="cf">return</span> (</span>
 <span id="cb2-21"><a></a>    <span class="kw">&lt;form</span> <span class="ot">onSubmit</span><span class="op">=</span><span class="va">{</span>handleSubmit<span class="va">}</span><span class="kw">&gt;</span></span>
-<span id="cb2-22"><a></a>      <span class="kw">&lt;input</span> </span>
+<span id="cb2-22"><a></a>      <span class="kw">&lt;input</span></span>
 <span id="cb2-23"><a></a>        <span class="ot">type</span><span class="op">=</span><span class="st">"email"</span></span>
 <span id="cb2-24"><a></a>        <span class="ot">value</span><span class="op">=</span><span class="va">{</span>email<span class="va">}</span></span>
 <span id="cb2-25"><a></a>        <span class="ot">onChange</span><span class="op">=</span><span class="va">{</span>handleChange<span class="va">}</span></span>
@@ -327,8 +336,8 @@ Javier Ribal del Río
 <ul>
 <li>Función especial que permite modificar las propiedades internas de los componentes</li>
 <li>Características avanzadas</li>
-<li>Modificación del <code>life-cycle</code></li>
-<li>Normalmente forma <code>use____</code></li>
+<li>Modificación del ciclo de vida (<em>life-cycle</em>)</li>
+<li>Normalmente con la forma <code>use____</code></li>
 </ul>
 </section>
 <section id="useeffect" class="slide level2">
@@ -401,10 +410,8 @@ Javier Ribal del Río
 <p>Hasta ahora nuestros componentes eran completamente locales.</p>
 <p>Sin embargo, en aplicaciones reales necesitamos:</p>
 <ul>
-<li>Descargar datos<br>
-</li>
-<li>Conectarnos a servidores<br>
-</li>
+<li>Descargar datos</li>
+<li>Conectarnos a servidores</li>
 <li>Trabajar con APIs externas</li>
 </ul>
 <p>Para ello utilizamos <code>fetch()</code>.</p>
@@ -415,16 +422,14 @@ Javier Ribal del Río
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource jsx number-lines code-with-copy"><code class="sourceCode javascriptreact"><span id="cb6-1"><a></a><span class="fu">fetch</span>(<span class="st">"https://pokeapi.co/api/v2/pokemon/1"</span>)</span>
 <span id="cb6-2"><a></a>  <span class="op">.</span><span class="fu">then</span>(response <span class="kw">=&gt;</span> response<span class="op">.</span><span class="fu">json</span>())</span>
 <span id="cb6-3"><a></a>  <span class="op">.</span><span class="fu">then</span>(data <span class="kw">=&gt;</span> <span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(data))<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Utiliza las <em>Promises</em></p>
+<p>Utiliza las <em>Promises</em>.</p>
 </section>
 <section class="slide level2">
 
 <p>Interpretación simple:</p>
 <ol type="1">
-<li>Se hace una petición a una URL<br>
-</li>
-<li>Se transforma la respuesta a formato JSON<br>
-</li>
+<li>Se hace una petición a una URL</li>
+<li>Se transforma la respuesta a formato JSON</li>
 <li>Se accede a los datos</li>
 </ol>
 </section>
@@ -461,9 +466,9 @@ Javier Ribal del Río
 <span id="cb7-17"><a></a>  <span class="cf">return</span> (</span>
 <span id="cb7-18"><a></a>    <span class="kw">&lt;div&gt;</span></span>
 <span id="cb7-19"><a></a>      <span class="kw">&lt;h2&gt;</span><span class="va">{</span>pokemon<span class="op">.</span><span class="at">name</span><span class="va">}</span><span class="kw">&lt;/h2&gt;</span></span>
-<span id="cb7-20"><a></a>      <span class="kw">&lt;img</span> </span>
-<span id="cb7-21"><a></a>        <span class="ot">src</span><span class="op">=</span><span class="va">{</span>pokemon<span class="op">.</span><span class="at">sprites</span><span class="op">.</span><span class="at">front_default</span><span class="va">}</span> </span>
-<span id="cb7-22"><a></a>        <span class="ot">alt</span><span class="op">=</span><span class="va">{</span>pokemon<span class="op">.</span><span class="at">name</span><span class="va">}</span> </span>
+<span id="cb7-20"><a></a>      <span class="kw">&lt;img</span></span>
+<span id="cb7-21"><a></a>        <span class="ot">src</span><span class="op">=</span><span class="va">{</span>pokemon<span class="op">.</span><span class="at">sprites</span><span class="op">.</span><span class="at">front_default</span><span class="va">}</span></span>
+<span id="cb7-22"><a></a>        <span class="ot">alt</span><span class="op">=</span><span class="va">{</span>pokemon<span class="op">.</span><span class="at">name</span><span class="va">}</span></span>
 <span id="cb7-23"><a></a>      <span class="kw">/&gt;</span></span>
 <span id="cb7-24"><a></a>    <span class="kw">&lt;/div&gt;</span></span>
 <span id="cb7-25"><a></a>  )<span class="op">;</span></span>
@@ -473,14 +478,10 @@ Javier Ribal del Río
 
 <h3 id="flujo-conceptual">Flujo conceptual</h3>
 <ol type="1">
-<li>Render inicial<br>
-</li>
-<li>Se ejecuta <code>useEffect</code><br>
-</li>
-<li>Se lanza la petición<br>
-</li>
-<li>Se actualiza el estado<br>
-</li>
+<li>Render inicial</li>
+<li>Se ejecuta <code>useEffect</code></li>
+<li>Se lanza la petición</li>
+<li>Se actualiza el estado</li>
 <li>Nuevo render con los datos</li>
 </ol>
 </section>
@@ -594,9 +595,9 @@ El estado vuelve a controlar el render.</p>
 <span id="cb11-26"><a></a>  <span class="cf">return</span> (</span>
 <span id="cb11-27"><a></a>    <span class="kw">&lt;div&gt;</span></span>
 <span id="cb11-28"><a></a>      <span class="kw">&lt;h2&gt;</span><span class="va">{</span>pokemon<span class="op">.</span><span class="at">name</span><span class="va">}</span><span class="kw">&lt;/h2&gt;</span></span>
-<span id="cb11-29"><a></a>      <span class="kw">&lt;img</span> </span>
-<span id="cb11-30"><a></a>        <span class="ot">src</span><span class="op">=</span><span class="va">{</span>pokemon<span class="op">.</span><span class="at">sprites</span><span class="op">.</span><span class="at">front_default</span><span class="va">}</span> </span>
-<span id="cb11-31"><a></a>        <span class="ot">alt</span><span class="op">=</span><span class="va">{</span>pokemon<span class="op">.</span><span class="at">name</span><span class="va">}</span> </span>
+<span id="cb11-29"><a></a>      <span class="kw">&lt;img</span></span>
+<span id="cb11-30"><a></a>        <span class="ot">src</span><span class="op">=</span><span class="va">{</span>pokemon<span class="op">.</span><span class="at">sprites</span><span class="op">.</span><span class="at">front_default</span><span class="va">}</span></span>
+<span id="cb11-31"><a></a>        <span class="ot">alt</span><span class="op">=</span><span class="va">{</span>pokemon<span class="op">.</span><span class="at">name</span><span class="va">}</span></span>
 <span id="cb11-32"><a></a>      <span class="kw">/&gt;</span></span>
 <span id="cb11-33"><a></a>    <span class="kw">&lt;/div&gt;</span></span>
 <span id="cb11-34"><a></a>  )<span class="op">;</span></span>
@@ -604,7 +605,7 @@ El estado vuelve a controlar el render.</p>
 </section>
 <section class="slide level2">
 
-<h3 id="por-qué-no-hacer-directamente">¿Por qué no hacer directamente?</h3>
+<h3 id="por-qué-no-hacerlo-directamente">¿Por qué no hacerlo directamente?</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode numberSource jsx number-lines code-with-copy"><code class="sourceCode javascriptreact"><span id="cb12-1"><a></a><span class="fu">useEffect</span>(<span class="kw">async</span> () <span class="kw">=&gt;</span> {</span>
 <span id="cb12-2"><a></a>  <span class="op">...</span></span>
 <span id="cb12-3"><a></a>}<span class="op">,</span> [])<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -615,16 +616,11 @@ El estado vuelve a controlar el render.</p>
 
 <h3 id="flujo-mental-con-async-await">Flujo mental con <code>async / await</code></h3>
 <ol type="1">
-<li>Render inicial<br>
-</li>
-<li>Se ejecuta <code>useEffect</code><br>
-</li>
-<li>Se llama a la función asíncrona<br>
-</li>
-<li><code>await</code> espera la respuesta<br>
-</li>
-<li>Se actualiza el estado<br>
-</li>
+<li>Render inicial</li>
+<li>Se ejecuta <code>useEffect</code></li>
+<li>Se llama a la función asíncrona</li>
+<li><code>await</code> espera la respuesta</li>
+<li>Se actualiza el estado</li>
 <li>Nuevo render</li>
 </ol>
 </section>
@@ -636,10 +632,10 @@ El estado vuelve a controlar el render.</p>
 Más estructurado.<br>
 Más fácil de mantener.</p>
 </section>
-<section id="ejemplo-con-la-pokeapi" class="slide level2">
-<h2>Ejemplo con la Pokeapi</h2>
-<p><a href="https://pokeapi.co/">Poke-API</a></p>
-<p><a href="./PokeAPI-Example.zip">Download Code</a></p>
+<section id="ejemplo-con-la-pokéapi" class="slide level2">
+<h2>Ejemplo con la PokéAPI</h2>
+<p><a href="https://pokeapi.co/">PokéAPI</a></p>
+<p><a href="PokeAPI-Example.zip">Descargar código</a></p>
 
 
 </section>

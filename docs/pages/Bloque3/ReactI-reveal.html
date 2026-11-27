@@ -6,11 +6,11 @@
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="../../site_libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.8.27">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.9.38">
 
   <meta name="author" content="Javier Ribal del Río">
-  <meta name="dcterms.date" content="2026-01-16">
+  <meta name="dcterms.date" content="2027-02-19">
   <title>Training Center SW – React I</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -18,6 +18,9 @@
   <link rel="stylesheet" href="../../site_libs/revealjs/dist/reset.css">
   <link rel="stylesheet" href="../../site_libs/revealjs/dist/reveal.css">
   <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
     code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
     div.columns{display: flex; gap: min(4vw, 1.5em);}
@@ -96,7 +99,7 @@
     code span.vs { color: #20794d; } /* VerbatimString */
     code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
   </style>
-  <link rel="stylesheet" href="../../site_libs/revealjs/dist/theme/quarto-534cd8e3a96973385dffff3f4709048d.css">
+  <link rel="stylesheet" href="../../site_libs/revealjs/dist/theme/quarto-2740581606dc327e82f18f789b69d8a0.css">
   <link href="../../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="../../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -207,7 +210,7 @@ Javier Ribal del Río
 </div>
 </div>
 
-  <p class="date">2026-01-16</p>
+  <p class="date">2027-02-19</p>
 </section>
 <section class="slide level2">
 
@@ -216,14 +219,14 @@ Javier Ribal del Río
 <li>Sintaxis JSX</li>
 <li>Introducción a React
 <ul>
-<li>Modulo React</li>
+<li>Módulo React</li>
 <li>Componente React</li>
 <li>Interacción React - Árbol del DOM</li>
 </ul></li>
 <li>Framework
 <ul>
 <li>Concepto de Framework</li>
-<li>Uso de react a través de vite</li>
+<li>Uso de React a través de Vite</li>
 <li>Perder el miedo a los frameworks</li>
 </ul></li>
 </ul>
@@ -232,12 +235,9 @@ Javier Ribal del Río
 <h2>Sintaxis JSX</h2>
 <h3 id="qué-es-la-sintaxis-jsx">¿Qué es la sintaxis JSX?</h3>
 <ul>
-<li><strong>JSX (JavaScript XML)</strong> es una extensión de JavaScript utilizada en <strong>React</strong>.<br>
-</li>
-<li>Permite escribir estructuras similares a HTML directamente dentro del código JavaScript.<br>
-</li>
-<li>Facilita la creación y lectura de interfaces de usuario, integrando lógica y presentación.<br>
-</li>
+<li><strong>JSX (JavaScript XML)</strong> es una extensión de JavaScript utilizada en <strong>React</strong>.</li>
+<li>Permite escribir estructuras similares a HTML directamente dentro del código JavaScript.</li>
+<li>Facilita la creación y lectura de interfaces de usuario, integrando lógica y presentación.</li>
 <li>Aunque su apariencia es HTML, JSX se transpila a JavaScript puro antes de ejecutarse en el navegador.</li>
 <li><em>Forma cómoda de almacenar etiquetas html como variables de JS</em></li>
 </ul>
@@ -246,15 +246,15 @@ Javier Ribal del Río
 
 <h3 id="qué-nos-ofrece-la-sintaxis-jsx">¿Qué nos ofrece la sintaxis JSX?</h3>
 <h4 id="almacenar-una-etiqueta-como-una-variable">Almacenar una etiqueta como una variable</h4>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource js number-lines code-with-copy"><code class="sourceCode javascript"><span id="cb1-1"><a></a><span class="kw">const</span> title <span class="op">=</span> <span class="op">&lt;</span>h1<span class="op">&gt;</span>Web del TC de SW<span class="op">&lt;/</span>h1<span class="op">&gt;;</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource jsx number-lines code-with-copy"><code class="sourceCode javascriptreact"><span id="cb1-1"><a></a><span class="kw">const</span> title <span class="op">= </span><span class="kw">&lt;h1&gt;</span>Web del TC de SW<span class="kw">&lt;/h1&gt;</span><span class="op">;</span></span>
 <span id="cb1-2"><a></a></span>
-<span id="cb1-3"><a></a><span class="kw">const</span> driveIndication <span class="op">=</span> (drives)<span class="op">?</span> <span class="op">&lt;</span>p<span class="op">&gt;</span>Puede conducir<span class="op">&lt;/</span>p<span class="op">&gt;</span> <span class="op">:</span> <span class="op">&lt;</span>p<span class="op">&gt;</span>No puede conducir<span class="op">&lt;/</span>p<span class="op">&gt;;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>De esta forma la variable <code>title</code> se corresponde con una etiqueta que contiene el título. Sin embargo, como podemos podemos <em>utilizar</em> está etiqueta una vez la hemos definido como una variable.</p>
+<span id="cb1-3"><a></a><span class="kw">const</span> driveIndication <span class="op">=</span> (drives)<span class="op">? </span><span class="kw">&lt;p&gt;</span>Puede conducir<span class="kw">&lt;/p&gt;</span> <span class="op">: </span><span class="kw">&lt;p&gt;</span>No puede conducir<span class="kw">&lt;/p&gt;</span><span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>De esta forma la variable <code>title</code> se corresponde con una etiqueta que contiene el título. Sin embargo, ¿cómo podemos <em>utilizar</em> esta etiqueta una vez la hemos definido como una variable?</p>
 <h4 id="renderizar-etiquetas-dentro-de-etiquetas">Renderizar etiquetas dentro de etiquetas</h4>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource jsx number-lines code-with-copy"><code class="sourceCode javascriptreact"><span id="cb2-1"><a></a><span class="kw">const</span> title <span class="op">= </span><span class="kw">&lt;h1&gt;</span>Web del TC de SW<span class="kw">&lt;/h1&gt;</span><span class="op">;</span></span>
 <span id="cb2-2"><a></a></span>
 <span id="cb2-3"><a></a><span class="kw">const</span> page <span class="op">= </span><span class="kw">&lt;div&gt;</span><span class="va">{</span>title<span class="va">}</span><span class="kw">&lt;/div&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>De esta forma estámos encapsulando la etiqueta <code>h1</code> dentro del <code>div</code>.</p>
+<p>De esta forma estamos encapsulando la etiqueta <code>h1</code> dentro del <code>div</code>.</p>
 </section>
 <section class="slide level2">
 
@@ -268,7 +268,7 @@ Javier Ribal del Río
 </section>
 <section class="slide level2">
 
-<h4 id="renderizar-con-el-map-1">Renderizar con el map</h4>
+<h4 id="renderizar-con-el-map-y-key">Renderizar con el map y <code>key</code></h4>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource jsx number-lines code-with-copy"><code class="sourceCode javascriptreact"><span id="cb4-1"><a></a><span class="kw">const</span> profeAsi<span class="op">=</span> [[<span class="st">"Rosa"</span><span class="op">,</span> <span class="st">"Macro I"</span>]<span class="op">,</span> [<span class="st">"Gabriela"</span><span class="op">,</span> <span class="st">"FSO"</span>]<span class="op">,</span> [<span class="st">"Yolanda"</span><span class="op">,</span><span class="st">"LTP"</span>]<span class="op">,</span> [<span class="st">"Ferrán"</span><span class="op">,</span> <span class="st">"EM"</span>]<span class="op">,</span> [<span class="st">"Pepe"</span><span class="op">,</span> <span class="st">"TCO"</span>]]<span class="op">;</span></span>
 <span id="cb4-2"><a></a></span>
 <span id="cb4-3"><a></a><span class="kw">const</span> listaProfesoresAsignatura <span class="op">= </span><span class="kw">&lt;ul&gt;</span></span>
@@ -278,33 +278,33 @@ Javier Ribal del Río
 <section id="react" class="slide level2">
 <h2>React</h2>
 <h3 id="motivación">Motivación</h3>
-<p>Hasta el momento hemos trabajado únicamente con HTML5, el cual a pesar de ser muy eficaz, presenta el inconveniente de que no implementa ninguna clase de lógica. Es decir, si queremos repetir alguna estructura previamente definida deberemos copiarla y pegarla. Otro problema, de HTML puro es la complejidad que requiere el manejo del DOM, como ya se vio en la semana anterior.</p>
-<p>Bajo este pretexto, introducimos el <em>framework</em> React diseñado por Meta.</p>
+<p>Hasta el momento hemos trabajado únicamente con HTML5, el cual a pesar de ser muy eficaz, presenta el inconveniente de que no implementa ninguna clase de lógica. Es decir, si queremos repetir alguna estructura previamente definida deberemos copiarla y pegarla. Otro problema de HTML puro es la complejidad que requiere el manejo del DOM, como ya se vio en la semana anterior.</p>
+<p>Bajo este pretexto, introducimos React, la librería diseñada por Meta.</p>
 </section>
 <section class="slide level2">
 
 <h3 id="bases-de-react">Bases de React</h3>
-<p>React es un componente basado en la sintaxis JS y en la programación funcional introducida en ES6.</p>
+<p>React es una librería basada en la sintaxis JS y en la programación funcional introducida en ES6.</p>
 </section>
 <section class="slide level2">
 
 <h3 id="componente-react">Componente React</h3>
 <p>Los componentes de React los definimos como unidades reutilizables y modulares que se implementan de esta forma: una función que devuelve un objeto de JSX</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource js number-lines code-with-copy"><code class="sourceCode javascript"><span id="cb5-1"><a></a><span class="kw">function</span> <span class="fu">Saludo</span>() {</span>
-<span id="cb5-2"><a></a>  <span class="cf">return</span> <span class="op">&lt;</span>h1<span class="op">&gt;</span>Hola<span class="op">,</span> mundo<span class="op">&lt;/</span>h1<span class="op">&gt;;</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource jsx number-lines code-with-copy"><code class="sourceCode javascriptreact"><span id="cb5-1"><a></a><span class="kw">function</span> <span class="fu">Saludo</span>() {</span>
+<span id="cb5-2"><a></a>  <span class="cf">return </span><span class="kw">&lt;h1&gt;</span>Hola, mundo<span class="kw">&lt;/h1&gt;</span><span class="op">;</span></span>
 <span id="cb5-3"><a></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Podemos renderizar nuestro componente <code>Saludo</code> asumiendo que se comporta como una etiqueta html. Recordemos que no lo es.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource html number-lines code-with-copy"><code class="sourceCode html"><span id="cb6-1"><a></a><span class="dt">&lt;</span><span class="kw">main</span><span class="dt">&gt;</span></span>
-<span id="cb6-2"><a></a>  <span class="dt">&lt;</span><span class="kw">Saludo</span><span class="ot"> </span><span class="dt">/&gt;</span></span>
-<span id="cb6-3"><a></a><span class="dt">&lt;/</span><span class="kw">main</span><span class="dt">&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource jsx number-lines code-with-copy"><code class="sourceCode javascriptreact"><span id="cb6-1"><a></a><span class="kw">&lt;main&gt;</span></span>
+<span id="cb6-2"><a></a>  <span class="fu">&lt;Saludo</span> <span class="fu">/&gt;</span></span>
+<span id="cb6-3"><a></a><span class="kw">&lt;/main&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section class="slide level2">
 
-<p>Dentro de este componente podemos incluir lógica propia de JavaScript, de forma que al definir componente podemos dotarlo de lógica interna.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource js number-lines code-with-copy"><code class="sourceCode javascript"><span id="cb7-1"><a></a><span class="kw">function</span> <span class="fu">DivNúmeroAleatorio</span>() {</span>
+<p>Dentro de este componente podemos incluir lógica propia de JavaScript, de forma que al definir el componente podemos dotarlo de lógica interna.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource jsx number-lines code-with-copy"><code class="sourceCode javascriptreact"><span id="cb7-1"><a></a><span class="kw">function</span> <span class="fu">DivNumeroAleatorio</span>() {</span>
 <span id="cb7-2"><a></a></span>
 <span id="cb7-3"><a></a>  <span class="kw">let</span> n <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">random</span>()<span class="op">;</span></span>
-<span id="cb7-4"><a></a>  <span class="cf">return</span> <span class="op">&lt;</span>div className<span class="op">=</span><span class="st">"n-random"</span><span class="op">&gt;</span>{n}<span class="op">&lt;/</span>div<span class="op">&gt;;</span></span>
+<span id="cb7-4"><a></a>  <span class="cf">return </span><span class="kw">&lt;div</span> <span class="ot">className</span><span class="op">=</span><span class="st">"n-random"</span><span class="kw">&gt;</span><span class="va">{</span>n<span class="va">}</span><span class="kw">&lt;/div&gt;</span><span class="op">;</span></span>
 <span id="cb7-5"><a></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section class="slide level2">
@@ -363,9 +363,9 @@ Javier Ribal del Río
 
 <h4 id="paso-de-funciones-como-eventos">Paso de funciones como eventos</h4>
 <p>La función asociada al evento <strong>no se ejecuta al renderizar el componente</strong>, sino únicamente cuando ocurre el evento; es decir la pasamos como un ciudadano de primera clase.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode numberSource js number-lines code-with-copy"><code class="sourceCode javascript"><span id="cb13-1"><a></a><span class="op">&lt;</span>button onClick<span class="op">=</span>{manejarClick}<span class="op">&gt;</span>Saludar<span class="op">&lt;/</span>button<span class="op">&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode numberSource jsx number-lines code-with-copy"><code class="sourceCode javascriptreact"><span id="cb13-1"><a></a><span class="kw">&lt;button</span> <span class="ot">onClick</span><span class="op">=</span><span class="va">{</span>manejarClick<span class="va">}</span><span class="kw">&gt;</span>Saludar<span class="kw">&lt;/button&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Incorrecto:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode numberSource js number-lines code-with-copy"><code class="sourceCode javascript"><span id="cb14-1"><a></a><span class="op">&lt;</span>button onClick<span class="op">=</span>{<span class="fu">manejarClick</span>()}<span class="op">&gt;</span>Saludar<span class="op">&lt;/</span>button<span class="op">&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode numberSource jsx number-lines code-with-copy"><code class="sourceCode javascriptreact"><span id="cb14-1"><a></a><span class="kw">&lt;button</span> <span class="ot">onClick</span><span class="op">=</span><span class="va">{</span><span class="fu">manejarClick</span>()<span class="va">}</span><span class="kw">&gt;</span>Saludar<span class="kw">&lt;/button&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section class="slide level2">
 
@@ -389,9 +389,9 @@ Javier Ribal del Río
 
 <h5 id="eventos-de-teclado">Eventos de teclado</h5>
 <ul>
-<li><code>onKeyDown</code></li>
+<li><strong><code>onKeyDown</code></strong></li>
 <li><code>onKeyUp</code></li>
-<li><strong><code>onKeyPress</code></strong></li>
+<li><code>onKeyPress</code> (obsoleto, se recomienda usar <code>onKeyDown</code>)</li>
 </ul>
 </section>
 <section class="slide level2">
@@ -540,9 +540,6 @@ Javier Ribal del Río
 <li>La configuración necesaria para trabajar con React</li>
 <li>Un entorno listo para el desarrollo</li>
 </ul>
-</section>
-<section class="slide level2">
-
 
 
 </section>

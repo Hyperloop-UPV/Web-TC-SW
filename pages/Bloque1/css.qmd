@@ -2,20 +2,20 @@
 title: "CSS"
 subtitle: "Estilos básicos, clases e ID"
 author: "Javier Ribal del Río"
-date: "2025-11-28"
+date: "2026-12-11"
 date-modified: today
 affiliation: "Hyperloop UPV"
 
 format:
   html: default
-  revealjs: 
+  revealjs:
     history: false
     chalkboard: true
-    output-file: css_p.html
+    output-file: css-reveal.html
     parallax-background-image: ../../img/fondo.png
-    parallax-background-size: "cover" 
+    parallax-background-size: "cover"
   pdf: default
-format-links: 
+format-links:
   - pdf
   - format: revealjs
     text: Presentación
@@ -25,14 +25,12 @@ format-links:
 **Contenido**
 
 - Problemas del HTML
-- Formato mediente atributo `style` 
+- Formato mediante atributo `style`
 - Selectores básicos (Clases e ID)
-- Formato mediante etiqueta `style` 
+- Formato mediante etiqueta `style`
 - Formato mediante hojas de estilo
 - Etiqueta `<meta>`
 - Git y GitHub: metodología de trabajo
-
-
 
 
 ::: {.content-visible when-format="revealjs"}
@@ -54,11 +52,11 @@ Hasta el momento hemos trabajado con HTML, que a pesar de ser muy práctico para
 
 ## Formato con CSS
 
-### Atributo `style` 
+### Atributo `style`
 
 Supongamos que tenemos el siguiente elemento
 
-`<p> Hola Mundo<p>`. Por ahora el texto se mostrará en color negro, el color predeterminado de HTML para las etiquetas `<p>`
+`<p>Hola Mundo</p>`. Por ahora el texto se mostrará en color negro, el color predeterminado de HTML para las etiquetas `<p>`.
 
 > <p>Hola mundo</p>
 
@@ -68,7 +66,7 @@ Supongamos que tenemos el siguiente elemento
 
 :::
 
-Si se desea modificar el formato intrínseco de esta etiqueta `<p>` debemos incluir la propiedad `style` que, como su nombre indica nos permitirá modificar su estilo. Dentro de este atributo se ha de insertar **propiedad CSS** (no confundir con los atributos html). La propiedad CSS especifica que aspecto visual del contenido de la etiqueta. Por ejemplo, si se desea modificar el color de la letra se debe de utilizar la propiedad `color` (nótese que no lleva u).
+Si se desea modificar el formato intrínseco de esta etiqueta `<p>` debemos incluir el atributo `style` que, como su nombre indica, nos permitirá modificar su estilo. Dentro de este atributo se ha de insertar una **propiedad CSS** (no confundir con los atributos HTML). La propiedad CSS especifica qué aspecto visual del contenido de la etiqueta se modifica. Por ejemplo, si se desea modificar el color de la letra se debe de utilizar la propiedad `color` (nótese que no lleva u).
 
 ::: {.content-visible when-format="revealjs"}
 
@@ -94,7 +92,7 @@ Si se desea modificar el formato intrínseco de esta etiqueta `<p>` debemos incl
 
 :::
 
-Sí deseamos modificar más de una propiedad CSS deberemos de serparalas dentro de la etiqueta con un punto y coma
+Si deseamos modificar más de una propiedad CSS deberemos de separarlas dentro del atributo con un punto y coma:
 
 
 ```html
@@ -116,9 +114,8 @@ Sí deseamos modificar más de una propiedad CSS deberemos de serparalas dentro 
 El atributo `style` resulta útil para formatear una etiqueta individualmente, pero resulta tedioso y repetitivo para más de una etiqueta. Observe el siguiente ejemplo
 
 
-
 ```html
-<p>Autores del culteranismo marcados en rojo<p>
+<p>Autores del culteranismo marcados en rojo</p>
 
 <ul>
     <li>Francisco de Quevedo</li>
@@ -137,8 +134,8 @@ El atributo `style` resulta útil para formatear una etiqueta individualmente, p
 :::
 
 
-> <p>Autores del culteranismo marcados en rojo<p>
-> 
+> <p>Autores del culteranismo marcados en rojo</p>
+>
 > <ul>
 >     <li>Francisco de Quevedo</li>
 >     <li style="color:red; text-decoration: underline; font-size:30px;">Luis de Góngora</li>
@@ -158,10 +155,10 @@ El atributo `style` resulta útil para formatear una etiqueta individualmente, p
 **Problemas:**
 
 - Repetición de mucho código
-- Alta posibilidad error
+- Alta posibilidad de error
 - Poca escalabilidad
-  - Si añadimos por ejempo a Luis Carrillo y Sotomayor (autor culteranista) hay que volver a repetir todo el atributo
-  - Si deseasemos cambiar el color de rojo a verde deberemos modificar cada uno de los atributos
+  - Si añadimos por ejemplo a Luis Carrillo y Sotomayor (autor culteranista) hay que volver a repetir todo el atributo
+  - Si deseásemos cambiar el color de rojo a verde deberemos modificar cada uno de los atributos
 
 
 ::: {.content-visible when-format="revealjs"}
@@ -176,7 +173,7 @@ El atributo `style` resulta útil para formatear una etiqueta individualmente, p
 La solución a este problema son las clases que nos permiten *identificar* aquellos componentes con características de formato similares. Se agregan como atributos a cada etiqueta
 
 ```html
-<p>Autores del culteranismo marcados en rojo<p> <!--En este caso no se marcan en rojo-->
+<p>Autores del culteranismo marcados en rojo</p> <!--En este caso no se marcan en rojo-->
 
 <ul>
     <li>Francisco de Quevedo</li>
@@ -197,21 +194,21 @@ La solución a este problema son las clases que nos permiten *identificar* aquel
 
 ##### Etiqueta `<style>`
 
-Ahora para marcar en rojo los culterantistas se ha de indicar el formato de todos en la class `culteranista`, para ello nos definiremos una hoja de estilo que será común para todo el documento. La hoja de estilos se define en el `<head>` de la siguiente forma:
+Ahora para marcar en rojo los culteranistas se ha de indicar el formato de todos en la clase `culteranista`, para ello nos definiremos una hoja de estilo que será común para todo el documento. La hoja de estilos se define en el `<head>` de la siguiente forma:
 
 
 ```html
 <head>
-<!-- Fragemento HTML -->
+<!-- Fragmento HTML -->
 <style>
   /*Fragmento CSS*/
-  .culteranistas{  /*Nótese el punto*/
+  .culteranista{  /*Nótese el punto*/
     color: red;
-    text-size: 40px;
+    font-size: 40px;
     background-color: blue;
-    text-decoration: underline;  /*Este último ';' no es obligatorio como tal, pero es recomendable, en HTML3 y CSS2 daba error si se incluía*/
+    text-decoration: underline;  /*Este último ';' no es obligatorio, pero es recomendable*/
   }
-</style> 
+</style>
 <!--Fin de la etiqueta Style, seguimos con html-->
 </head>
 ```
@@ -222,7 +219,7 @@ Ahora para marcar en rojo los culterantistas se ha de indicar el formato de todo
 
 :::
 
-Ahora se visualizará correctamente, además se añadirá el fondo azul
+Ahora se visualizará correctamente, además se añadirá el fondo azul.
 
 
 ::: {.content-visible when-format="revealjs"}
@@ -288,18 +285,18 @@ Suponga que tenemos dos clases, una primera clase que modifica el tipo de letra 
 
 #### ID
 
-Los ID son como las clases pero solo se pueden utlizar una vez por sitio web. Es útil para cosas que no se deben repetir más de una vez por  sitio web. 
+Los ID son como las clases pero solo se pueden utilizar una vez por página. Es útil para cosas que no se deben repetir más de una vez por página.
 
 ```html
 <style>
 #principal{
-  text-align: center
-  color:blue
+  text-align: center;
+  color: blue;
 }
 </style>
 <!--[...]-->
 <div id="principal">
-  <h4>Teatro Romántico></h4>
+  <h4>Teatro Romántico</h4>
   <p>El retablo romántico se caracteriza por exaltar la libertad creadora,
     la expresión intensa de los sentimientos individuales, el gusto por lo
     misterioso y lo sublime, y la reivindicación de la imaginación frente a
@@ -334,9 +331,9 @@ Los ID son como las clases pero solo se pueden utlizar una vez por sitio web. Es
 
 La propiedad `border` es una **propiedad abreviada (shorthand)** que en realidad combina **tres propiedades más pequeñas**:
 
-- `border-width`  → grosor del borde  
-- `border-style`  → estilo del borde (solid, dashed, dotted, etc.)  
-- `border-color`  → color del borde  
+- `border-width`  → grosor del borde
+- `border-style`  → estilo del borde (solid, dashed, dotted, etc.)
+- `border-color`  → color del borde
 
 ::: {.content-visible when-format="revealjs"}
 
@@ -417,8 +414,8 @@ También pueden desdoblarse:
 
 Las propiedades **`margin`** y **`padding`** controlan el espacio alrededor de los elementos, pero cada una actúa en una zona distinta:
 
-- **`margin`** → espacio **externo**, fuera del borde del elemento  
-- **`padding`** → espacio **interno**, entre el contenido y el borde  
+- **`margin`** → espacio **externo**, fuera del borde del elemento
+- **`padding`** → espacio **interno**, entre el contenido y el borde
 
 Visualmente:
 
@@ -464,19 +461,19 @@ Visualmente:
 :::
 
 
-##### Regla *Trouble* 
+##### Regla *Trouble*
 
 
 Cuando `margin` o `padding` usan **4 valores**, el orden siempre es el mismo:
 
-`top, right, bottom, left` 
+`top, right, bottom, left`
 
 
 Para recordarlo fácilmente se utiliza la **regla mnemotécnica Trouble**:
 
-- **T** → **Top** (arriba)  
-- **R** → **Right** (derecha)  
-- **B** → **Bottom** (abajo)  
+- **T** → **Top** (arriba)
+- **R** → **Right** (derecha)
+- **B** → **Bottom** (abajo)
 - **L** → **Left** (izquierda)
 
 ::: {.content-visible when-format="revealjs"}
@@ -502,9 +499,9 @@ padding:   top   right   bottom   left;
 ::: {.callout-tip}
 ## Truco para los ingenieros: *La regla de la mano **derecha***
 
-El orden de los `margin` y de los `padding` siempre es en sentido horario. 
+El orden de los `margin` y de los `padding` siempre es en sentido horario.
 
-Por lo que podemos utilizar la regla de la mano derecha de la inducción electro magnética asumiendo que el *vector* intensidad apunta hacia la pantalla
+Por lo que podemos utilizar la regla de la mano derecha de la inducción electromagnética asumiendo que el *vector* intensidad apunta hacia la pantalla.
 
 :::
 
@@ -516,7 +513,7 @@ Por lo que podemos utilizar la regla de la mano derecha de la inducción electro
 
 ### Archivos externos CSS
 
-Incluir en la cabecerá el CSS presenta ventajas como tener la página web en un único archivo. Sin embargo en la práctica normalmente trabajaremos con más de 2 archivos por lo que incluir uno más o uno menos no marca la diferencia. Por lo que podemos separar el `css` en un archivo externo `.css`. De esta forma podremos reutilizar las hojas de estilos.
+Incluir en la cabecera el CSS presenta ventajas como tener la página web en un único archivo. Sin embargo en la práctica normalmente trabajaremos con más de 2 archivos por lo que incluir uno más o uno menos no marca la diferencia. Por lo que podemos separar el `css` en un archivo externo `.css`. De esta forma podremos reutilizar las hojas de estilos.
 
 ```html
 <head>
@@ -552,15 +549,15 @@ Estos metadatos no se muestran al usuario, pero son importantes para navegadores
 
 :::
 
-## Git & GitHub: 
+## Git y GitHub
 
 Los comandos de `git` nos permiten utilizar la `cli` para gestionar nuestro repositorio
 
 ```bash
-git init # Incializa repositorio (= crear repo con GitHub)
-git clone <url-repo> 
+git init # Inicializa repositorio (= crear repo con GitHub)
+git clone <url-repo>
 
-git add <files> # Añade los archivos a la stagging area
+git add <files> # Añade los archivos a la staging area
 git commit -m "<mensaje de commit>" # commit
 
 git push # push
@@ -569,5 +566,5 @@ git pull # pull
 git status # estado actual del repo
 git log # historia reciente del log con poco detalle de profundidad
 
-git diff <file> # muestra la diferencia entre la versión modificada ente un archivo y otro
+git diff <file> # muestra los cambios del archivo que aún no están en la staging area
 ```

@@ -6,11 +6,11 @@
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="../../site_libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.8.27">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.9.38">
 
   <meta name="author" content="Javier Ribal del Río">
-  <meta name="dcterms.date" content="2025-11-28">
+  <meta name="dcterms.date" content="2026-12-04">
   <title>Training Center SW – HTML</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -18,6 +18,9 @@
   <link rel="stylesheet" href="../../site_libs/revealjs/dist/reset.css">
   <link rel="stylesheet" href="../../site_libs/revealjs/dist/reveal.css">
   <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
     code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
     div.columns{display: flex; gap: min(4vw, 1.5em);}
@@ -96,7 +99,7 @@
     code span.vs { color: #20794d; } /* VerbatimString */
     code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
   </style>
-  <link rel="stylesheet" href="../../site_libs/revealjs/dist/theme/quarto-534cd8e3a96973385dffff3f4709048d.css">
+  <link rel="stylesheet" href="../../site_libs/revealjs/dist/theme/quarto-2740581606dc327e82f18f789b69d8a0.css">
   <link href="../../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="../../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -207,7 +210,7 @@ Javier Ribal del Río
 </div>
 </div>
 
-  <p class="date">2025-11-28</p>
+  <p class="date">2026-12-04</p>
 </section>
 <section class="slide level2">
 
@@ -223,7 +226,7 @@ Javier Ribal del Río
 <li>Bloques <code>span</code> y <code>div</code></li>
 <li>Formularios</li>
 </ul></li>
-<li>Reglas del diseño elementales</li>
+<li>Primer <em>repo</em> de Git</li>
 </ul>
 </section>
 <section id="estructura-básica-de-las-páginas-web" class="slide level2">
@@ -235,7 +238,7 @@ Javier Ribal del Río
 
 <h3 id="qué-partes-tiene-una-página-web-externas">¿Qué partes tiene una página web? (externas)</h3>
 
-<img data-src="../../img/S1-01.png" class="r-stretch"></section>
+<img data-src="../../img/S1-01.png" alt="Partes externas de una página web" class="r-stretch"></section>
 <section id="html5" class="slide level2">
 <h2>HTML5</h2>
 <h3 id="qué-es-html">¿Qué es HTML?</h3>
@@ -253,17 +256,19 @@ Javier Ribal del Río
 <span id="cb1-7"><a></a><span class="dt">&lt;</span><span class="kw">body</span><span class="dt">&gt;</span></span>
 <span id="cb1-8"><a></a></span>
 <span id="cb1-9"><a></a>  <span class="dt">&lt;</span><span class="kw">p</span><span class="dt">&gt;</span>Clase 1 del TC<span class="dt">&lt;/</span><span class="kw">p</span><span class="dt">&gt;</span></span>
-<span id="cb1-10"><a></a>  </span>
+<span id="cb1-10"><a></a></span>
 <span id="cb1-11"><a></a><span class="dt">&lt;/</span><span class="kw">body</span><span class="dt">&gt;</span></span>
 <span id="cb1-12"><a></a><span class="dt">&lt;/</span><span class="kw">html</span><span class="dt">&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section class="slide level2">
 
 <p>En el código aparecen varias <strong>etiquetas HTML</strong>, y cada una tiene una <strong>etiqueta de apertura</strong> y una <strong>etiqueta de cierre</strong> (por ejemplo, <code>&lt;p&gt;</code> y <code>&lt;/p&gt;</code>).<br>
-Estas etiquetas delimitan y organizan el contenido del documento:<br>
-- <code>&lt;head&gt;</code> agrupa la información del documento,<br>
-- <code>&lt;body&gt;</code> contiene lo que verá el usuario,<br>
-- <code>&lt;p&gt;</code> define un párrafo.</p>
+Estas etiquetas delimitan y organizan el contenido del documento:</p>
+<ul>
+<li><code>&lt;head&gt;</code> agrupa la información del documento.</li>
+<li><code>&lt;body&gt;</code> contiene lo que verá el usuario.</li>
+<li><code>&lt;p&gt;</code> define un párrafo.</li>
+</ul>
 <p>La función de las etiquetas es indicar al navegador qué es cada parte del documento y cómo debe interpretarla.</p>
 </section>
 <section class="slide level2">
@@ -282,16 +287,16 @@ Estas etiquetas delimitan y organizan el contenido del documento:<br>
 <span id="cb2-9"><a></a><span class="dt">&lt;</span><span class="kw">body</span><span class="dt">&gt;</span></span>
 <span id="cb2-10"><a></a></span>
 <span id="cb2-11"><a></a>  <span class="dt">&lt;</span><span class="kw">p</span><span class="dt">&gt;</span>Clase 1 del TC<span class="dt">&lt;/</span><span class="kw">p</span><span class="dt">&gt;</span></span>
-<span id="cb2-12"><a></a>  </span>
+<span id="cb2-12"><a></a></span>
 <span id="cb2-13"><a></a><span class="dt">&lt;/</span><span class="kw">body</span><span class="dt">&gt;</span></span>
 <span id="cb2-14"><a></a><span class="dt">&lt;/</span><span class="kw">html</span><span class="dt">&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section class="slide level2">
 
 <h3 id="body">Body</h3>
-<p>Se corresponde con todo el contenido de la página dentro podemos utilizar multitud de etiquetas, acontinuación expondremos las más importantes.</p>
-<p>Hasta el momento hemos trabajado únicamente con etiquietas invividuales, pero pronto veremos como podemos juntar varias etiquetas simples para obtener estructuras más complejas como tablas o formularios.</p>
-<p>Todo el código mostrado a partir de ahora se asume que esta correctamente ubicado dentro de una etiqueta <code>body</code></p>
+<p>Se corresponde con todo el contenido de la página; dentro podemos utilizar multitud de etiquetas, a continuación expondremos las más importantes.</p>
+<p>Hasta el momento hemos trabajado únicamente con etiquetas individuales, pero pronto veremos cómo podemos juntar varias etiquetas simples para obtener estructuras más complejas como tablas o formularios.</p>
+<p>Todo el código mostrado a partir de ahora se asume que está correctamente ubicado dentro de una etiqueta <code>body</code>.</p>
 </section>
 <section class="slide level2">
 
@@ -308,7 +313,7 @@ Estas etiquetas delimitan y organizan el contenido del documento:<br>
 <p>ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource html number-lines code-with-copy"><code class="sourceCode html"><span id="cb4-1"><a></a><span class="dt">&lt;</span><span class="kw">p</span><span class="dt">&gt;</span></span>
 <span id="cb4-2"><a></a>  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation</span>
-<span id="cb4-3"><a></a>  <span class="dt">&lt;</span><span class="kw">br</span><span class="dt">&gt;&lt;/</span><span class="kw">br</span><span class="dt">&gt;</span></span>
+<span id="cb4-3"><a></a>  <span class="dt">&lt;</span><span class="kw">br</span><span class="dt">&gt;</span></span>
 <span id="cb4-4"><a></a>  ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</span>
 <span id="cb4-5"><a></a><span class="dt">&lt;/</span><span class="kw">p</span><span class="dt">&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
@@ -335,8 +340,8 @@ Estas etiquetas delimitan y organizan el contenido del documento:<br>
 <li>Despedida</li>
 </ol>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource html number-lines code-with-copy"><code class="sourceCode html"><span id="cb6-1"><a></a><span class="dt">&lt;</span><span class="kw">ol</span><span class="dt">&gt;</span></span>
-<span id="cb6-2"><a></a>  <span class="dt">&lt;</span><span class="kw">li</span><span class="dt">&gt;</span>Recepción <span class="dt">&lt;/</span><span class="kw">li</span><span class="dt">&gt;</span></span>
-<span id="cb6-3"><a></a>  <span class="dt">&lt;</span><span class="kw">li</span><span class="dt">&gt;</span>Discruso del Rector<span class="dt">&lt;/</span><span class="kw">li</span><span class="dt">&gt;</span></span>
+<span id="cb6-2"><a></a>  <span class="dt">&lt;</span><span class="kw">li</span><span class="dt">&gt;</span>Recepción<span class="dt">&lt;/</span><span class="kw">li</span><span class="dt">&gt;</span></span>
+<span id="cb6-3"><a></a>  <span class="dt">&lt;</span><span class="kw">li</span><span class="dt">&gt;</span>Discurso del Rector<span class="dt">&lt;/</span><span class="kw">li</span><span class="dt">&gt;</span></span>
 <span id="cb6-4"><a></a>  <span class="dt">&lt;</span><span class="kw">li</span><span class="dt">&gt;</span>Despedida<span class="dt">&lt;/</span><span class="kw">li</span><span class="dt">&gt;</span></span>
 <span id="cb6-5"><a></a><span class="dt">&lt;/</span><span class="kw">ol</span><span class="dt">&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
@@ -353,7 +358,7 @@ Estas etiquetas delimitan y organizan el contenido del documento:<br>
 <section class="slide level2">
 
 <h4 id="div-divisor-y-span-span"><code>&lt;div&gt;</code> <em>Divisor</em> y <code>&lt;span&gt;</code> <em>Span</em></h4>
-<p>Etiquetas contenedores, utilizadas para agrupar otras etiquetas, no presentan ningún efecto visible intrínsico, salvo que tras utilizar <code>&lt;div&gt;</code> se produce un salto de línea. Por lo que utilizaremos <code>&lt;div&gt;</code> para agrupar grandes grupos de etiquetas y <code>&lt;span&gt;</code> para fragementos más pequeños</p>
+<p>Etiquetas contenedores, utilizadas para agrupar otras etiquetas, no presentan ningún efecto visible intrínseco, salvo que tras utilizar <code>&lt;div&gt;</code> se produce un salto de línea. Por lo que utilizaremos <code>&lt;div&gt;</code> para agrupar grandes grupos de etiquetas y <code>&lt;span&gt;</code> para fragmentos más pequeños.</p>
 </section>
 <section class="slide level2">
 
@@ -361,12 +366,12 @@ Estas etiquetas delimitan y organizan el contenido del documento:<br>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource html number-lines code-with-copy"><code class="sourceCode html"><span id="cb8-1"><a></a><span class="dt">&lt;</span><span class="kw">div</span><span class="dt">&gt;</span></span>
 <span id="cb8-2"><a></a>  <span class="dt">&lt;</span><span class="kw">h2</span><span class="dt">&gt;</span>Capítulo 2 <span class="dt">&lt;/</span><span class="kw">h2</span><span class="dt">&gt;</span></span>
 <span id="cb8-3"><a></a>  <span class="dt">&lt;</span><span class="kw">p</span><span class="dt">&gt;</span></span>
-<span id="cb8-4"><a></a>    Mio Cid Ruy Díaz por Burgos entró,<span class="dt">&lt;</span><span class="kw">br</span><span class="dt">&gt;&lt;/</span><span class="kw">br</span><span class="dt">&gt;</span></span>
-<span id="cb8-5"><a></a>    en su conpaña sessaenta pendones.<span class="dt">&lt;</span><span class="kw">br</span><span class="dt">&gt;&lt;/</span><span class="kw">br</span><span class="dt">&gt;</span></span>
-<span id="cb8-6"><a></a>    Exiénlo ver mugieres e varones,<span class="dt">&lt;</span><span class="kw">br</span><span class="dt">&gt;&lt;/</span><span class="kw">br</span><span class="dt">&gt;</span></span>
-<span id="cb8-7"><a></a>    burgeses e burgesas por las finiestras son,<span class="dt">&lt;</span><span class="kw">br</span><span class="dt">&gt;&lt;/</span><span class="kw">br</span><span class="dt">&gt;</span></span>
-<span id="cb8-8"><a></a>    plorando de los ojos, tanto avién el dolor,<span class="dt">&lt;</span><span class="kw">br</span><span class="dt">&gt;&lt;/</span><span class="kw">br</span><span class="dt">&gt;</span></span>
-<span id="cb8-9"><a></a>    de las sus bocas todos dizían una razón:<span class="dt">&lt;</span><span class="kw">br</span><span class="dt">&gt;&lt;/</span><span class="kw">br</span><span class="dt">&gt;</span></span>
+<span id="cb8-4"><a></a>    Mio Cid Ruy Díaz por Burgos entró,<span class="dt">&lt;</span><span class="kw">br</span><span class="dt">&gt;</span></span>
+<span id="cb8-5"><a></a>    en su conpaña sessaenta pendones.<span class="dt">&lt;</span><span class="kw">br</span><span class="dt">&gt;</span></span>
+<span id="cb8-6"><a></a>    Exiénlo ver mugieres e varones,<span class="dt">&lt;</span><span class="kw">br</span><span class="dt">&gt;</span></span>
+<span id="cb8-7"><a></a>    burgeses e burgesas por las finiestras son,<span class="dt">&lt;</span><span class="kw">br</span><span class="dt">&gt;</span></span>
+<span id="cb8-8"><a></a>    plorando de los ojos, tanto avién el dolor,<span class="dt">&lt;</span><span class="kw">br</span><span class="dt">&gt;</span></span>
+<span id="cb8-9"><a></a>    de las sus bocas todos dizían una razón:<span class="dt">&lt;</span><span class="kw">br</span><span class="dt">&gt;</span></span>
 <span id="cb8-10"><a></a>    — ¡Dios, qué buen vassallo, si oviesse buen señor!—</span>
 <span id="cb8-11"><a></a>  <span class="dt">&lt;/</span><span class="kw">p</span><span class="dt">&gt;</span></span>
 <span id="cb8-12"><a></a><span class="dt">&lt;/</span><span class="kw">div</span><span class="dt">&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -385,7 +390,7 @@ Estas etiquetas delimitan y organizan el contenido del documento:<br>
 <p>Etiqueta invisible</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource html number-lines code-with-copy"><code class="sourceCode html"><span id="cb10-1"><a></a><span class="dt">&lt;</span><span class="kw">p</span><span class="dt">&gt;</span>Etiqueta invisible<span class="dt">&lt;/</span><span class="kw">p</span><span class="dt">&gt;</span></span>
 <span id="cb10-2"><a></a></span>
-<span id="cb10-3"><a></a><span class="co">&lt;!-- Soy un comenario --&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb10-3"><a></a><span class="co">&lt;!-- Soy un comentario --&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section class="slide level2">
 
@@ -494,23 +499,23 @@ Total
 </section>
 <section class="slide level2">
 
-<h4 id="a-link"><code>&lt;a&gt;</code> Link</h4>
+<h4 id="a-link"><code>&lt;a&gt;</code> <em>Link</em></h4>
 <p><a href="https://hyperloopupv.com/">HyperloopUPV</a></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode numberSource html number-lines code-with-copy"><code class="sourceCode html"><span id="cb12-1"><a></a><span class="co">&lt;!-- ¿Qué pasa con la URL --&gt;</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode numberSource html number-lines code-with-copy"><code class="sourceCode html"><span id="cb12-1"><a></a><span class="co">&lt;!-- ¿Qué pasa con la URL? --&gt;</span></span>
 <span id="cb12-2"><a></a><span class="dt">&lt;</span><span class="kw">a</span><span class="dt">&gt;</span>Hyperloop UPV<span class="dt">&lt;/</span><span class="kw">a</span><span class="dt">&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section class="slide level2">
 
-<h5 id="propiedades-html">Propiedades HTML</h5>
-<p>Las etiquetas o elementos html disponen de atributos que nos permiten modificar su comportamiento interno.</p>
-<p>En el caso de las etiquetas <code>&lt;a&gt;</code> debemos de especificar en los atributos la referncia en cuestión</p>
+<h5 id="atributos-html">Atributos HTML</h5>
+<p>Las etiquetas o elementos HTML disponen de atributos que nos permiten modificar su comportamiento interno.</p>
+<p>En el caso de las etiquetas <code>&lt;a&gt;</code> debemos de especificar en los atributos la referencia en cuestión:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode numberSource html number-lines code-with-copy"><code class="sourceCode html"><span id="cb13-1"><a></a>  <span class="dt">&lt;</span><span class="kw">a</span><span class="ot"> href</span><span class="op">=</span><span class="st">"https://hyperloopupv.com/"</span><span class="dt">&gt;</span> HyperloopUPV <span class="dt">&lt;/</span><span class="kw">a</span><span class="dt">&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section class="slide level2">
 
 <h4 id="img-image"><code>&lt;img&gt;</code> <em>Image</em></h4>
 
-<img data-src="../../img/pr.jpg" class="r-stretch quarto-figure-center"><p class="caption">“Plaza de la Reina”</p><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode numberSource html number-lines code-with-copy"><code class="sourceCode html"><span id="cb14-1"><a></a><span class="dt">&lt;</span><span class="kw">img</span><span class="ot"> src</span><span class="op">=</span><span class="st">"../pr.jpg"</span><span class="ot"> alt</span><span class="op">=</span><span class="st">"Plaza con una fuente en el centro alrdedor casetas y fincas"</span><span class="dt">&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<img data-src="../../img/pr.jpg" class="r-stretch quarto-figure-center"><p class="caption">“Plaza de la Reina”</p><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode numberSource html number-lines code-with-copy"><code class="sourceCode html"><span id="cb14-1"><a></a><span class="dt">&lt;</span><span class="kw">img</span><span class="ot"> src</span><span class="op">=</span><span class="st">"../pr.jpg"</span><span class="ot"> alt</span><span class="op">=</span><span class="st">"Plaza con una fuente en el centro alrededor casetas y fincas"</span><span class="dt">&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section class="slide level2">
 
@@ -521,37 +526,37 @@ Total
 
 <h5 id="input-typetext"><code>&lt;input type="text"&gt;</code></h5>
 <form>
-<p><label for="first-name">Nombre:</label> <input type="text" name="first-name"></p>
+<p><label for="first-name">Nombre:</label> <input type="text" id="first-name" name="first-name"></p>
 </form>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode numberSource html number-lines code-with-copy"><code class="sourceCode html"><span id="cb15-1"><a></a><span class="dt">&lt;</span><span class="kw">form</span><span class="dt">&gt;</span></span>
 <span id="cb15-2"><a></a></span>
 <span id="cb15-3"><a></a>  <span class="dt">&lt;</span><span class="kw">label</span><span class="ot"> for</span><span class="op">=</span><span class="st">"first-name"</span><span class="dt">&gt;</span>Nombre:<span class="dt">&lt;/</span><span class="kw">label</span><span class="dt">&gt;</span></span>
 <span id="cb15-4"><a></a></span>
-<span id="cb15-5"><a></a>  <span class="dt">&lt;</span><span class="kw">input</span><span class="ot"> type</span><span class="op">=</span><span class="st">"text"</span><span class="ot"> name</span><span class="op">=</span><span class="st">"first-name"</span><span class="dt">/&gt;</span></span>
+<span id="cb15-5"><a></a>  <span class="dt">&lt;</span><span class="kw">input</span><span class="ot"> type</span><span class="op">=</span><span class="st">"text"</span><span class="ot"> id</span><span class="op">=</span><span class="st">"first-name"</span><span class="ot"> name</span><span class="op">=</span><span class="st">"first-name"</span><span class="dt">/&gt;</span></span>
 <span id="cb15-6"><a></a><span class="dt">&lt;/</span><span class="kw">form</span><span class="dt">&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section class="slide level2">
 
 <h5 id="input-typenumber"><code>&lt;input type="number"&gt;</code></h5>
 <form>
-<p><label for="first-name">Edad:</label> <input type="number" name="first-name"></p>
+<p><label for="age">Edad:</label> <input type="number" id="age" name="age"></p>
 </form>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode numberSource html number-lines code-with-copy"><code class="sourceCode html"><span id="cb16-1"><a></a><span class="dt">&lt;</span><span class="kw">form</span><span class="dt">&gt;</span></span>
 <span id="cb16-2"><a></a></span>
 <span id="cb16-3"><a></a>  <span class="dt">&lt;</span><span class="kw">label</span><span class="ot"> for</span><span class="op">=</span><span class="st">"age"</span><span class="dt">&gt;</span>Edad:<span class="dt">&lt;/</span><span class="kw">label</span><span class="dt">&gt;</span></span>
 <span id="cb16-4"><a></a></span>
-<span id="cb16-5"><a></a>  <span class="dt">&lt;</span><span class="kw">input</span><span class="ot"> type</span><span class="op">=</span><span class="st">"number"</span><span class="ot"> name</span><span class="op">=</span><span class="st">"age"</span><span class="ot"> </span><span class="dt">/&gt;</span></span>
+<span id="cb16-5"><a></a>  <span class="dt">&lt;</span><span class="kw">input</span><span class="ot"> type</span><span class="op">=</span><span class="st">"number"</span><span class="ot"> id</span><span class="op">=</span><span class="st">"age"</span><span class="ot"> name</span><span class="op">=</span><span class="st">"age"</span><span class="ot"> </span><span class="dt">/&gt;</span></span>
 <span id="cb16-6"><a></a><span class="dt">&lt;/</span><span class="kw">form</span><span class="dt">&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section class="slide level2">
 
 <h5 id="input-typeradio"><code>&lt;input type="radio"&gt;</code></h5>
 <form>
-<p><label for="sub">Subsistema: </label><br> <input type="radio" name="sub" value="software"> Software <br> <input type="radio" name="sub" value="firmware"> Firmware <br></p>
+<p><label>Subsistema: </label><br> <input type="radio" name="sub" value="software"> Software <br> <input type="radio" name="sub" value="firmware"> Firmware <br></p>
 </form>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode numberSource html number-lines code-with-copy"><code class="sourceCode html"><span id="cb17-1"><a></a><span class="dt">&lt;</span><span class="kw">form</span><span class="dt">&gt;</span></span>
 <span id="cb17-2"><a></a></span>
-<span id="cb17-3"><a></a>  <span class="dt">&lt;</span><span class="kw">label</span><span class="ot"> for</span><span class="op">=</span><span class="st">"sub"</span><span class="dt">&gt;</span>Subsistema: <span class="dt">&lt;/</span><span class="kw">label</span><span class="dt">&gt;&lt;</span><span class="kw">br</span><span class="ot"> </span><span class="dt">/&gt;</span></span>
+<span id="cb17-3"><a></a>  <span class="dt">&lt;</span><span class="kw">label</span><span class="dt">&gt;</span>Subsistema: <span class="dt">&lt;/</span><span class="kw">label</span><span class="dt">&gt;&lt;</span><span class="kw">br</span><span class="ot"> </span><span class="dt">/&gt;</span></span>
 <span id="cb17-4"><a></a>  <span class="dt">&lt;</span><span class="kw">input</span><span class="ot"> type</span><span class="op">=</span><span class="st">"radio"</span><span class="ot"> name</span><span class="op">=</span><span class="st">"sub"</span><span class="ot"> value</span><span class="op">=</span><span class="st">"software"</span><span class="ot"> </span><span class="dt">/&gt;</span> Software <span class="dt">&lt;</span><span class="kw">br</span><span class="ot"> </span><span class="dt">/&gt;</span></span>
 <span id="cb17-5"><a></a>  <span class="dt">&lt;</span><span class="kw">input</span><span class="ot"> type</span><span class="op">=</span><span class="st">"radio"</span><span class="ot"> name</span><span class="op">=</span><span class="st">"sub"</span><span class="ot"> value</span><span class="op">=</span><span class="st">"firmware"</span><span class="ot"> </span><span class="dt">/&gt;</span> Firmware <span class="dt">&lt;</span><span class="kw">br</span><span class="ot"> </span><span class="dt">/&gt;</span></span>
 <span id="cb17-6"><a></a></span>
@@ -561,13 +566,13 @@ Total
 
 <h5 id="input-typesubmit"><code>&lt;input type="submit"&gt;</code></h5>
 <form>
-<p><label for="first-name">Nombre:</label> <input type="text" name="first-name"> <br></p>
+<p><label for="first-name">Nombre:</label> <input type="text" id="first-name" name="first-name"> <br></p>
 <p><input type="submit"></p>
 </form>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode numberSource html number-lines code-with-copy"><code class="sourceCode html"><span id="cb18-1"><a></a><span class="dt">&lt;</span><span class="kw">form</span><span class="dt">&gt;</span></span>
 <span id="cb18-2"><a></a></span>
 <span id="cb18-3"><a></a>  <span class="dt">&lt;</span><span class="kw">label</span><span class="ot"> for</span><span class="op">=</span><span class="st">"first-name"</span><span class="dt">&gt;</span>Nombre:<span class="dt">&lt;/</span><span class="kw">label</span><span class="dt">&gt;</span></span>
-<span id="cb18-4"><a></a>  <span class="dt">&lt;</span><span class="kw">input</span><span class="ot"> type</span><span class="op">=</span><span class="st">"text"</span><span class="ot"> name</span><span class="op">=</span><span class="st">"first-name"</span><span class="dt">/&gt;</span></span>
+<span id="cb18-4"><a></a>  <span class="dt">&lt;</span><span class="kw">input</span><span class="ot"> type</span><span class="op">=</span><span class="st">"text"</span><span class="ot"> id</span><span class="op">=</span><span class="st">"first-name"</span><span class="ot"> name</span><span class="op">=</span><span class="st">"first-name"</span><span class="dt">/&gt;</span></span>
 <span id="cb18-5"><a></a></span>
 <span id="cb18-6"><a></a>  <span class="dt">&lt;</span><span class="kw">br</span><span class="dt">/&gt;</span></span>
 <span id="cb18-7"><a></a></span>
@@ -600,8 +605,8 @@ Suscribirse
 <ol start="7" type="1">
 <li>Desde la ventana del repositorio creado</li>
 <li>Code &lt;&gt; &gt; Clone &gt; HTTPS &gt; <em>Copiar URL</em></li>
-<li>Desde VScode</li>
-<li>Clonar repositorio (si no aparece F1, paleta de comandos <em>Clonar Repositorio</em>)</li>
+<li>Desde VSCode</li>
+<li>Clonar repositorio (si no aparece, F1, paleta de comandos <em>Clonar Repositorio</em>)</li>
 <li>Pegar la <em>URL</em> del repo</li>
 <li>Presionar intro (equivalente a <code>git clone</code>)</li>
 </ol>
@@ -610,15 +615,18 @@ Suscribirse
 
 <ol start="13" type="1">
 <li>Realizar cambios</li>
-<li>Desde la barra derecha seleccionar menú de Git (3 nodos interconectados por dos aristas)</li>
+<li>Desde la barra lateral seleccionar el menú de Git (3 nodos interconectados por dos aristas)</li>
 <li>Agregar presionando el + los archivos a la <em>staging area</em> (equivalente a <code>git add &lt;file&gt;</code>)</li>
 <li>Escribir mensaje de <em>commit</em> y presionar botón de confirmación (equivalente a <code>git commit</code>)</li>
 </ol>
 </section>
 <section class="slide level2">
 
-<p>Una vez se hayan realizados todos los commits deseados presionar la rueda de sincronización en la barra de estado. Este último cambio es equivalente a ejecutar <code>git pull</code> y <code>git push</code>.</p>
-<p><code>push</code> sube los cambios al repositorio remoto <code>pull</code> actualiza los cambios de repositorio remoto por el local</p>
+<p>Una vez se hayan realizado todos los <em>commits</em> deseados, presionar la rueda de sincronización en la barra de estado. Este último cambio es equivalente a ejecutar <code>git pull</code> y <code>git push</code>.</p>
+<ul>
+<li><code>push</code> sube los cambios al repositorio remoto.</li>
+<li><code>pull</code> descarga los cambios del repositorio remoto al local.</li>
+</ul>
 
 
 </section>

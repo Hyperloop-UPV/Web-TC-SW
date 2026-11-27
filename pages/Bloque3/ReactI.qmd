@@ -2,39 +2,37 @@
 title: "React I"
 subtitle: "Introducción a React, JSX"
 author: "Javier Ribal del Río"
-date: "2026-01-16"
+date: "2027-02-19"
 date-modified: today
 affiliation: "Hyperloop UPV"
 
 format:
   html: default
-  revealjs: 
+  revealjs:
     history: false
     chalkboard: true
-    output-file: reactI.html
+    output-file: ReactI-reveal.html
     parallax-background-image: ../../img/fondo.png
-    parallax-background-size: "cover" 
+    parallax-background-size: "cover"
   pdf: default
-format-links: 
+format-links:
   - pdf
   - format: revealjs
     text: Presentación
     icon: file-slides
 ---
 
-
 **Contenido**
 
 - Sintaxis JSX
 - Introducción a React
-  - Modulo React
+  - Módulo React
   - Componente React
   - Interacción React - Árbol del DOM
 - Framework
   - Concepto de Framework
-  - Uso de react a través de vite
+  - Uso de React a través de Vite
   - Perder el miedo a los frameworks
-
 
 
 ::: {.content-visible when-format="revealjs"}
@@ -49,12 +47,11 @@ format-links:
 ### ¿Qué es la sintaxis JSX?
 
 
-- **JSX (JavaScript XML)** es una extensión de JavaScript utilizada en **React**.  
-- Permite escribir estructuras similares a HTML directamente dentro del código JavaScript.  
-- Facilita la creación y lectura de interfaces de usuario, integrando lógica y presentación.  
+- **JSX (JavaScript XML)** es una extensión de JavaScript utilizada en **React**.
+- Permite escribir estructuras similares a HTML directamente dentro del código JavaScript.
+- Facilita la creación y lectura de interfaces de usuario, integrando lógica y presentación.
 - Aunque su apariencia es HTML, JSX se transpila a JavaScript puro antes de ejecutarse en el navegador.
 - *Forma cómoda de almacenar etiquetas html como variables de JS*
-
 
 
 ::: {.content-visible when-format="revealjs"}
@@ -68,13 +65,13 @@ format-links:
 
 #### Almacenar una etiqueta como una variable
 
-```js
+```jsx
 const title = <h1>Web del TC de SW</h1>;
 
 const driveIndication = (drives)? <p>Puede conducir</p> : <p>No puede conducir</p>;
 ```
 
-De esta forma la variable `title` se corresponde con una etiqueta que contiene el título. Sin embargo, como podemos podemos *utilizar* está etiqueta una vez la hemos definido como una variable.
+De esta forma la variable `title` se corresponde con una etiqueta que contiene el título. Sin embargo, ¿cómo podemos *utilizar* esta etiqueta una vez la hemos definido como una variable?
 
 
 #### Renderizar etiquetas dentro de etiquetas
@@ -87,8 +84,7 @@ const page = <div>{title}</div>
 
 ```
 
-De esta forma estámos encapsulando la etiqueta `h1` dentro del `div`. 
-
+De esta forma estamos encapsulando la etiqueta `h1` dentro del `div`.
 
 
 ::: {.content-visible when-format="revealjs"}
@@ -96,7 +92,6 @@ De esta forma estámos encapsulando la etiqueta `h1` dentro del `div`.
 ---
 
 :::
-
 
 
 #### Renderizar con el map
@@ -111,14 +106,13 @@ const listaProfesoresAsignatura = <ul>{itemsProfAsi}</ul>;
 ```
 
 
-
 ::: {.content-visible when-format="revealjs"}
 
 ---
 
 :::
 
-#### Renderizar con el map
+#### Renderizar con el map y `key`
 
 ```jsx
 const profeAsi= [["Rosa", "Macro I"], ["Gabriela", "FSO"], ["Yolanda","LTP"], ["Ferrán", "EM"], ["Pepe", "TCO"]];
@@ -127,8 +121,6 @@ const listaProfesoresAsignatura = <ul>
 {profeAsi.map((x,i) => <li key={i}>{x[1]}: {x[0]}</li>)}
 </ul>;
 ```
-
-
 
 
 ::: {.content-visible when-format="revealjs"}
@@ -141,9 +133,9 @@ const listaProfesoresAsignatura = <ul>
 
 ### Motivación
 
-Hasta el momento hemos trabajado únicamente con HTML5, el cual a pesar de ser muy eficaz, presenta el inconveniente de que no implementa ninguna clase de lógica. Es decir, si queremos repetir alguna estructura previamente definida deberemos copiarla y pegarla. Otro problema, de HTML puro es la complejidad que requiere el manejo del DOM, como ya se vio en la semana anterior. 
+Hasta el momento hemos trabajado únicamente con HTML5, el cual a pesar de ser muy eficaz, presenta el inconveniente de que no implementa ninguna clase de lógica. Es decir, si queremos repetir alguna estructura previamente definida deberemos copiarla y pegarla. Otro problema de HTML puro es la complejidad que requiere el manejo del DOM, como ya se vio en la semana anterior.
 
-Bajo este pretexto, introducimos el *framework* React diseñado por Meta.
+Bajo este pretexto, introducimos React, la librería diseñada por Meta.
 
 
 ::: {.content-visible when-format="revealjs"}
@@ -151,13 +143,11 @@ Bajo este pretexto, introducimos el *framework* React diseñado por Meta.
 ---
 
 :::
-
 
 
 ### Bases de React
 
-React es un componente basado en la sintaxis JS y en la programación funcional introducida en ES6.
-
+React es una librería basada en la sintaxis JS y en la programación funcional introducida en ES6.
 
 
 ::: {.content-visible when-format="revealjs"}
@@ -165,14 +155,13 @@ React es un componente basado en la sintaxis JS y en la programación funcional 
 ---
 
 :::
-
 
 
 ### Componente React
 
 Los componentes de React los definimos como unidades reutilizables y modulares que se implementan de esta forma: una función que devuelve un objeto de JSX
 
-```js
+```jsx
 function Saludo() {
   return <h1>Hola, mundo</h1>;
 }
@@ -181,7 +170,7 @@ function Saludo() {
 Podemos renderizar nuestro componente `Saludo` asumiendo que se comporta como una etiqueta html. Recordemos que no lo es.
 
 
-```html
+```jsx
 <main>
   <Saludo />
 </main>
@@ -195,11 +184,11 @@ Podemos renderizar nuestro componente `Saludo` asumiendo que se comporta como un
 :::
 
 
-Dentro de este componente podemos incluir lógica propia de JavaScript, de forma que al definir componente podemos dotarlo de lógica interna.
+Dentro de este componente podemos incluir lógica propia de JavaScript, de forma que al definir el componente podemos dotarlo de lógica interna.
 
 
-```js
-function DivNúmeroAleatorio() {
+```jsx
+function DivNumeroAleatorio() {
 
   let n = Math.random();
   return <div className="n-random">{n}</div>;
@@ -286,7 +275,6 @@ Uso del componente (idéntico al anterior):
 En React, el manejo de eventos se basa en los eventos del DOM, pero utilizando una sintaxis propia de JSX y siguiendo el estilo de JavaScript.
 
 
-
 ::: {.content-visible when-format="revealjs"}
 
 ---
@@ -322,13 +310,13 @@ function BotonSaludo() {
 
 La función asociada al evento **no se ejecuta al renderizar el componente**, sino únicamente cuando ocurre el evento; es decir la pasamos como un ciudadano de primera clase.
 
-```js
+```jsx
 <button onClick={manejarClick}>Saludar</button>
 ```
 
- Incorrecto:
+Incorrecto:
 
-```js
+```jsx
 <button onClick={manejarClick()}>Saludar</button>
 ```
 
@@ -366,9 +354,9 @@ React soporta la mayoría de los eventos del DOM, adaptados a la sintaxis JSX. A
 
 ##### Eventos de teclado
 
-- `onKeyDown`
+- **`onKeyDown`**
 - `onKeyUp`
-- **`onKeyPress`**
+- `onKeyPress` (obsoleto, se recomienda usar `onKeyDown`)
 
 ::: {.content-visible when-format="revealjs"}
 
@@ -566,10 +554,3 @@ Este comando genera:
 - Una estructura inicial del proyecto
 - La configuración necesaria para trabajar con React
 - Un entorno listo para el desarrollo
-
-
-::: {.content-visible when-format="revealjs"}
-
----
-
-:::

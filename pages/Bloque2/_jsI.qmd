@@ -1,17 +1,25 @@
 ---
 title: "Introducción a JS"
 subtitle: "Variables, estructuras de control y manejo de la consola"
-subject: "JavaScript"
 author: "Javier Ribal del Río"
 date: "2025-10-11"
 date-modified: today
+affiliation: "Hyperloop UPV"
 
 format:
   html: default
-  revealjs: 
+  revealjs:
     history: false
+    chalkboard: true
     output-file: jsI-reveal.html
+    parallax-background-image: ../../img/fondo.png
+    parallax-background-size: "cover"
   pdf: default
+format-links:
+  - pdf
+  - format: revealjs
+    text: Presentación
+    icon: file-slides
 ---
 
 **Contenido**
@@ -19,8 +27,7 @@ format:
 - Funcionamiento de JavaScript
 - Variables y operadores
 - Condicionales `if` y `switch`
-- Bucles `for` e `while`
-
+- Bucles `for` y `while`
 
 
 ::: {.content-visible when-format="revealjs"}
@@ -40,7 +47,7 @@ format:
 - Junto con HTML y CSS forma el trinomio esencial del desarrollo web
 
 
-La siguiente tabla recuerda las difrencias entre HTML, CSS y JS:
+La siguiente tabla recuerda las diferencias entre HTML, CSS y JS:
 
 
 ::: {.content-visible when-format="revealjs"}
@@ -48,7 +55,6 @@ La siguiente tabla recuerda las difrencias entre HTML, CSS y JS:
 ---
 
 :::
-
 
 
 | Capa           | Lenguaje   | Función principal        |
@@ -68,13 +74,13 @@ La siguiente tabla recuerda las difrencias entre HTML, CSS y JS:
 ### Características generales de JS
 
 
-- Tipado dinámico  
-- Tipado débil **Coerción Implicita**  
-- Multiparadigma  
-- Ámbito léxico (estático)  
-- Modelo basado en prototipos (polimorfismo de inclusión por composición)  
-- Funciones de primera clase  
-- Funciones de orden superior  
+- Tipado dinámico
+- Tipado débil: **coerción implícita**
+- Multiparadigma
+- Ámbito léxico (estático)
+- Modelo basado en prototipos (polimorfismo de inclusión por composición)
+- Funciones de primera clase
+- Funciones de orden superior
 
 ::: {.content-visible when-format="revealjs"}
 
@@ -84,8 +90,8 @@ La siguiente tabla recuerda las difrencias entre HTML, CSS y JS:
 
 
 - Closures / Copia viva
-- Reflexión (`Reflect`, `Proxy`, descriptores)  
-- Metaprogramación 
+- Reflexión (`Reflect`, `Proxy`, descriptores)
+- Metaprogramación
 - Sin Polimorfismo Ad-hoc de sobrecarga, ni Polimorfismo universal genérico
 
 ::: {.content-visible when-format="revealjs"}
@@ -94,24 +100,24 @@ La siguiente tabla recuerda las difrencias entre HTML, CSS y JS:
 
 :::
 
-- Ejecución single-threaded  
-- Asincronía no bloqueante  
-- Promises / async–await  
-- Garbage collection  
+- Ejecución single-threaded
+- Asincronía no bloqueante
+- Promises / async–await
+- Garbage collection
 
-- Interoperabilidad con JSON  
+- Interoperabilidad con JSON
 
 ### Tipos
 
 #### Primitivos
 
-- **string** — cadenas de texto  
-- **number** — números (enteros y decimales) 
-- **boolean** — verdadero o falso  
-- **null** — ausencia intencional de valor  
-- **undefined** — valor no inicializado  
-- **symbol** 
-- **bigint** 
+- **string** — cadenas de texto
+- **number** — números (enteros y decimales)
+- **boolean** — verdadero o falso
+- **null** — ausencia intencional de valor
+- **undefined** — valor no inicializado
+- **symbol**
+- **bigint**
 
 ::: {.content-visible when-format="revealjs"}
 
@@ -121,11 +127,11 @@ La siguiente tabla recuerda las difrencias entre HTML, CSS y JS:
 
 #### Tipos de referencia
 
-- **Object**  
-- **Array**  
-- **Func tion**  
-- **Map / Set**  
-- **Date**  
+- **Object**
+- **Array**
+- **Function**
+- **Map / Set**
+- **Date**
 
 
 ::: {.content-visible when-format="revealjs"}
@@ -135,14 +141,13 @@ La siguiente tabla recuerda las difrencias entre HTML, CSS y JS:
 :::
 
 ### Características del sistema de tipos
-- **Tipado dinámico**  
-- **Tipado débil**  
-- Los primitivos se copian **por valor**  
-- Los objetos se copian **por referencia**  
+- **Tipado dinámico**
+- **Tipado débil**
+- Los primitivos se copian **por valor**
+- Los objetos se copian **por referencia**
 
 
 ### Variables
-
 
 
 #### `let`
@@ -152,16 +157,16 @@ La siguiente tabla recuerda las difrencias entre HTML, CSS y JS:
 - Mutables
 - Hoisting
 - No globales
-- Shadowing permitido 
+- Shadowing permitido
 
 #### `const`
 
 **No son verdaderamente constantes**
 
 - Tipado: dinámico
-- Alcance: estático 
+- Alcance: estático
 - Inmutables en la referencia (no permiten reasignación)
-- Hoisting 
+- Hoisting
 - No globales
 - **Shadowing permitido**
 

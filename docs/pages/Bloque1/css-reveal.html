@@ -6,11 +6,11 @@
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="../../site_libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.8.27">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.9.38">
 
   <meta name="author" content="Javier Ribal del Río">
-  <meta name="dcterms.date" content="2025-11-28">
+  <meta name="dcterms.date" content="2026-12-11">
   <title>Training Center SW – CSS</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -18,6 +18,9 @@
   <link rel="stylesheet" href="../../site_libs/revealjs/dist/reset.css">
   <link rel="stylesheet" href="../../site_libs/revealjs/dist/reveal.css">
   <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
     code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
     div.columns{display: flex; gap: min(4vw, 1.5em);}
@@ -96,7 +99,7 @@
     code span.vs { color: #20794d; } /* VerbatimString */
     code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
   </style>
-  <link rel="stylesheet" href="../../site_libs/revealjs/dist/theme/quarto-534cd8e3a96973385dffff3f4709048d.css">
+  <link rel="stylesheet" href="../../site_libs/revealjs/dist/theme/quarto-2740581606dc327e82f18f789b69d8a0.css">
   <link href="../../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="../../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -207,14 +210,14 @@ Javier Ribal del Río
 </div>
 </div>
 
-  <p class="date">2025-11-28</p>
+  <p class="date">2026-12-11</p>
 </section>
 <section class="slide level2">
 
 <p><strong>Contenido</strong></p>
 <ul>
 <li>Problemas del HTML</li>
-<li>Formato mediente atributo <code>style</code></li>
+<li>Formato mediante atributo <code>style</code></li>
 <li>Selectores básicos (Clases e ID)</li>
 <li>Formato mediante etiqueta <code>style</code></li>
 <li>Formato mediante hojas de estilo</li>
@@ -230,7 +233,7 @@ Javier Ribal del Río
 <h2>Formato con CSS</h2>
 <h3 id="atributo-style">Atributo <code>style</code></h3>
 <p>Supongamos que tenemos el siguiente elemento</p>
-<p><code>&lt;p&gt; Hola Mundo&lt;p&gt;</code>. Por ahora el texto se mostrará en color negro, el color predeterminado de HTML para las etiquetas <code>&lt;p&gt;</code></p>
+<p><code>&lt;p&gt;Hola Mundo&lt;/p&gt;</code>. Por ahora el texto se mostrará en color negro, el color predeterminado de HTML para las etiquetas <code>&lt;p&gt;</code>.</p>
 <blockquote>
 <p>
 Hola mundo
@@ -239,7 +242,7 @@ Hola mundo
 </section>
 <section class="slide level2">
 
-<p>Si se desea modificar el formato intrínseco de esta etiqueta <code>&lt;p&gt;</code> debemos incluir la propiedad <code>style</code> que, como su nombre indica nos permitirá modificar su estilo. Dentro de este atributo se ha de insertar <strong>propiedad CSS</strong> (no confundir con los atributos html). La propiedad CSS especifica que aspecto visual del contenido de la etiqueta. Por ejemplo, si se desea modificar el color de la letra se debe de utilizar la propiedad <code>color</code> (nótese que no lleva u).</p>
+<p>Si se desea modificar el formato intrínseco de esta etiqueta <code>&lt;p&gt;</code> debemos incluir el atributo <code>style</code> que, como su nombre indica, nos permitirá modificar su estilo. Dentro de este atributo se ha de insertar una <strong>propiedad CSS</strong> (no confundir con los atributos HTML). La propiedad CSS especifica qué aspecto visual del contenido de la etiqueta se modifica. Por ejemplo, si se desea modificar el color de la letra se debe de utilizar la propiedad <code>color</code> (nótese que no lleva u).</p>
 </section>
 <section class="slide level2">
 
@@ -256,7 +259,7 @@ Hola Mundo
 </section>
 <section class="slide level2">
 
-<p>Sí deseamos modificar más de una propiedad CSS deberemos de serparalas dentro de la etiqueta con un punto y coma</p>
+<p>Si deseamos modificar más de una propiedad CSS deberemos de separarlas dentro del atributo con un punto y coma:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource html number-lines code-with-copy"><code class="sourceCode html"><span id="cb2-1"><a></a><span class="dt">&lt;</span><span class="kw">p</span><span class="ot"> style</span><span class="op">=</span><span class="st">"color:#ff0000; font-size: 44px"</span><span class="dt">&gt;</span>Hola Mundo<span class="dt">&lt;/</span><span class="kw">p</span><span class="dt">&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <blockquote>
 <p style="color:#ff0000; font-size: 44px">
@@ -268,7 +271,7 @@ Hola Mundo
 
 <h4 id="problemas-del-atributo-style">Problemas del atributo <code>style</code></h4>
 <p>El atributo <code>style</code> resulta útil para formatear una etiqueta individualmente, pero resulta tedioso y repetitivo para más de una etiqueta. Observe el siguiente ejemplo</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource html number-lines code-with-copy"><code class="sourceCode html"><span id="cb3-1"><a></a><span class="dt">&lt;</span><span class="kw">p</span><span class="dt">&gt;</span>Autores del culteranismo marcados en rojo<span class="dt">&lt;</span><span class="kw">p</span><span class="dt">&gt;</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource html number-lines code-with-copy"><code class="sourceCode html"><span id="cb3-1"><a></a><span class="dt">&lt;</span><span class="kw">p</span><span class="dt">&gt;</span>Autores del culteranismo marcados en rojo<span class="dt">&lt;/</span><span class="kw">p</span><span class="dt">&gt;</span></span>
 <span id="cb3-2"><a></a></span>
 <span id="cb3-3"><a></a><span class="dt">&lt;</span><span class="kw">ul</span><span class="dt">&gt;</span></span>
 <span id="cb3-4"><a></a>    <span class="dt">&lt;</span><span class="kw">li</span><span class="dt">&gt;</span>Francisco de Quevedo<span class="dt">&lt;/</span><span class="kw">li</span><span class="dt">&gt;</span></span>
@@ -284,8 +287,8 @@ Hola Mundo
 <blockquote>
 <p>
 Autores del culteranismo marcados en rojo
-</p><p>
-</p><ul>
+</p>
+<ul>
 <li>
 Francisco de Quevedo
 </li>
@@ -312,11 +315,11 @@ Calderón de la Barca
 <p><strong>Problemas:</strong></p>
 <ul>
 <li>Repetición de mucho código</li>
-<li>Alta posibilidad error</li>
+<li>Alta posibilidad de error</li>
 <li>Poca escalabilidad
 <ul>
-<li>Si añadimos por ejempo a Luis Carrillo y Sotomayor (autor culteranista) hay que volver a repetir todo el atributo</li>
-<li>Si deseasemos cambiar el color de rojo a verde deberemos modificar cada uno de los atributos</li>
+<li>Si añadimos por ejemplo a Luis Carrillo y Sotomayor (autor culteranista) hay que volver a repetir todo el atributo</li>
+<li>Si deseásemos cambiar el color de rojo a verde deberemos modificar cada uno de los atributos</li>
 </ul></li>
 </ul>
 </section>
@@ -325,7 +328,7 @@ Calderón de la Barca
 <h3 id="clases-e-id">Clases e ID</h3>
 <h4 id="clases">Clases</h4>
 <p>La solución a este problema son las clases que nos permiten <em>identificar</em> aquellos componentes con características de formato similares. Se agregan como atributos a cada etiqueta</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource html number-lines code-with-copy"><code class="sourceCode html"><span id="cb4-1"><a></a><span class="dt">&lt;</span><span class="kw">p</span><span class="dt">&gt;</span>Autores del culteranismo marcados en rojo<span class="dt">&lt;</span><span class="kw">p</span><span class="dt">&gt;</span> <span class="co">&lt;!--En este caso no se marcan en rojo--&gt;</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource html number-lines code-with-copy"><code class="sourceCode html"><span id="cb4-1"><a></a><span class="dt">&lt;</span><span class="kw">p</span><span class="dt">&gt;</span>Autores del culteranismo marcados en rojo<span class="dt">&lt;/</span><span class="kw">p</span><span class="dt">&gt;</span> <span class="co">&lt;!--En este caso no se marcan en rojo--&gt;</span></span>
 <span id="cb4-2"><a></a></span>
 <span id="cb4-3"><a></a><span class="dt">&lt;</span><span class="kw">ul</span><span class="dt">&gt;</span></span>
 <span id="cb4-4"><a></a>    <span class="dt">&lt;</span><span class="kw">li</span><span class="dt">&gt;</span>Francisco de Quevedo<span class="dt">&lt;/</span><span class="kw">li</span><span class="dt">&gt;</span></span>
@@ -339,24 +342,24 @@ Calderón de la Barca
 <section class="slide level2">
 
 <h5 id="etiqueta-style">Etiqueta <code>&lt;style&gt;</code></h5>
-<p>Ahora para marcar en rojo los culterantistas se ha de indicar el formato de todos en la class <code>culteranista</code>, para ello nos definiremos una hoja de estilo que será común para todo el documento. La hoja de estilos se define en el <code>&lt;head&gt;</code> de la siguiente forma:</p>
+<p>Ahora para marcar en rojo los culteranistas se ha de indicar el formato de todos en la clase <code>culteranista</code>, para ello nos definiremos una hoja de estilo que será común para todo el documento. La hoja de estilos se define en el <code>&lt;head&gt;</code> de la siguiente forma:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource html number-lines code-with-copy"><code class="sourceCode html"><span id="cb5-1"><a></a><span class="dt">&lt;</span><span class="kw">head</span><span class="dt">&gt;</span></span>
-<span id="cb5-2"><a></a><span class="co">&lt;!-- Fragemento HTML --&gt;</span></span>
+<span id="cb5-2"><a></a><span class="co">&lt;!-- Fragmento HTML --&gt;</span></span>
 <span id="cb5-3"><a></a><span class="dt">&lt;</span><span class="kw">style</span><span class="dt">&gt;</span></span>
 <span id="cb5-4"><a></a>  <span class="co">/*Fragmento CSS*/</span></span>
-<span id="cb5-5"><a></a>  <span class="fu">.culteranistas</span>{  <span class="co">/*Nótese el punto*/</span></span>
+<span id="cb5-5"><a></a>  <span class="fu">.culteranista</span>{  <span class="co">/*Nótese el punto*/</span></span>
 <span id="cb5-6"><a></a>    <span class="kw">color</span><span class="ch">:</span> <span class="cn">red</span><span class="op">;</span></span>
-<span id="cb5-7"><a></a>    text-size<span class="ch">:</span> <span class="dv">40</span><span class="dt">px</span><span class="op">;</span></span>
+<span id="cb5-7"><a></a>    <span class="kw">font-size</span><span class="ch">:</span> <span class="dv">40</span><span class="dt">px</span><span class="op">;</span></span>
 <span id="cb5-8"><a></a>    <span class="kw">background-color</span><span class="ch">:</span> <span class="cn">blue</span><span class="op">;</span></span>
-<span id="cb5-9"><a></a>    <span class="kw">text-decoration</span><span class="ch">:</span> <span class="dv">underline</span><span class="op">;</span>  <span class="co">/*Este último ';' no es obligatorio como tal, pero es recomendable, en HTML3 y CSS2 daba error si se incluía*/</span></span>
+<span id="cb5-9"><a></a>    <span class="kw">text-decoration</span><span class="ch">:</span> <span class="dv">underline</span><span class="op">;</span>  <span class="co">/*Este último ';' no es obligatorio, pero es recomendable*/</span></span>
 <span id="cb5-10"><a></a>  }</span>
-<span id="cb5-11"><a></a><span class="dt">&lt;/</span><span class="kw">style</span><span class="dt">&gt;</span> </span>
+<span id="cb5-11"><a></a><span class="dt">&lt;/</span><span class="kw">style</span><span class="dt">&gt;</span></span>
 <span id="cb5-12"><a></a><span class="co">&lt;!--Fin de la etiqueta Style, seguimos con html--&gt;</span></span>
 <span id="cb5-13"><a></a><span class="dt">&lt;/</span><span class="kw">head</span><span class="dt">&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section class="slide level2">
 
-<p>Ahora se visualizará correctamente, además se añadirá el fondo azul</p>
+<p>Ahora se visualizará correctamente, además se añadirá el fondo azul.</p>
 </section>
 <section class="slide level2">
 
@@ -408,16 +411,16 @@ San Juan de la Cruz
 <section class="slide level2">
 
 <h4 id="id">ID</h4>
-<p>Los ID son como las clases pero solo se pueden utlizar una vez por sitio web. Es útil para cosas que no se deben repetir más de una vez por sitio web.</p>
+<p>Los ID son como las clases pero solo se pueden utilizar una vez por página. Es útil para cosas que no se deben repetir más de una vez por página.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource html number-lines code-with-copy"><code class="sourceCode html"><span id="cb7-1"><a></a><span class="dt">&lt;</span><span class="kw">style</span><span class="dt">&gt;</span></span>
 <span id="cb7-2"><a></a><span class="pp">#principal</span>{</span>
-<span id="cb7-3"><a></a>  <span class="kw">text-align</span><span class="ch">:</span> <span class="dv">center</span></span>
-<span id="cb7-4"><a></a>  <span class="dv">color</span>:<span class="cn">blue</span></span>
+<span id="cb7-3"><a></a>  <span class="kw">text-align</span><span class="ch">:</span> <span class="dv">center</span><span class="op">;</span></span>
+<span id="cb7-4"><a></a>  <span class="kw">color</span><span class="ch">:</span> <span class="cn">blue</span><span class="op">;</span></span>
 <span id="cb7-5"><a></a>}</span>
 <span id="cb7-6"><a></a><span class="dt">&lt;/</span><span class="kw">style</span><span class="dt">&gt;</span></span>
 <span id="cb7-7"><a></a><span class="co">&lt;!--[...]--&gt;</span></span>
 <span id="cb7-8"><a></a><span class="dt">&lt;</span><span class="kw">div</span><span class="ot"> id</span><span class="op">=</span><span class="st">"principal"</span><span class="dt">&gt;</span></span>
-<span id="cb7-9"><a></a>  <span class="dt">&lt;</span><span class="kw">h4</span><span class="dt">&gt;</span>Teatro Romántico&gt;<span class="dt">&lt;/</span><span class="kw">h4</span><span class="dt">&gt;</span></span>
+<span id="cb7-9"><a></a>  <span class="dt">&lt;</span><span class="kw">h4</span><span class="dt">&gt;</span>Teatro Romántico<span class="dt">&lt;/</span><span class="kw">h4</span><span class="dt">&gt;</span></span>
 <span id="cb7-10"><a></a>  <span class="dt">&lt;</span><span class="kw">p</span><span class="dt">&gt;</span>El retablo romántico se caracteriza por exaltar la libertad creadora,</span>
 <span id="cb7-11"><a></a>    la expresión intensa de los sentimientos individuales, el gusto por lo</span>
 <span id="cb7-12"><a></a>    misterioso y lo sublime, y la reivindicación de la imaginación frente a</span>
@@ -441,10 +444,8 @@ El retablo romántico se caracteriza por exaltar la libertad creadora, la expres
 <h4 id="border-y-border-radius"><code>border</code> y <code>border-radius</code></h4>
 <p>La propiedad <code>border</code> es una <strong>propiedad abreviada (shorthand)</strong> que en realidad combina <strong>tres propiedades más pequeñas</strong>:</p>
 <ul>
-<li><code>border-width</code> → grosor del borde<br>
-</li>
-<li><code>border-style</code> → estilo del borde (solid, dashed, dotted, etc.)<br>
-</li>
+<li><code>border-width</code> → grosor del borde</li>
+<li><code>border-style</code> → estilo del borde (solid, dashed, dotted, etc.)</li>
 <li><code>border-color</code> → color del borde</li>
 </ul>
 </section>
@@ -493,8 +494,7 @@ El retablo romántico se caracteriza por exaltar la libertad creadora, la expres
 <h4 id="margin-y-padding"><code>margin</code> y <code>padding</code></h4>
 <p>Las propiedades <strong><code>margin</code></strong> y <strong><code>padding</code></strong> controlan el espacio alrededor de los elementos, pero cada una actúa en una zona distinta:</p>
 <ul>
-<li><strong><code>margin</code></strong> → espacio <strong>externo</strong>, fuera del borde del elemento<br>
-</li>
+<li><strong><code>margin</code></strong> → espacio <strong>externo</strong>, fuera del borde del elemento</li>
 <li><strong><code>padding</code></strong> → espacio <strong>interno</strong>, entre el contenido y el borde</li>
 </ul>
 <p>Visualmente:</p>
@@ -531,12 +531,9 @@ El retablo romántico se caracteriza por exaltar la libertad creadora, la expres
 <p><code>top, right, bottom, left</code></p>
 <p>Para recordarlo fácilmente se utiliza la <strong>regla mnemotécnica Trouble</strong>:</p>
 <ul>
-<li><strong>T</strong> → <strong>Top</strong> (arriba)<br>
-</li>
-<li><strong>R</strong> → <strong>Right</strong> (derecha)<br>
-</li>
-<li><strong>B</strong> → <strong>Bottom</strong> (abajo)<br>
-</li>
+<li><strong>T</strong> → <strong>Top</strong> (arriba)</li>
+<li><strong>R</strong> → <strong>Right</strong> (derecha)</li>
+<li><strong>B</strong> → <strong>Bottom</strong> (abajo)</li>
 <li><strong>L</strong> → <strong>Left</strong> (izquierda)</li>
 </ul>
 </section>
@@ -558,7 +555,7 @@ El retablo romántico se caracteriza por exaltar la libertad creadora, la expres
 </div>
 <div class="callout-content">
 <p>El orden de los <code>margin</code> y de los <code>padding</code> siempre es en sentido horario.</p>
-<p>Por lo que podemos utilizar la regla de la mano derecha de la inducción electro magnética asumiendo que el <em>vector</em> intensidad apunta hacia la pantalla</p>
+<p>Por lo que podemos utilizar la regla de la mano derecha de la inducción electromagnética asumiendo que el <em>vector</em> intensidad apunta hacia la pantalla.</p>
 </div>
 </div>
 </div>
@@ -566,7 +563,7 @@ El retablo romántico se caracteriza por exaltar la libertad creadora, la expres
 <section class="slide level2">
 
 <h3 id="archivos-externos-css">Archivos externos CSS</h3>
-<p>Incluir en la cabecerá el CSS presenta ventajas como tener la página web en un único archivo. Sin embargo en la práctica normalmente trabajaremos con más de 2 archivos por lo que incluir uno más o uno menos no marca la diferencia. Por lo que podemos separar el <code>css</code> en un archivo externo <code>.css</code>. De esta forma podremos reutilizar las hojas de estilos.</p>
+<p>Incluir en la cabecera el CSS presenta ventajas como tener la página web en un único archivo. Sin embargo en la práctica normalmente trabajaremos con más de 2 archivos por lo que incluir uno más o uno menos no marca la diferencia. Por lo que podemos separar el <code>css</code> en un archivo externo <code>.css</code>. De esta forma podremos reutilizar las hojas de estilos.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode numberSource html number-lines code-with-copy"><code class="sourceCode html"><span id="cb13-1"><a></a><span class="dt">&lt;</span><span class="kw">head</span><span class="dt">&gt;</span></span>
 <span id="cb13-2"><a></a>    <span class="dt">&lt;</span><span class="kw">title</span><span class="dt">&gt;</span>Mi Página<span class="dt">&lt;/</span><span class="kw">title</span><span class="dt">&gt;</span></span>
 <span id="cb13-3"><a></a>    <span class="dt">&lt;</span><span class="kw">link</span><span class="ot"> rel</span><span class="op">=</span><span class="st">"stylesheet"</span><span class="ot"> href</span><span class="op">=</span><span class="st">"styles.css"</span><span class="dt">&gt;</span></span>
@@ -582,13 +579,13 @@ El retablo romántico se caracteriza por exaltar la libertad creadora, la expres
 <span id="cb14-5"><a></a>    <span class="dt">&lt;</span><span class="kw">link</span><span class="ot"> rel</span><span class="op">=</span><span class="st">"stylesheet"</span><span class="ot"> href</span><span class="op">=</span><span class="st">"styles.css"</span><span class="dt">&gt;</span></span>
 <span id="cb14-6"><a></a><span class="dt">&lt;/</span><span class="kw">head</span><span class="dt">&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="git-github" class="slide level2">
-<h2>Git &amp; GitHub:</h2>
+<section id="git-y-github" class="slide level2">
+<h2>Git y GitHub</h2>
 <p>Los comandos de <code>git</code> nos permiten utilizar la <code>cli</code> para gestionar nuestro repositorio</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb15-1"><a></a><span class="fu">git</span> init <span class="co"># Incializa repositorio (= crear repo con GitHub)</span></span>
-<span id="cb15-2"><a></a><span class="fu">git</span> clone <span class="op">&lt;</span>url-repo<span class="op">&gt;</span> </span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb15-1"><a></a><span class="fu">git</span> init <span class="co"># Inicializa repositorio (= crear repo con GitHub)</span></span>
+<span id="cb15-2"><a></a><span class="fu">git</span> clone <span class="op">&lt;</span>url-repo<span class="op">&gt;</span></span>
 <span id="cb15-3"><a></a></span>
-<span id="cb15-4"><a></a><span class="fu">git</span> add <span class="op">&lt;</span>files<span class="op">&gt;</span> <span class="co"># Añade los archivos a la stagging area</span></span>
+<span id="cb15-4"><a></a><span class="fu">git</span> add <span class="op">&lt;</span>files<span class="op">&gt;</span> <span class="co"># Añade los archivos a la staging area</span></span>
 <span id="cb15-5"><a></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">"&lt;mensaje de commit&gt;"</span> <span class="co"># commit</span></span>
 <span id="cb15-6"><a></a></span>
 <span id="cb15-7"><a></a><span class="fu">git</span> push <span class="co"># push</span></span>
@@ -597,7 +594,7 @@ El retablo romántico se caracteriza por exaltar la libertad creadora, la expres
 <span id="cb15-10"><a></a><span class="fu">git</span> status <span class="co"># estado actual del repo</span></span>
 <span id="cb15-11"><a></a><span class="fu">git</span> log <span class="co"># historia reciente del log con poco detalle de profundidad</span></span>
 <span id="cb15-12"><a></a></span>
-<span id="cb15-13"><a></a><span class="fu">git</span> diff <span class="op">&lt;</span>file<span class="op">&gt;</span> <span class="co"># muestra la diferencia entre la versión modificada ente un archivo y otro</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb15-13"><a></a><span class="fu">git</span> diff <span class="op">&lt;</span>file<span class="op">&gt;</span> <span class="co"># muestra los cambios del archivo que aún no están en la staging area</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 
 
 </section>
