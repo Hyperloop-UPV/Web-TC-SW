@@ -102,6 +102,8 @@ format:
     documentclass: article
     toc: true
     number-sections: true
+    toc-title: "Índice"
+    toccolor: black
     geometry:
       - margin=2.5cm
     include-in-header: headfoot.tex
