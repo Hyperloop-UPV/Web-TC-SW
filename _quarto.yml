@@ -49,14 +49,24 @@ website:
               - pages/Bloque1/t2.qmd
               - pages/Bloque1/MAcss.qmd
               - pages/Bloque1/t2a.qmd
-      - section: "Bloque II Programación"
+      - section: pages/Bloque2/bloque2.qmd
         contents:
-          - section: "Repaso Intensivo"
+          - section: "Semana 3"
+            contents:
+              - pages/Bloque2/jsI.qmd
+              - pages/Bloque2/t3.qmd
+              - pages/Bloque2/MAcss2.qmd
+              - pages/Bloque2/t3a.qmd
+          - section: "Semana 4"
             contents: 
-            - pages/Bloque2/intensivo.qmd
-            - pages/Bloque2/ti.qmd
-            - pages/Bloque2/MAclases.qmd
-            - pages/Bloque2/tia.qmd
+            - "Proximamente"
+          - section: "Semana 5"
+          # - section: "Repaso Intensivo"
+          #   contents: 
+          #   - pages/Bloque2/intensivo.qmd
+          #   - pages/Bloque2/ti.qmd
+          #   - pages/Bloque2/MAclases.qmd
+          #   - pages/Bloque2/tia.qmd
             
       - section: "Bloque III Interacción"
         contents:
@@ -64,7 +74,6 @@ website:
             contents: 
             - pages/Bloque3/DOM.qmd
             - pages/Bloque3/t6.qmd
-            - pages/Bloque3/MAcss2.qmd
 
           - section: "Semana 7"
             contents: 

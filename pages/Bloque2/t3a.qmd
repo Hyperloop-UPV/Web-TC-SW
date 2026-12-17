@@ -1,0 +1,17 @@
+---
+title: "TA3: Web de HL III"
+author: "Pau Minguet Micó"
+date: "2026-12-16"
+date-modified: today
+affiliation: "Hyperloop UPV"
+---
+
+En las tareas anteriores construimos la web de Hyperloop y le dimos un estilo propio. Ahora es un buen momento para mejorar su distribución utilizando Flexbox y Grid.
+
+Se debe incorporar una barra de navegación mediante **Flexbox** y organizar el apartado de integrantes mediante **Grid**. A partir de estos dos elementos, puede modificar la estructura y el diseño de la página como considere oportuno.
+
+El objetivo de esta tarea es evaluar las habilidades de diseño e investigación, por lo que no hay un ejemplo concreto que imitar. Se recomienda experimentar con las propiedades del [material adicional](MAcss2.qmd) y comprobar cómo se comporta la página al cambiar el tamaño de la ventana.
+
+Si no se realizaron las tareas anteriores, puede utilizar la [web de la tarea de CSS](../Bloque1/t2-solu.html) como base sobre la que trabajar.
+
+La entrega se realizará a través de **GitHub**, incorporando los cambios al repositorio personal de tareas.
