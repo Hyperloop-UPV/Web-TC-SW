@@ -1,0 +1,97 @@
+---
+title: "T3: ¿Entramos en la Discoteca?"
+author: "Pau Minguet Micó"
+date: "2026-12-16"
+date-modified: today
+affiliation: "Hyperloop UPV"
+---
+
+## Objetivo de la tarea
+
+El objetivo de esta tarea es aplicar el uso de variables, operadores aritméticos, comparaciones y estructuras condicionales en JavaScript.
+
+Se debe implementar un programa que compruebe el DNI y la edad de una persona, determine si puede acceder a una discoteca y calcule el precio de su entrada.
+
+## Datos de partida
+
+Defina las siguientes variables al principio del archivo:
+
+```js
+const edad = 19;
+const numeroDni = 12345678;
+const letraDni = "Z";
+const tieneDescuento = true;
+```
+
+La letra del DNI debe introducirse en mayúsculas. Para realizar las comprobaciones, modifique los valores de estas variables y ejecute de nuevo el programa.
+
+## Realización de la tarea
+
+### 1. Validación de los datos
+
+Compruebe que:
+
+- La edad es un número entero comprendido entre **0 y 120**, ambos incluidos.
+- El número del DNI es un entero comprendido entre **0 y 99999999**, ambos incluidos.
+
+Si algún dato no es válido, muestre por consola el error correspondiente. En ese caso, no se debe continuar con la comprobación de acceso ni con el cálculo del precio.
+
+### 2. Comprobación del DNI
+
+La letra del DNI se obtiene calculando el resto de dividir su número entre **23**. El resultado indica una posición en la siguiente cadena:
+
+```js
+const letrasDni = "TRWAGMYFPDXBNJZSQVHLCKE";
+```
+
+Las posiciones comienzan en **0**. Para consultar una posición de una cadena puede utilizar:
+
+```js
+letrasDni[posicion]
+```
+
+Calcule la letra correspondiente al número introducido y compárela con `letraDni`.
+
+### 3. Control de acceso
+
+El acceso estará permitido únicamente cuando:
+
+- El DNI sea correcto.
+- La persona tenga **18 años o más**.
+
+Si se deniega el acceso, indique el motivo. Si el DNI es incorrecto, ese motivo tendrá prioridad sobre la edad.
+
+### 4. Precio de la entrada
+
+Cuando el acceso esté permitido, calcule el precio según estos criterios:
+
+| Edad | Precio |
+|---|---:|
+| De 18 a 24 años | 10 € |
+| A partir de 25 años | 15 € |
+
+Si `tieneDescuento` es `true`, aplique un descuento del **20 %** sobre el precio correspondiente.
+
+Muestre por consola el precio final.
+
+## Comprobaciones
+
+Pruebe el programa, como mínimo, con los siguientes casos:
+
+- Datos no válidos.
+- DNI incorrecto.
+- Persona menor de edad con DNI correcto.
+- Persona de 18 a 24 años sin descuento.
+- Persona de 25 años o más con descuento.
+
+## Entregar
+
+Se debe entregar un único archivo `.js` con la solución. Incluya al final, como comentarios, los datos utilizados en las pruebas y los resultados esperados.
+
+La entrega se realizará a través de GitHub, añadiendo el archivo al repositorio personal de tareas. Se deben subir los cambios al repositorio remoto para que la entrega esté disponible en GitHub.
+
+Para ejecutar el programa:
+
+```bash
+node tarea3.js
+```

@@ -1,47 +1,39 @@
 ---
-title: "Introducción a JS"
-subtitle: "Variables, estructuras de control y manejo de la consola"
+title: "JS I: Introducción a JavaScript"
+subtitle: "Variables, operadores y estructuras de control"
 subject: "JavaScript"
-author: "Javier Ribal del Río"
-date: "2025-10-11"
+author: 
+  - "Javier Ribal del Río"
+  - "Pau Minguet Micó"
 date-modified: today
+affiliation: "Hyperloop UPV"
 
 format:
   html: default
-  revealjs: 
+  revealjs:
     history: false
+    chalkboard: true
     output-file: jsI-reveal.html
+    parallax-background-image: ../../img/fondo.png
+    parallax-background-size: "cover"
   pdf: default
+format-links:
+  - pdf
+  - format: revealjs
+    text: Presentación
+    icon: file-slides
 ---
 
 **Contenido**
 
-- Funcionamiento de JavaScript
-- Variables y operadores
+- Introducción a JavaScript y uso de la consola
+- Variables y tipos básicos
+- Aritmética y operadores
+- Cadenas de texto
+- Comparaciones y operadores lógicos
 - Condicionales `if` y `switch`
-- Bucles `for` e `while`
-
-
-
-::: {.content-visible when-format="revealjs"}
-
----
-
-:::
-
-## Introducción a JS
-
-### ¿Qué es JavaScript?
-
-- Es el lenguaje de programación del navegador.
-- Creado en 1995 por Brendan Eich
-- Permite crear comportamientos dinámicos: responder a clics, validar formularios, mostrar u ocultar elementos, generar contenido nuevo, etc.
-- Se ejecuta directamente en el navegador, sin necesidad de instalación.
-- Junto con HTML y CSS forma el trinomio esencial del desarrollo web
-
-
-La siguiente tabla recuerda las difrencias entre HTML, CSS y JS:
-
+- Bucles `while` y `for`
+- Validación de datos
 
 ::: {.content-visible when-format="revealjs"}
 
@@ -49,13 +41,9 @@ La siguiente tabla recuerda las difrencias entre HTML, CSS y JS:
 
 :::
 
+## Introducción a JavaScript
 
-
-| Capa           | Lenguaje   | Función principal        |
-| -------------- | ---------- | ------------------------ |
-| Contenido      | HTML       | Estructura del documento |
-| Presentación   | CSS        | Apariencia y diseño      |
-| Comportamiento | JavaScript | Interactividad y lógica  |
+JavaScript permite añadir comportamiento a una página web: responder a una acción del usuario, realizar cálculos o comprobar los datos de un formulario.
 
 ::: {.content-visible when-format="revealjs"}
 
@@ -63,18 +51,13 @@ La siguiente tabla recuerda las difrencias entre HTML, CSS y JS:
 
 :::
 
-## Programación en JS
+La siguiente tabla recuerda la función de cada uno de los lenguajes que hemos trabajado:
 
-### Características generales de JS
-
-
-- Tipado dinámico  
-- Tipado débil **Coerción Implicita**  
-- Multiparadigma  
-- Ámbito léxico (estático)  
-- Modelo basado en prototipos (polimorfismo de inclusión por composición)  
-- Funciones de primera clase  
-- Funciones de orden superior  
+| Capa | Lenguaje | Función principal |
+|---|---|---|
+| Contenido | HTML | Estructura del documento |
+| Presentación | CSS | Apariencia y diseño |
+| Comportamiento | JavaScript | Interactividad y lógica |
 
 ::: {.content-visible when-format="revealjs"}
 
@@ -82,11 +65,7 @@ La siguiente tabla recuerda las difrencias entre HTML, CSS y JS:
 
 :::
 
-
-- Closures / Copia viva
-- Reflexión (`Reflect`, `Proxy`, descriptores)  
-- Metaprogramación 
-- Sin Polimorfismo Ad-hoc de sobrecarga, ni Polimorfismo universal genérico
+JavaScript se puede ejecutar en el navegador. También se puede utilizar desde la terminal mediante **Node.js**, que permite ejecutar archivos JavaScript fuera del navegador.
 
 ::: {.content-visible when-format="revealjs"}
 
@@ -94,24 +73,19 @@ La siguiente tabla recuerda las difrencias entre HTML, CSS y JS:
 
 :::
 
-- Ejecución single-threaded  
-- Asincronía no bloqueante  
-- Promises / async–await  
-- Garbage collection  
+### Ejecución de un archivo
 
-- Interoperabilidad con JSON  
+Defina un archivo llamado `clase3.js` e incluya el siguiente código:
 
-### Tipos
+```js
+console.log("Hola, Hyperloop");
+```
 
-#### Primitivos
+Abra la terminal en la carpeta que contiene el archivo y ejecute:
 
-- **string** — cadenas de texto  
-- **number** — números (enteros y decimales) 
-- **boolean** — verdadero o falso  
-- **null** — ausencia intencional de valor  
-- **undefined** — valor no inicializado  
-- **symbol** 
-- **bigint** 
+```bash
+node clase3.js
+```
 
 ::: {.content-visible when-format="revealjs"}
 
@@ -119,14 +93,16 @@ La siguiente tabla recuerda las difrencias entre HTML, CSS y JS:
 
 :::
 
-#### Tipos de referencia
+`console.log` permite mostrar información por consola. Puede utilizarse para mostrar texto, valores de variables y resultados de operaciones.
 
-- **Object**  
-- **Array**  
-- **Func tion**  
-- **Map / Set**  
-- **Date**  
+```js
+const miembros = 12;
 
+console.log("Miembros del equipo:", miembros);
+console.log(4 + 3); // 7
+```
+
+Guarde el archivo antes de ejecutarlo de nuevo para comprobar los cambios.
 
 ::: {.content-visible when-format="revealjs"}
 
@@ -134,44 +110,610 @@ La siguiente tabla recuerda las difrencias entre HTML, CSS y JS:
 
 :::
 
-### Características del sistema de tipos
-- **Tipado dinámico**  
-- **Tipado débil**  
-- Los primitivos se copian **por valor**  
-- Los objetos se copian **por referencia**  
+## Variables y tipos básicos
 
+::: {.content-visible when-format="revealjs"}
 
-### Variables
+---
 
+:::
 
+### Declaración de variables
 
-#### `let`
+En JavaScript moderno se utilizan **`let`** y **`const`** para declarar variables.
 
-- Tipado: dinámico
-- Alcance: estático
-- Mutables
-- Hoisting
-- No globales
-- Shadowing permitido 
+- `let`: permite asignar un nuevo valor a la variable.
+- `const`: debe recibir un valor al declararse y no permite reasignación.
 
-#### `const`
+::: {.content-visible when-format="revealjs"}
 
-**No son verdaderamente constantes**
+---
 
-- Tipado: dinámico
-- Alcance: estático 
-- Inmutables en la referencia (no permiten reasignación)
-- Hoisting 
-- No globales
-- **Shadowing permitido**
+:::
 
-#### var
+```js
+let miembros = 12;
+miembros = 13;
 
-**No se usa**
+const equipo = "Hyperloop UPV";
 
-- Tipado: dinámico
-- Alcance: de función (no de bloque)
-- Mutables
-- Hoisting (inicializadas como undefined)
-- Globales si se declaran en el ámbito global (propiedad de window/globalThis)
-- Shadowing permitido, pero con reglas inconsistentes (puede causar illegal shadowing en combinación con let/const)
+console.log(miembros); // 13
+console.log(equipo);   // Hyperloop UPV
+
+// equipo = "Otro equipo"; // Error: const no permite reasignación
+```
+
+::: {.content-visible when-format="revealjs"}
+
+---
+
+:::
+
+Utilice `const` cuando no sea necesario reasignar el valor y `let` cuando este deba cambiar durante la ejecución. En esta sesión trabajaremos con valores primitivos; la modificación del contenido de arrays y objetos se tratará en las siguientes clases.
+
+También existe `var`, que aparece en código antiguo. Para los ejercicios de esta sesión se deben utilizar `let` y `const`.
+
+::: {.content-visible when-format="revealjs"}
+
+---
+
+:::
+
+### Tipos básicos
+
+| Tipo | Descripción | Ejemplos |
+|---|---|---|
+| `number` | Números enteros y decimales | `12`, `1.8`, `-3` |
+| `string` | Cadenas de texto | `"Hyperloop"`, `"Z"` |
+| `boolean` | Valores lógicos | `true`, `false` |
+
+::: {.content-visible when-format="revealjs"}
+
+---
+
+:::
+
+```js
+const miembros = 12;
+const altura = 1.8;
+const nombre = "Javier";
+const disponible = true;
+```
+
+Los decimales se escriben con **punto**. Los textos deben ir entre comillas y los valores `true` y `false` se escriben sin comillas.
+
+::: {.content-visible when-format="revealjs"}
+
+---
+
+:::
+
+### `null` y `undefined`
+
+- `undefined`: valor de una variable declarada a la que todavía no se ha asignado un valor.
+- `null`: valor utilizado para representar una ausencia intencionada.
+
+```js
+let direccion;
+const ordenador = null;
+
+console.log(direccion); // undefined
+console.log(ordenador); // null
+```
+
+::: {.content-visible when-format="revealjs"}
+
+---
+
+:::
+
+### Tipado dinámico
+
+JavaScript es de **tipado dinámico**: el tipo depende del valor y una variable declarada con `let` puede recibir valores de distintos tipos.
+
+```js
+let dato = "hola";
+dato = 42;
+dato = true;
+```
+
+Este comportamiento no debe confundirse con *shadowing*, que consiste en declarar una variable con el mismo nombre que otra en un ámbito interior.
+
+::: {.content-visible when-format="revealjs"}
+
+---
+
+:::
+
+### Comprobación del tipo
+
+El operador `typeof` permite consultar el tipo de un valor.
+
+```js
+console.log(typeof 12);        // number
+console.log(typeof "12");      // string
+console.log(typeof true);      // boolean
+console.log(typeof undefined); // undefined
+```
+
+El número `12` y el texto `"12"` son valores de tipos distintos. Esta diferencia es importante al realizar operaciones y validar los datos de entrada.
+
+::: {.content-visible when-format="revealjs"}
+
+---
+
+:::
+
+## Aritmética y operadores
+
+::: {.content-visible when-format="revealjs"}
+
+---
+
+:::
+
+### Operadores aritméticos
+
+| Operador | Operación | Ejemplo | Resultado |
+|---|---|---|---:|
+| `+` | Suma | `12 + 4` | 16 |
+| `-` | Resta | `12 - 4` | 8 |
+| `*` | Multiplicación | `12 * 4` | 48 |
+| `/` | División | `12 / 4` | 3 |
+| `%` | Resto de la división | `13 % 4` | 1 |
+| `**` | Potencia | `2 ** 3` | 8 |
+
+::: {.content-visible when-format="revealjs"}
+
+---
+
+:::
+
+Se pueden utilizar paréntesis para indicar el orden de las operaciones.
+
+```js
+console.log(2 + 3 * 4);   // 14
+console.log((2 + 3) * 4); // 20
+```
+
+::: {.content-visible when-format="revealjs"}
+
+---
+
+:::
+
+### Operadores de asignación
+
+```js
+let total = 12;
+
+total += 4; // Equivale a total = total + 4
+total -= 2; // Equivale a total = total - 2
+total *= 3; // Equivale a total = total * 3
+total /= 2; // Equivale a total = total / 2
+
+console.log(total); // 21
+```
+
+::: {.content-visible when-format="revealjs"}
+
+---
+
+:::
+
+Los operadores `++` y `--` permiten incrementar o reducir una variable en una unidad.
+
+```js
+let contador = 0;
+contador++;
+console.log(contador); // 1
+contador--;
+console.log(contador); // 0
+```
+
+::: {.content-visible when-format="revealjs"}
+
+---
+
+:::
+
+### Resto de una división
+
+El operador `%` devuelve el resto de una división. No calcula un porcentaje.
+
+```js
+console.log(14 % 3); // 2, porque 14 = 3 * 4 + 2
+console.log(12 % 3); // 0, porque la división es exacta
+console.log(7 % 2);  // 1
+```
+
+::: {.content-visible when-format="revealjs"}
+
+---
+
+:::
+
+El resto permite comprobar, por ejemplo, si un número es par o si es un número entero.
+
+```js
+console.log(8 % 2 === 0);   // true: 8 es par
+console.log(8 % 1 === 0);   // true: 8 es entero
+console.log(8.5 % 1 === 0); // false: 8.5 no es entero
+```
+
+::: {.content-visible when-format="revealjs"}
+
+---
+
+:::
+
+### Cálculo de porcentajes
+
+Para calcular un porcentaje se debe multiplicar por su valor y dividir entre 100.
+
+```js
+const precio = 50;
+const porcentaje = 20;
+const descuento = precio * porcentaje / 100;
+const precioFinal = precio - descuento;
+
+console.log(descuento);   // 10
+console.log(precioFinal); // 40
+```
+
+::: {.content-visible when-format="revealjs"}
+
+---
+
+:::
+
+## Cadenas de texto
+
+::: {.content-visible when-format="revealjs"}
+
+---
+
+:::
+
+### Concatenación
+
+El operador `+` también se utiliza para unir cadenas de texto.
+
+```js
+const nombre = "Javier";
+console.log("Hola, " + nombre); // Hola, Javier
+
+console.log(5 + 5);   // 10
+console.log("5" + 5); // 55
+```
+
+Si uno de los operandos es una cadena, la suma con un número produce una concatenación. Por ello, es necesario distinguir entre un dato numérico y un texto que contiene dígitos.
+
+::: {.content-visible when-format="revealjs"}
+
+---
+
+:::
+
+### Acceso a los caracteres
+
+Las posiciones de una cadena comienzan en **0**. Para consultar una posición se utiliza su índice entre corchetes.
+
+```js
+const palabra = "SOFTWARE";
+
+console.log(palabra[0]);     // S
+console.log(palabra[3]);     // T
+console.log(palabra.length); // 8
+```
+
+La propiedad `length` indica el número de caracteres. En este ejemplo, las posiciones válidas van de 0 a 7.
+
+::: {.content-visible when-format="revealjs"}
+
+---
+
+:::
+
+## Comparaciones y operadores lógicos
+
+::: {.content-visible when-format="revealjs"}
+
+---
+
+:::
+
+### Comparaciones
+
+Las comparaciones producen un valor booleano: `true` o `false`.
+
+::: {.content-visible when-format="revealjs"}
+
+---
+
+:::
+
+| Operador | Significado |
+|---|---|
+| `===` | Igualdad estricta: sin conversión de tipos |
+| `!==` | Desigualdad estricta |
+| `>` | Mayor que |
+| `<` | Menor que |
+| `>=` | Mayor o igual que |
+| `<=` | Menor o igual que |
+
+::: {.content-visible when-format="revealjs"}
+
+---
+
+:::
+
+```js
+console.log(5 === 5);   // true
+console.log(5 === "5"); // false
+console.log(5 !== 3);   // true
+console.log(12 >= 12);  // true
+```
+
+También existen `==` y `!=`, que pueden convertir los tipos antes de comparar. En los ejercicios se deben utilizar **`===` y `!==`** para las comparaciones de igualdad y desigualdad.
+
+No se debe confundir `=`, que asigna un valor, con `===`, que compara valores.
+
+::: {.content-visible when-format="revealjs"}
+
+---
+
+:::
+
+### Operadores lógicos
+
+Los operadores lógicos permiten combinar o negar condiciones.
+
+| Operador | Significado | Resultado al combinar condiciones |
+|---|---|---|
+| `&&` | Y | `true` si ambas condiciones son verdaderas |
+| `||` | O | `true` si al menos una condición es verdadera |
+| `!` | No | Invierte el valor booleano |
+
+::: {.content-visible when-format="revealjs"}
+
+---
+
+:::
+
+```js
+const temperatura = 24;
+const conectado = true;
+
+console.log(temperatura >= 10 && temperatura <= 30); // true
+console.log(temperatura < 10 || temperatura > 30);   // false
+console.log(!conectado);                             // false
+```
+
+Para comprobar un intervalo, escriba las dos comparaciones y únalas mediante `&&`. No se debe escribir `10 <= temperatura <= 30`, ya que JavaScript no interpreta esa expresión como un intervalo.
+
+::: {.content-visible when-format="revealjs"}
+
+---
+
+:::
+
+## Estructuras de control
+
+::: {.content-visible when-format="revealjs"}
+
+---
+
+:::
+
+### Condicionales: `if`, `else if` y `else`
+
+Los condicionales permiten ejecutar un bloque de código cuando se cumple una condición.
+
+```js
+const temperatura = 24;
+
+if (temperatura < 10) {
+  console.log("Temperatura baja");
+} else if (temperatura <= 30) {
+  console.log("Temperatura dentro del intervalo de trabajo");
+} else {
+  console.log("Temperatura alta");
+}
+```
+
+::: {.content-visible when-format="revealjs"}
+
+---
+
+:::
+
+Las condiciones se comprueban en orden. Se ejecuta únicamente el primer bloque cuya condición sea verdadera. Si ninguna se cumple, se ejecuta `else`.
+
+Las llaves `{ }` delimitan el código de cada bloque.
+
+::: {.content-visible when-format="revealjs"}
+
+---
+
+:::
+
+### Condicionales anidados
+
+Un condicional puede incluir otro en su interior. Esto permite realizar una comprobación únicamente cuando se ha superado una anterior.
+
+::: {.content-visible when-format="revealjs"}
+
+---
+
+:::
+
+```js
+const conectado = true;
+const temperatura = 24;
+
+if (!conectado) {
+  console.log("No se pueden consultar los datos");
+} else {
+  if (temperatura > 30) {
+    console.log("Revisar la temperatura");
+  } else {
+    console.log("Temperatura correcta");
+  }
+}
+```
+
+Si `conectado` es `false`, no se realiza la comprobación de temperatura. Esta estructura permite establecer un orden de prioridad entre las comprobaciones.
+
+::: {.content-visible when-format="revealjs"}
+
+---
+
+:::
+
+### Selección de casos: `switch`
+
+`switch` permite comparar un valor con varios casos concretos.
+
+```js
+const estado = "pruebas";
+
+switch (estado) {
+  case "parado":
+    console.log("El sistema está detenido");
+    break;
+  case "pruebas":
+    console.log("El sistema está en pruebas");
+    break;
+  default:
+    console.log("Estado desconocido");
+}
+```
+
+::: {.content-visible when-format="revealjs"}
+
+---
+
+:::
+
+`break` termina la ejecución del `switch`. Si se omite, la ejecución continúa por los siguientes casos. `default` se ejecuta cuando no hay coincidencias.
+
+::: {.content-visible when-format="revealjs"}
+
+---
+
+:::
+
+### Bucle `while`
+
+Un bucle permite repetir un bloque de código. `while` comprueba la condición antes de cada repetición y continúa mientras sea verdadera.
+
+```js
+let contador = 1;
+
+while (contador <= 5) {
+  console.log(contador);
+  contador++;
+}
+```
+
+::: {.content-visible when-format="revealjs"}
+
+---
+
+:::
+
+El ejemplo muestra los números del 1 al 5. Si la condición es falsa desde el principio, el bloque no se ejecuta.
+
+Es necesario actualizar las variables que intervienen en la condición. Si se elimina `contador++`, la condición del ejemplo siempre será verdadera y se producirá un **bucle infinito**.
+
+::: {.content-visible when-format="revealjs"}
+
+---
+
+:::
+
+### Bucle `for`
+
+`for` permite reunir la inicialización, la condición y la actualización en una misma estructura.
+
+```js
+for (let i = 1; i <= 5; i++) {
+  console.log(i);
+}
+```
+
+::: {.content-visible when-format="revealjs"}
+
+---
+
+:::
+
+En este ejemplo:
+
+1. `let i = 1` se ejecuta una vez, antes de comenzar el bucle.
+2. `i <= 5` se comprueba antes de cada repetición.
+3. `i++` se ejecuta después de cada repetición.
+
+::: {.content-visible when-format="revealjs"}
+
+---
+
+:::
+
+También puede utilizarse una variable para acumular un resultado.
+
+```js
+let suma = 0;
+
+for (let i = 1; i <= 5; i++) {
+  suma += i;
+}
+
+console.log(suma); // 15
+```
+
+Una variable declarada con `let` o `const` dentro de un bloque solo está disponible en ese bloque. Por ejemplo, `i` no se puede utilizar fuera del `for` que la declara.
+
+::: {.content-visible when-format="revealjs"}
+
+---
+
+:::
+
+## Validación de datos
+
+Antes de realizar un cálculo, es necesario comprobar que los datos cumplen los requisitos del programa. Se pueden combinar comprobaciones de tipo, de número entero y de intervalo.
+
+En el siguiente ejemplo se comprueba que la cantidad sea un número entero comprendido entre 0 y 100:
+
+::: {.content-visible when-format="revealjs"}
+
+---
+
+:::
+
+```js
+const cantidad = 12;
+
+const cantidadValida = typeof cantidad === "number"
+  && cantidad % 1 === 0
+  && cantidad >= 0
+  && cantidad <= 100;
+
+if (cantidadValida) {
+  console.log("Cantidad válida");
+} else {
+  console.log("La cantidad debe ser un número entero entre 0 y 100");
+}
+```
+
+::: {.content-visible when-format="revealjs"}
+
+---
+
+:::
+
+La comprobación del tipo evita aceptar textos como `"12"`. La operación `% 1` permite descartar números con parte decimal, y las comparaciones delimitan los valores permitidos.
+
+Pruebe el ejemplo con `12`, `12.5`, `-1`, `101` y `"12"`. Compruebe qué valores se aceptan y cuáles se rechazan.

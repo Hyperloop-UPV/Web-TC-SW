@@ -1,0 +1,27 @@
+---
+title: "Bloque II Programación"
+author: "Pau Minguet Micó"
+date: "2026-12-16"
+date-modified: today
+affiliation: "Hyperloop UPV"
+---
+
+El objetivo del bloque 2 es introducir los fundamentos de la programación mediante JavaScript, aprendiendo a trabajar con datos, realizar operaciones y definir la lógica de un programa.
+
+En este bloque se estudiarán las variables, los operadores y las estructuras de control. Posteriormente se introducirán las funciones, los arrays y los objetos, junto con las herramientas del lenguaje que permiten trabajar con colecciones de datos. Estos conocimientos servirán como base para añadir interactividad a las páginas web en el siguiente bloque.
+
+Este bloque se compone de 3 semanas, de la semana 3 a la 5, con tareas de clase y tareas voluntarias. El material adicional permitirá ampliar los conocimientos de CSS mediante Flexbox y Grid e introducir la programación orientada a objetos.
+
+## Contenido
+
+| Semana | Contenido | Contenido de la clase | Tarea Clase | Material Extra | Tarea Extra |
+|---|---|---|---|---|---|
+| 3 | JS I  | Variables, aritmética y estructuras de control | ¿Entramos en la Discoteca? | CSS: Flexbox y Grid  | Web de HL III |
+| 4 | JS II | Funciones, arrays, objetos y ES6 | Direction (Ayudando a I) | POO I: clases, instancias, propiedades y métodos | "El ser humano un objeto más en la naturaleza" |
+| 5 | JS III | Métodos de arrays y valores truthy/falsy | Mechanics (Ayudando a II) | POO II: herencia y métodos de Object | Miembros HL I |
+
+## Material
+
+- [MDN (Mozilla Developer Network)](https://developer.mozilla.org/es/docs/Web/JavaScript), documentación de JavaScript.
+- [W3Schools](https://www.w3schools.com/js/), JavaScript y ejemplos.
+- [MDN CSS](https://developer.mozilla.org/es/docs/Web/CSS), documentación de CSS, Flexbox y Grid.

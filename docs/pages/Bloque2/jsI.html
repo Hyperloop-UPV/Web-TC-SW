@@ -2,14 +2,18 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.27">
+<meta name="generator" content="quarto-1.9.38">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Javier Ribal del Río">
+<meta name="author" content="Pau Minguet Micó">
 
-<title>Introducción a JS – Training Center SW</title>
+<title>JS I: Introducción a JavaScript – Training Center SW</title>
 <style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
 div.columns{display: flex; gap: min(4vw, 1.5em);}
@@ -20,6 +24,41 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -33,19 +72,18 @@ ul.task-list li input[type="checkbox"] {
 <meta name="quarto:offset" content="../../">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-4d9afe2b8d18ee9fa5d0d57b5ed4214d.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-0a6b7249c26820e032cb0bd839ff02b1.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-7010b3c259c44ebb4b6b7a5b7b7107e0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-036d13c4e18d8d7539729d541f55cf23.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-7010b3c259c44ebb4b6b7a5b7b7107e0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-0ad5049cbdf00e16ed862729eb72aa0b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-53258ff1f4daa8f825bbb1f01a236013.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-0ad5049cbdf00e16ed862729eb72aa0b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -78,7 +116,7 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="../../style/main.css">
 </head>
 
-<body class="quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar docked quarto-light"><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -243,46 +281,408 @@ ul.task-list li input[type="checkbox"] {
   </script>
 
 <div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../pages/Bloque2/bloque2.html">Bloque II Programación</a></li><li class="breadcrumb-item"><a href="../../pages/Bloque2/jsI.html">Semana 3</a></li><li class="breadcrumb-item"><a href="../../pages/Bloque2/jsI.html">JS I: Introducción a JavaScript</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-center sidebar-header sidebar-header-stacked">
+      <a href="../../index.html" class="sidebar-logo-link">
+      <img src="../../public/logo-text.png" alt="" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../../public/logo-text.png" alt="" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../">Training Center SW</a> 
+        <div class="sidebar-tools-main">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo oscuro"><i class="bi"></i></a>
+</div>
+    </div>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Programa TC</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../pages/Bloque1/bloque1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bloque I Introducción</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false">
+ <span class="menu-text">Semana 0</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/Bloque1/entorno.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preparación del entorno de trabajo</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false">
+ <span class="menu-text">Semana 1</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/Bloque1/html.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">HTML</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/Bloque1/t1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">T1: Web de HL I</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/Bloque1/MAhtml2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">MA: Mas HTML</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/Bloque1/t1a.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TA1: Mi CV I</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false">
+ <span class="menu-text">Semana 2</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/Bloque1/css.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">CSS</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/Bloque1/t2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">T2: Web de HL II</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/Bloque1/MAcss.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">MA: Selectores y Pseudoselectores</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/Bloque1/t2a.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TA2: Mi CV II</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../pages/Bloque2/bloque2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bloque II Programación</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Semana 3</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth2 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/Bloque2/jsI.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">JS I: Introducción a JavaScript</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/Bloque2/t3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">T3: ¿Entramos en la Discoteca?</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/Bloque2/MAcss2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">MA: CSS Flex y CSS</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/Bloque2/t3a.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TA3: Web de HL III</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false">
+ <span class="menu-text">Semana 4</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+ <span class="menu-text">Proximamente</span>
+  </li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <span class="sidebar-item-text sidebar-link text-start">
+ <span class="menu-text">Semana 5</span></span>
+  </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="false">
+ <span class="menu-text">Bloque III Interacción</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-9" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" role="navigation" aria-expanded="false">
+ <span class="menu-text">Semana 6</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-10" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/Bloque3/DOM.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">DOM</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/Bloque3/t6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">T6: Romancero Gitano I</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" role="navigation" aria-expanded="false">
+ <span class="menu-text">Semana 7</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-11" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/Bloque3/ReactI.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">React I</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/Bloque3/ps.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Proyecto Subsistema</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" role="navigation" aria-expanded="false">
+ <span class="menu-text">Semana 9</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-12" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/Bloque3/Intermedio.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">React III</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/Bloque3/MARef.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">MA: <em>Uncontrolled fields</em> y <code>useRef</code></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-13" role="navigation" aria-expanded="false">
+ <span class="menu-text">Semana 10</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-13" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-13" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/Bloque3/ReactIV.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">React IV</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/Bloque3/t10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">T10: Quiz app!</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-14" role="navigation" aria-expanded="false">
+ <span class="menu-text">Bloque IV Comunicación</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-14" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-14" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-15" role="navigation" aria-expanded="false">
+ <span class="menu-text">Semana 11</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-15" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-15" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/Bloque4/protocolos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Protocolos de Comunicación</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/rubric.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Rúbrica de evaluación</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/final.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Proyecto Final TC SW</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+<div class="quarto-sidebar-footer"><div class="sidebar-footer-item">
+<p><img src="https://i.imgur.com/jbGUd7N.png" class="img-fluid"><br><br><br> © Javier Ribal del Río <br> 2025 - Hyperloop UPV</p>
+</div></div></nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">En esta página</h2>
    
   <ul>
-  <li><a href="#introducción-a-js" id="toc-introducción-a-js" class="nav-link active" data-scroll-target="#introducción-a-js">Introducción a JS</a>
+  <li><a href="#introducción-a-javascript" id="toc-introducción-a-javascript" class="nav-link active" data-scroll-target="#introducción-a-javascript">Introducción a JavaScript</a>
   <ul>
-  <li><a href="#qué-es-javascript" id="toc-qué-es-javascript" class="nav-link" data-scroll-target="#qué-es-javascript">¿Qué es JavaScript?</a></li>
+  <li><a href="#ejecución-de-un-archivo" id="toc-ejecución-de-un-archivo" class="nav-link" data-scroll-target="#ejecución-de-un-archivo">Ejecución de un archivo</a></li>
   </ul></li>
-  <li><a href="#programación-en-js" id="toc-programación-en-js" class="nav-link" data-scroll-target="#programación-en-js">Programación en JS</a>
+  <li><a href="#variables-y-tipos-básicos" id="toc-variables-y-tipos-básicos" class="nav-link" data-scroll-target="#variables-y-tipos-básicos">Variables y tipos básicos</a>
   <ul>
-  <li><a href="#características-generales-de-js" id="toc-características-generales-de-js" class="nav-link" data-scroll-target="#características-generales-de-js">Características generales de JS</a></li>
-  <li><a href="#tipos" id="toc-tipos" class="nav-link" data-scroll-target="#tipos">Tipos</a>
-  <ul class="collapse">
-  <li><a href="#primitivos" id="toc-primitivos" class="nav-link" data-scroll-target="#primitivos">Primitivos</a></li>
-  <li><a href="#tipos-de-referencia" id="toc-tipos-de-referencia" class="nav-link" data-scroll-target="#tipos-de-referencia">Tipos de referencia</a></li>
+  <li><a href="#declaración-de-variables" id="toc-declaración-de-variables" class="nav-link" data-scroll-target="#declaración-de-variables">Declaración de variables</a></li>
+  <li><a href="#tipos-básicos" id="toc-tipos-básicos" class="nav-link" data-scroll-target="#tipos-básicos">Tipos básicos</a></li>
+  <li><a href="#null-y-undefined" id="toc-null-y-undefined" class="nav-link" data-scroll-target="#null-y-undefined"><code>null</code> y <code>undefined</code></a></li>
+  <li><a href="#tipado-dinámico" id="toc-tipado-dinámico" class="nav-link" data-scroll-target="#tipado-dinámico">Tipado dinámico</a></li>
+  <li><a href="#comprobación-del-tipo" id="toc-comprobación-del-tipo" class="nav-link" data-scroll-target="#comprobación-del-tipo">Comprobación del tipo</a></li>
   </ul></li>
-  <li><a href="#características-del-sistema-de-tipos" id="toc-características-del-sistema-de-tipos" class="nav-link" data-scroll-target="#características-del-sistema-de-tipos">Características del sistema de tipos</a></li>
-  <li><a href="#variables" id="toc-variables" class="nav-link" data-scroll-target="#variables">Variables</a>
-  <ul class="collapse">
-  <li><a href="#let" id="toc-let" class="nav-link" data-scroll-target="#let"><code>let</code></a></li>
-  <li><a href="#const" id="toc-const" class="nav-link" data-scroll-target="#const"><code>const</code></a></li>
-  <li><a href="#var" id="toc-var" class="nav-link" data-scroll-target="#var">var</a></li>
+  <li><a href="#aritmética-y-operadores" id="toc-aritmética-y-operadores" class="nav-link" data-scroll-target="#aritmética-y-operadores">Aritmética y operadores</a>
+  <ul>
+  <li><a href="#operadores-aritméticos" id="toc-operadores-aritméticos" class="nav-link" data-scroll-target="#operadores-aritméticos">Operadores aritméticos</a></li>
+  <li><a href="#operadores-de-asignación" id="toc-operadores-de-asignación" class="nav-link" data-scroll-target="#operadores-de-asignación">Operadores de asignación</a></li>
+  <li><a href="#resto-de-una-división" id="toc-resto-de-una-división" class="nav-link" data-scroll-target="#resto-de-una-división">Resto de una división</a></li>
+  <li><a href="#cálculo-de-porcentajes" id="toc-cálculo-de-porcentajes" class="nav-link" data-scroll-target="#cálculo-de-porcentajes">Cálculo de porcentajes</a></li>
   </ul></li>
+  <li><a href="#cadenas-de-texto" id="toc-cadenas-de-texto" class="nav-link" data-scroll-target="#cadenas-de-texto">Cadenas de texto</a>
+  <ul>
+  <li><a href="#concatenación" id="toc-concatenación" class="nav-link" data-scroll-target="#concatenación">Concatenación</a></li>
+  <li><a href="#acceso-a-los-caracteres" id="toc-acceso-a-los-caracteres" class="nav-link" data-scroll-target="#acceso-a-los-caracteres">Acceso a los caracteres</a></li>
   </ul></li>
+  <li><a href="#comparaciones-y-operadores-lógicos" id="toc-comparaciones-y-operadores-lógicos" class="nav-link" data-scroll-target="#comparaciones-y-operadores-lógicos">Comparaciones y operadores lógicos</a>
+  <ul>
+  <li><a href="#comparaciones" id="toc-comparaciones" class="nav-link" data-scroll-target="#comparaciones">Comparaciones</a></li>
+  <li><a href="#operadores-lógicos" id="toc-operadores-lógicos" class="nav-link" data-scroll-target="#operadores-lógicos">Operadores lógicos</a></li>
+  </ul></li>
+  <li><a href="#estructuras-de-control" id="toc-estructuras-de-control" class="nav-link" data-scroll-target="#estructuras-de-control">Estructuras de control</a>
+  <ul>
+  <li><a href="#condicionales-if-else-if-y-else" id="toc-condicionales-if-else-if-y-else" class="nav-link" data-scroll-target="#condicionales-if-else-if-y-else">Condicionales: <code>if</code>, <code>else if</code> y <code>else</code></a></li>
+  <li><a href="#condicionales-anidados" id="toc-condicionales-anidados" class="nav-link" data-scroll-target="#condicionales-anidados">Condicionales anidados</a></li>
+  <li><a href="#selección-de-casos-switch" id="toc-selección-de-casos-switch" class="nav-link" data-scroll-target="#selección-de-casos-switch">Selección de casos: <code>switch</code></a></li>
+  <li><a href="#bucle-while" id="toc-bucle-while" class="nav-link" data-scroll-target="#bucle-while">Bucle <code>while</code></a></li>
+  <li><a href="#bucle-for" id="toc-bucle-for" class="nav-link" data-scroll-target="#bucle-for">Bucle <code>for</code></a></li>
+  </ul></li>
+  <li><a href="#validación-de-datos" id="toc-validación-de-datos" class="nav-link" data-scroll-target="#validación-de-datos">Validación de datos</a></li>
   </ul>
-<div class="quarto-alternate-formats"><h2>Otros formatos</h2><ul><li><a href="jsI-reveal.html"><i class="bi bi-file-slides"></i>RevealJS</a></li><li><a href="jsI.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
+<div class="quarto-alternate-formats"><h2>Otros formatos</h2><ul><li><a href="jsI.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li><li><a href="jsI-reveal.html"><i class="bi bi-file-slides"></i>Presentación</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
 
-<header id="title-block-header" class="quarto-title-block default">
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../pages/Bloque2/bloque2.html">Bloque II Programación</a></li><li class="breadcrumb-item"><a href="../../pages/Bloque2/jsI.html">Semana 3</a></li><li class="breadcrumb-item"><a href="../../pages/Bloque2/jsI.html">JS I: Introducción a JavaScript</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">Introducción a JS</h1>
-<p class="subtitle lead">Variables, estructuras de control y manejo de la consola</p>
+<h1 class="title">JS I: Introducción a JavaScript</h1>
+<p class="subtitle lead">Variables, operadores y estructuras de control</p>
 </div>
 
 
@@ -290,23 +690,18 @@ ul.task-list li input[type="checkbox"] {
 <div class="quarto-title-meta">
 
     <div>
-    <div class="quarto-title-meta-heading">Autor/a</div>
+    <div class="quarto-title-meta-heading">Autores/as</div>
     <div class="quarto-title-meta-contents">
              <p>Javier Ribal del Río </p>
+             <p>Pau Minguet Micó </p>
           </div>
   </div>
     
-    <div>
-    <div class="quarto-title-meta-heading">Fecha de publicación</div>
-    <div class="quarto-title-meta-contents">
-      <p class="date">11 de octubre de 2025</p>
-    </div>
-  </div>
   
     <div>
     <div class="quarto-title-meta-heading">Fecha de última modificación</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">27 de marzo de 2026</p>
+      <p class="date-modified">18 de diciembre de 2026</p>
     </div>
   </div>
     
@@ -319,23 +714,19 @@ ul.task-list li input[type="checkbox"] {
 
 <p><strong>Contenido</strong></p>
 <ul>
-<li>Funcionamiento de JavaScript</li>
-<li>Variables y operadores</li>
+<li>Introducción a JavaScript y uso de la consola</li>
+<li>Variables y tipos básicos</li>
+<li>Aritmética y operadores</li>
+<li>Cadenas de texto</li>
+<li>Comparaciones y operadores lógicos</li>
 <li>Condicionales <code>if</code> y <code>switch</code></li>
-<li>Bucles <code>for</code> e <code>while</code></li>
+<li>Bucles <code>while</code> y <code>for</code></li>
+<li>Validación de datos</li>
 </ul>
-<section id="introducción-a-js" class="level2">
-<h2 class="anchored" data-anchor-id="introducción-a-js">Introducción a JS</h2>
-<section id="qué-es-javascript" class="level3">
-<h3 class="anchored" data-anchor-id="qué-es-javascript">¿Qué es JavaScript?</h3>
-<ul>
-<li>Es el lenguaje de programación del navegador.</li>
-<li>Creado en 1995 por Brendan Eich</li>
-<li>Permite crear comportamientos dinámicos: responder a clics, validar formularios, mostrar u ocultar elementos, generar contenido nuevo, etc.</li>
-<li>Se ejecuta directamente en el navegador, sin necesidad de instalación.</li>
-<li>Junto con HTML y CSS forma el trinomio esencial del desarrollo web</li>
-</ul>
-<p>La siguiente tabla recuerda las difrencias entre HTML, CSS y JS:</p>
+<section id="introducción-a-javascript" class="level2">
+<h2 class="anchored" data-anchor-id="introducción-a-javascript">Introducción a JavaScript</h2>
+<p>JavaScript permite añadir comportamiento a una página web: responder a una acción del usuario, realizar cálculos o comprobar los datos de un formulario.</p>
+<p>La siguiente tabla recuerda la función de cada uno de los lenguajes que hemos trabajado:</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -362,130 +753,415 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
+<p>JavaScript se puede ejecutar en el navegador. También se puede utilizar desde la terminal mediante <strong>Node.js</strong>, que permite ejecutar archivos JavaScript fuera del navegador.</p>
+<section id="ejecución-de-un-archivo" class="level3">
+<h3 class="anchored" data-anchor-id="ejecución-de-un-archivo">Ejecución de un archivo</h3>
+<p>Defina un archivo llamado <code>clase3.js</code> e incluya el siguiente código:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="st">"Hola, Hyperloop"</span>)<span class="op">;</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Abra la terminal en la carpeta que contiene el archivo y ejecute:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> clase3.js</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>console.log</code> permite mostrar información por consola. Puede utilizarse para mostrar texto, valores de variables y resultados de operaciones.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> miembros <span class="op">=</span> <span class="dv">12</span><span class="op">;</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="st">"Miembros del equipo:"</span><span class="op">,</span> miembros)<span class="op">;</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="dv">4</span> <span class="op">+</span> <span class="dv">3</span>)<span class="op">;</span> <span class="co">// 7</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Guarde el archivo antes de ejecutarlo de nuevo para comprobar los cambios.</p>
 </section>
 </section>
-<section id="programación-en-js" class="level2">
-<h2 class="anchored" data-anchor-id="programación-en-js">Programación en JS</h2>
-<section id="características-generales-de-js" class="level3">
-<h3 class="anchored" data-anchor-id="características-generales-de-js">Características generales de JS</h3>
+<section id="variables-y-tipos-básicos" class="level2">
+<h2 class="anchored" data-anchor-id="variables-y-tipos-básicos">Variables y tipos básicos</h2>
+<section id="declaración-de-variables" class="level3">
+<h3 class="anchored" data-anchor-id="declaración-de-variables">Declaración de variables</h3>
+<p>En JavaScript moderno se utilizan <strong><code>let</code></strong> y <strong><code>const</code></strong> para declarar variables.</p>
 <ul>
-<li>Tipado dinámico<br>
-</li>
-<li>Tipado débil <strong>Coerción Implicita</strong><br>
-</li>
-<li>Multiparadigma<br>
-</li>
-<li>Ámbito léxico (estático)<br>
-</li>
-<li>Modelo basado en prototipos (polimorfismo de inclusión por composición)<br>
-</li>
-<li>Funciones de primera clase<br>
-</li>
-<li>Funciones de orden superior</li>
+<li><code>let</code>: permite asignar un nuevo valor a la variable.</li>
+<li><code>const</code>: debe recibir un valor al declararse y no permite reasignación.</li>
 </ul>
-<ul>
-<li>Closures / Copia viva</li>
-<li>Reflexión (<code>Reflect</code>, <code>Proxy</code>, descriptores)<br>
-</li>
-<li>Metaprogramación</li>
-<li>Sin Polimorfismo Ad-hoc de sobrecarga, ni Polimorfismo universal genérico</li>
-</ul>
-<ul>
-<li><p>Ejecución single-threaded<br>
-</p></li>
-<li><p>Asincronía no bloqueante<br>
-</p></li>
-<li><p>Promises / async–await<br>
-</p></li>
-<li><p>Garbage collection</p></li>
-<li><p>Interoperabilidad con JSON</p></li>
-</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">let</span> miembros <span class="op">=</span> <span class="dv">12</span><span class="op">;</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>miembros <span class="op">=</span> <span class="dv">13</span><span class="op">;</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> equipo <span class="op">=</span> <span class="st">"Hyperloop UPV"</span><span class="op">;</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(miembros)<span class="op">;</span> <span class="co">// 13</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(equipo)<span class="op">;</span>   <span class="co">// Hyperloop UPV</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="co">// equipo = "Otro equipo"; // Error: const no permite reasignación</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Utilice <code>const</code> cuando no sea necesario reasignar el valor y <code>let</code> cuando este deba cambiar durante la ejecución. En esta sesión trabajaremos con valores primitivos; la modificación del contenido de arrays y objetos se tratará en las siguientes clases.</p>
+<p>También existe <code>var</code>, que aparece en código antiguo. Para los ejercicios de esta sesión se deben utilizar <code>let</code> y <code>const</code>.</p>
 </section>
-<section id="tipos" class="level3">
-<h3 class="anchored" data-anchor-id="tipos">Tipos</h3>
-<section id="primitivos" class="level4">
-<h4 class="anchored" data-anchor-id="primitivos">Primitivos</h4>
-<ul>
-<li><strong>string</strong> — cadenas de texto<br>
-</li>
-<li><strong>number</strong> — números (enteros y decimales)</li>
-<li><strong>boolean</strong> — verdadero o falso<br>
-</li>
-<li><strong>null</strong> — ausencia intencional de valor<br>
-</li>
-<li><strong>undefined</strong> — valor no inicializado<br>
-</li>
-<li><strong>symbol</strong></li>
-<li><strong>bigint</strong></li>
-</ul>
+<section id="tipos-básicos" class="level3">
+<h3 class="anchored" data-anchor-id="tipos-básicos">Tipos básicos</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Tipo</th>
+<th>Descripción</th>
+<th>Ejemplos</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>number</code></td>
+<td>Números enteros y decimales</td>
+<td><code>12</code>, <code>1.8</code>, <code>-3</code></td>
+</tr>
+<tr class="even">
+<td><code>string</code></td>
+<td>Cadenas de texto</td>
+<td><code>"Hyperloop"</code>, <code>"Z"</code></td>
+</tr>
+<tr class="odd">
+<td><code>boolean</code></td>
+<td>Valores lógicos</td>
+<td><code>true</code>, <code>false</code></td>
+</tr>
+</tbody>
+</table>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> miembros <span class="op">=</span> <span class="dv">12</span><span class="op">;</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> altura <span class="op">=</span> <span class="fl">1.8</span><span class="op">;</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> nombre <span class="op">=</span> <span class="st">"Javier"</span><span class="op">;</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> disponible <span class="op">=</span> <span class="kw">true</span><span class="op">;</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Los decimales se escriben con <strong>punto</strong>. Los textos deben ir entre comillas y los valores <code>true</code> y <code>false</code> se escriben sin comillas.</p>
 </section>
-<section id="tipos-de-referencia" class="level4">
-<h4 class="anchored" data-anchor-id="tipos-de-referencia">Tipos de referencia</h4>
+<section id="null-y-undefined" class="level3">
+<h3 class="anchored" data-anchor-id="null-y-undefined"><code>null</code> y <code>undefined</code></h3>
 <ul>
-<li><strong>Object</strong><br>
-</li>
-<li><strong>Array</strong><br>
-</li>
-<li><strong>Func tion</strong><br>
-</li>
-<li><strong>Map / Set</strong><br>
-</li>
-<li><strong>Date</strong></li>
+<li><code>undefined</code>: valor de una variable declarada a la que todavía no se ha asignado un valor.</li>
+<li><code>null</code>: valor utilizado para representar una ausencia intencionada.</li>
 </ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">let</span> direccion<span class="op">;</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> ordenador <span class="op">=</span> <span class="kw">null</span><span class="op">;</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(direccion)<span class="op">;</span> <span class="co">// undefined</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(ordenador)<span class="op">;</span> <span class="co">// null</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="tipado-dinámico" class="level3">
+<h3 class="anchored" data-anchor-id="tipado-dinámico">Tipado dinámico</h3>
+<p>JavaScript es de <strong>tipado dinámico</strong>: el tipo depende del valor y una variable declarada con <code>let</code> puede recibir valores de distintos tipos.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">let</span> dato <span class="op">=</span> <span class="st">"hola"</span><span class="op">;</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>dato <span class="op">=</span> <span class="dv">42</span><span class="op">;</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>dato <span class="op">=</span> <span class="kw">true</span><span class="op">;</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Este comportamiento no debe confundirse con <em>shadowing</em>, que consiste en declarar una variable con el mismo nombre que otra en un ámbito interior.</p>
+</section>
+<section id="comprobación-del-tipo" class="level3">
+<h3 class="anchored" data-anchor-id="comprobación-del-tipo">Comprobación del tipo</h3>
+<p>El operador <code>typeof</code> permite consultar el tipo de un valor.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="kw">typeof</span> <span class="dv">12</span>)<span class="op">;</span>        <span class="co">// number</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="kw">typeof</span> <span class="st">"12"</span>)<span class="op">;</span>      <span class="co">// string</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="kw">typeof</span> <span class="kw">true</span>)<span class="op">;</span>      <span class="co">// boolean</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="kw">typeof</span> <span class="kw">undefined</span>)<span class="op">;</span> <span class="co">// undefined</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>El número <code>12</code> y el texto <code>"12"</code> son valores de tipos distintos. Esta diferencia es importante al realizar operaciones y validar los datos de entrada.</p>
 </section>
 </section>
-<section id="características-del-sistema-de-tipos" class="level3">
-<h3 class="anchored" data-anchor-id="características-del-sistema-de-tipos">Características del sistema de tipos</h3>
-<ul>
-<li><strong>Tipado dinámico</strong><br>
-</li>
-<li><strong>Tipado débil</strong><br>
-</li>
-<li>Los primitivos se copian <strong>por valor</strong><br>
-</li>
-<li>Los objetos se copian <strong>por referencia</strong></li>
-</ul>
+<section id="aritmética-y-operadores" class="level2">
+<h2 class="anchored" data-anchor-id="aritmética-y-operadores">Aritmética y operadores</h2>
+<section id="operadores-aritméticos" class="level3">
+<h3 class="anchored" data-anchor-id="operadores-aritméticos">Operadores aritméticos</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Operador</th>
+<th>Operación</th>
+<th>Ejemplo</th>
+<th style="text-align: right;">Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>+</code></td>
+<td>Suma</td>
+<td><code>12 + 4</code></td>
+<td style="text-align: right;">16</td>
+</tr>
+<tr class="even">
+<td><code>-</code></td>
+<td>Resta</td>
+<td><code>12 - 4</code></td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr class="odd">
+<td><code>*</code></td>
+<td>Multiplicación</td>
+<td><code>12 * 4</code></td>
+<td style="text-align: right;">48</td>
+</tr>
+<tr class="even">
+<td><code>/</code></td>
+<td>División</td>
+<td><code>12 / 4</code></td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="odd">
+<td><code>%</code></td>
+<td>Resto de la división</td>
+<td><code>13 % 4</code></td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td><code>**</code></td>
+<td>Potencia</td>
+<td><code>2 ** 3</code></td>
+<td style="text-align: right;">8</td>
+</tr>
+</tbody>
+</table>
+<p>Se pueden utilizar paréntesis para indicar el orden de las operaciones.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="dv">2</span> <span class="op">+</span> <span class="dv">3</span> <span class="op">*</span> <span class="dv">4</span>)<span class="op">;</span>   <span class="co">// 14</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="bu">console</span><span class="op">.</span><span class="fu">log</span>((<span class="dv">2</span> <span class="op">+</span> <span class="dv">3</span>) <span class="op">*</span> <span class="dv">4</span>)<span class="op">;</span> <span class="co">// 20</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="variables" class="level3">
-<h3 class="anchored" data-anchor-id="variables">Variables</h3>
-<section id="let" class="level4">
-<h4 class="anchored" data-anchor-id="let"><code>let</code></h4>
-<ul>
-<li>Tipado: dinámico</li>
-<li>Alcance: estático</li>
-<li>Mutables</li>
-<li>Hoisting</li>
-<li>No globales</li>
-<li>Shadowing permitido</li>
-</ul>
+<section id="operadores-de-asignación" class="level3">
+<h3 class="anchored" data-anchor-id="operadores-de-asignación">Operadores de asignación</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">let</span> total <span class="op">=</span> <span class="dv">12</span><span class="op">;</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>total <span class="op">+=</span> <span class="dv">4</span><span class="op">;</span> <span class="co">// Equivale a total = total + 4</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>total <span class="op">-=</span> <span class="dv">2</span><span class="op">;</span> <span class="co">// Equivale a total = total - 2</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>total <span class="op">*=</span> <span class="dv">3</span><span class="op">;</span> <span class="co">// Equivale a total = total * 3</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>total <span class="op">/=</span> <span class="dv">2</span><span class="op">;</span> <span class="co">// Equivale a total = total / 2</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(total)<span class="op">;</span> <span class="co">// 21</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Los operadores <code>++</code> y <code>--</code> permiten incrementar o reducir una variable en una unidad.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="kw">let</span> contador <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>contador<span class="op">++;</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(contador)<span class="op">;</span> <span class="co">// 1</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>contador<span class="op">--;</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(contador)<span class="op">;</span> <span class="co">// 0</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="const" class="level4">
-<h4 class="anchored" data-anchor-id="const"><code>const</code></h4>
-<p><strong>No son verdaderamente constantes</strong></p>
-<ul>
-<li>Tipado: dinámico</li>
-<li>Alcance: estático</li>
-<li>Inmutables en la referencia (no permiten reasignación)</li>
-<li>Hoisting</li>
-<li>No globales</li>
-<li><strong>Shadowing permitido</strong></li>
-</ul>
+<section id="resto-de-una-división" class="level3">
+<h3 class="anchored" data-anchor-id="resto-de-una-división">Resto de una división</h3>
+<p>El operador <code>%</code> devuelve el resto de una división. No calcula un porcentaje.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="dv">14</span> <span class="op">%</span> <span class="dv">3</span>)<span class="op">;</span> <span class="co">// 2, porque 14 = 3 * 4 + 2</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="dv">12</span> <span class="op">%</span> <span class="dv">3</span>)<span class="op">;</span> <span class="co">// 0, porque la división es exacta</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="dv">7</span> <span class="op">%</span> <span class="dv">2</span>)<span class="op">;</span>  <span class="co">// 1</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>El resto permite comprobar, por ejemplo, si un número es par o si es un número entero.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="dv">8</span> <span class="op">%</span> <span class="dv">2</span> <span class="op">===</span> <span class="dv">0</span>)<span class="op">;</span>   <span class="co">// true: 8 es par</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="dv">8</span> <span class="op">%</span> <span class="dv">1</span> <span class="op">===</span> <span class="dv">0</span>)<span class="op">;</span>   <span class="co">// true: 8 es entero</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="fl">8.5</span> <span class="op">%</span> <span class="dv">1</span> <span class="op">===</span> <span class="dv">0</span>)<span class="op">;</span> <span class="co">// false: 8.5 no es entero</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="var" class="level4">
-<h4 class="anchored" data-anchor-id="var">var</h4>
-<p><strong>No se usa</strong></p>
-<ul>
-<li>Tipado: dinámico</li>
-<li>Alcance: de función (no de bloque)</li>
-<li>Mutables</li>
-<li>Hoisting (inicializadas como undefined)</li>
-<li>Globales si se declaran en el ámbito global (propiedad de window/globalThis)</li>
-<li>Shadowing permitido, pero con reglas inconsistentes (puede causar illegal shadowing en combinación con let/const)</li>
-</ul>
+<section id="cálculo-de-porcentajes" class="level3">
+<h3 class="anchored" data-anchor-id="cálculo-de-porcentajes">Cálculo de porcentajes</h3>
+<p>Para calcular un porcentaje se debe multiplicar por su valor y dividir entre 100.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> precio <span class="op">=</span> <span class="dv">50</span><span class="op">;</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> porcentaje <span class="op">=</span> <span class="dv">20</span><span class="op">;</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> descuento <span class="op">=</span> precio <span class="op">*</span> porcentaje <span class="op">/</span> <span class="dv">100</span><span class="op">;</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> precioFinal <span class="op">=</span> precio <span class="op">-</span> descuento<span class="op">;</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a><span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(descuento)<span class="op">;</span>   <span class="co">// 10</span></span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a><span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(precioFinal)<span class="op">;</span> <span class="co">// 40</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="cadenas-de-texto" class="level2">
+<h2 class="anchored" data-anchor-id="cadenas-de-texto">Cadenas de texto</h2>
+<section id="concatenación" class="level3">
+<h3 class="anchored" data-anchor-id="concatenación">Concatenación</h3>
+<p>El operador <code>+</code> también se utiliza para unir cadenas de texto.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> nombre <span class="op">=</span> <span class="st">"Javier"</span><span class="op">;</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="st">"Hola, "</span> <span class="op">+</span> nombre)<span class="op">;</span> <span class="co">// Hola, Javier</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="dv">5</span> <span class="op">+</span> <span class="dv">5</span>)<span class="op">;</span>   <span class="co">// 10</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="st">"5"</span> <span class="op">+</span> <span class="dv">5</span>)<span class="op">;</span> <span class="co">// 55</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Si uno de los operandos es una cadena, la suma con un número produce una concatenación. Por ello, es necesario distinguir entre un dato numérico y un texto que contiene dígitos.</p>
+</section>
+<section id="acceso-a-los-caracteres" class="level3">
+<h3 class="anchored" data-anchor-id="acceso-a-los-caracteres">Acceso a los caracteres</h3>
+<p>Las posiciones de una cadena comienzan en <strong>0</strong>. Para consultar una posición se utiliza su índice entre corchetes.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> palabra <span class="op">=</span> <span class="st">"SOFTWARE"</span><span class="op">;</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(palabra[<span class="dv">0</span>])<span class="op">;</span>     <span class="co">// S</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(palabra[<span class="dv">3</span>])<span class="op">;</span>     <span class="co">// T</span></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(palabra<span class="op">.</span><span class="at">length</span>)<span class="op">;</span> <span class="co">// 8</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>La propiedad <code>length</code> indica el número de caracteres. En este ejemplo, las posiciones válidas van de 0 a 7.</p>
+</section>
+</section>
+<section id="comparaciones-y-operadores-lógicos" class="level2">
+<h2 class="anchored" data-anchor-id="comparaciones-y-operadores-lógicos">Comparaciones y operadores lógicos</h2>
+<section id="comparaciones" class="level3">
+<h3 class="anchored" data-anchor-id="comparaciones">Comparaciones</h3>
+<p>Las comparaciones producen un valor booleano: <code>true</code> o <code>false</code>.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Operador</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>===</code></td>
+<td>Igualdad estricta: sin conversión de tipos</td>
+</tr>
+<tr class="even">
+<td><code>!==</code></td>
+<td>Desigualdad estricta</td>
+</tr>
+<tr class="odd">
+<td><code>&gt;</code></td>
+<td>Mayor que</td>
+</tr>
+<tr class="even">
+<td><code>&lt;</code></td>
+<td>Menor que</td>
+</tr>
+<tr class="odd">
+<td><code>&gt;=</code></td>
+<td>Mayor o igual que</td>
+</tr>
+<tr class="even">
+<td><code>&lt;=</code></td>
+<td>Menor o igual que</td>
+</tr>
+</tbody>
+</table>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="dv">5</span> <span class="op">===</span> <span class="dv">5</span>)<span class="op">;</span>   <span class="co">// true</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="dv">5</span> <span class="op">===</span> <span class="st">"5"</span>)<span class="op">;</span> <span class="co">// false</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="dv">5</span> <span class="op">!==</span> <span class="dv">3</span>)<span class="op">;</span>   <span class="co">// true</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a><span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="dv">12</span> <span class="op">&gt;=</span> <span class="dv">12</span>)<span class="op">;</span>  <span class="co">// true</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>También existen <code>==</code> y <code>!=</code>, que pueden convertir los tipos antes de comparar. En los ejercicios se deben utilizar <strong><code>===</code> y <code>!==</code></strong> para las comparaciones de igualdad y desigualdad.</p>
+<p>No se debe confundir <code>=</code>, que asigna un valor, con <code>===</code>, que compara valores.</p>
+</section>
+<section id="operadores-lógicos" class="level3">
+<h3 class="anchored" data-anchor-id="operadores-lógicos">Operadores lógicos</h3>
+<p>Los operadores lógicos permiten combinar o negar condiciones.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Operador</th>
+<th>Significado</th>
+<th>Resultado al combinar condiciones</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>&amp;&amp;</code></td>
+<td>Y</td>
+<td><code>true</code> si ambas condiciones son verdaderas</td>
+</tr>
+<tr class="even">
+<td><code>||</code></td>
+<td>O</td>
+<td><code>true</code> si al menos una condición es verdadera</td>
+</tr>
+<tr class="odd">
+<td><code>!</code></td>
+<td>No</td>
+<td>Invierte el valor booleano</td>
+</tr>
+</tbody>
+</table>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> temperatura <span class="op">=</span> <span class="dv">24</span><span class="op">;</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> conectado <span class="op">=</span> <span class="kw">true</span><span class="op">;</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(temperatura <span class="op">&gt;=</span> <span class="dv">10</span> <span class="op">&amp;&amp;</span> temperatura <span class="op">&lt;=</span> <span class="dv">30</span>)<span class="op">;</span> <span class="co">// true</span></span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a><span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(temperatura <span class="op">&lt;</span> <span class="dv">10</span> <span class="op">||</span> temperatura <span class="op">&gt;</span> <span class="dv">30</span>)<span class="op">;</span>   <span class="co">// false</span></span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a><span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="op">!</span>conectado)<span class="op">;</span>                             <span class="co">// false</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Para comprobar un intervalo, escriba las dos comparaciones y únalas mediante <code>&amp;&amp;</code>. No se debe escribir <code>10 &lt;= temperatura &lt;= 30</code>, ya que JavaScript no interpreta esa expresión como un intervalo.</p>
+</section>
+</section>
+<section id="estructuras-de-control" class="level2">
+<h2 class="anchored" data-anchor-id="estructuras-de-control">Estructuras de control</h2>
+<section id="condicionales-if-else-if-y-else" class="level3">
+<h3 class="anchored" data-anchor-id="condicionales-if-else-if-y-else">Condicionales: <code>if</code>, <code>else if</code> y <code>else</code></h3>
+<p>Los condicionales permiten ejecutar un bloque de código cuando se cumple una condición.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> temperatura <span class="op">=</span> <span class="dv">24</span><span class="op">;</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (temperatura <span class="op">&lt;</span> <span class="dv">10</span>) {</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>  <span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="st">"Temperatura baja"</span>)<span class="op">;</span></span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>} <span class="cf">else</span> <span class="cf">if</span> (temperatura <span class="op">&lt;=</span> <span class="dv">30</span>) {</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>  <span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="st">"Temperatura dentro del intervalo de trabajo"</span>)<span class="op">;</span></span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>} <span class="cf">else</span> {</span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>  <span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="st">"Temperatura alta"</span>)<span class="op">;</span></span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Las condiciones se comprueban en orden. Se ejecuta únicamente el primer bloque cuya condición sea verdadera. Si ninguna se cumple, se ejecuta <code>else</code>.</p>
+<p>Las llaves <code>{ }</code> delimitan el código de cada bloque.</p>
+</section>
+<section id="condicionales-anidados" class="level3">
+<h3 class="anchored" data-anchor-id="condicionales-anidados">Condicionales anidados</h3>
+<p>Un condicional puede incluir otro en su interior. Esto permite realizar una comprobación únicamente cuando se ha superado una anterior.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> conectado <span class="op">=</span> <span class="kw">true</span><span class="op">;</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> temperatura <span class="op">=</span> <span class="dv">24</span><span class="op">;</span></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="op">!</span>conectado) {</span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>  <span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="st">"No se pueden consultar los datos"</span>)<span class="op">;</span></span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>} <span class="cf">else</span> {</span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (temperatura <span class="op">&gt;</span> <span class="dv">30</span>) {</span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="st">"Revisar la temperatura"</span>)<span class="op">;</span></span>
+<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a>  } <span class="cf">else</span> {</span>
+<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a>    <span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="st">"Temperatura correcta"</span>)<span class="op">;</span></span>
+<span id="cb20-11"><a href="#cb20-11" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb20-12"><a href="#cb20-12" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Si <code>conectado</code> es <code>false</code>, no se realiza la comprobación de temperatura. Esta estructura permite establecer un orden de prioridad entre las comprobaciones.</p>
+</section>
+<section id="selección-de-casos-switch" class="level3">
+<h3 class="anchored" data-anchor-id="selección-de-casos-switch">Selección de casos: <code>switch</code></h3>
+<p><code>switch</code> permite comparar un valor con varios casos concretos.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> estado <span class="op">=</span> <span class="st">"pruebas"</span><span class="op">;</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="cf">switch</span> (estado) {</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>  <span class="cf">case</span> <span class="st">"parado"</span><span class="op">:</span></span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>    <span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="st">"El sistema está detenido"</span>)<span class="op">;</span></span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">break</span><span class="op">;</span></span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>  <span class="cf">case</span> <span class="st">"pruebas"</span><span class="op">:</span></span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="st">"El sistema está en pruebas"</span>)<span class="op">;</span></span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">break</span><span class="op">;</span></span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a>  <span class="cf">default</span><span class="op">:</span></span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a>    <span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="st">"Estado desconocido"</span>)<span class="op">;</span></span>
+<span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>break</code> termina la ejecución del <code>switch</code>. Si se omite, la ejecución continúa por los siguientes casos. <code>default</code> se ejecuta cuando no hay coincidencias.</p>
+</section>
+<section id="bucle-while" class="level3">
+<h3 class="anchored" data-anchor-id="bucle-while">Bucle <code>while</code></h3>
+<p>Un bucle permite repetir un bloque de código. <code>while</code> comprueba la condición antes de cada repetición y continúa mientras sea verdadera.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="kw">let</span> contador <span class="op">=</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="cf">while</span> (contador <span class="op">&lt;=</span> <span class="dv">5</span>) {</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>  <span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(contador)<span class="op">;</span></span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>  contador<span class="op">++;</span></span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>El ejemplo muestra los números del 1 al 5. Si la condición es falsa desde el principio, el bloque no se ejecuta.</p>
+<p>Es necesario actualizar las variables que intervienen en la condición. Si se elimina <code>contador++</code>, la condición del ejemplo siempre será verdadera y se producirá un <strong>bucle infinito</strong>.</p>
+</section>
+<section id="bucle-for" class="level3">
+<h3 class="anchored" data-anchor-id="bucle-for">Bucle <code>for</code></h3>
+<p><code>for</code> permite reunir la inicialización, la condición y la actualización en una misma estructura.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (<span class="kw">let</span> i <span class="op">=</span> <span class="dv">1</span><span class="op">;</span> i <span class="op">&lt;=</span> <span class="dv">5</span><span class="op">;</span> i<span class="op">++</span>) {</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>  <span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(i)<span class="op">;</span></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>En este ejemplo:</p>
+<ol type="1">
+<li><code>let i = 1</code> se ejecuta una vez, antes de comenzar el bucle.</li>
+<li><code>i &lt;= 5</code> se comprueba antes de cada repetición.</li>
+<li><code>i++</code> se ejecuta después de cada repetición.</li>
+</ol>
+<p>También puede utilizarse una variable para acumular un resultado.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="kw">let</span> suma <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (<span class="kw">let</span> i <span class="op">=</span> <span class="dv">1</span><span class="op">;</span> i <span class="op">&lt;=</span> <span class="dv">5</span><span class="op">;</span> i<span class="op">++</span>) {</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>  suma <span class="op">+=</span> i<span class="op">;</span></span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a><span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(suma)<span class="op">;</span> <span class="co">// 15</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Una variable declarada con <code>let</code> o <code>const</code> dentro de un bloque solo está disponible en ese bloque. Por ejemplo, <code>i</code> no se puede utilizar fuera del <code>for</code> que la declara.</p>
+</section>
+</section>
+<section id="validación-de-datos" class="level2">
+<h2 class="anchored" data-anchor-id="validación-de-datos">Validación de datos</h2>
+<p>Antes de realizar un cálculo, es necesario comprobar que los datos cumplen los requisitos del programa. Se pueden combinar comprobaciones de tipo, de número entero y de intervalo.</p>
+<p>En el siguiente ejemplo se comprueba que la cantidad sea un número entero comprendido entre 0 y 100:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> cantidad <span class="op">=</span> <span class="dv">12</span><span class="op">;</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> cantidadValida <span class="op">=</span> <span class="kw">typeof</span> cantidad <span class="op">===</span> <span class="st">"number"</span></span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>  <span class="op">&amp;&amp;</span> cantidad <span class="op">%</span> <span class="dv">1</span> <span class="op">===</span> <span class="dv">0</span></span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>  <span class="op">&amp;&amp;</span> cantidad <span class="op">&gt;=</span> <span class="dv">0</span></span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>  <span class="op">&amp;&amp;</span> cantidad <span class="op">&lt;=</span> <span class="dv">100</span><span class="op">;</span></span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (cantidadValida) {</span>
+<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a>  <span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="st">"Cantidad válida"</span>)<span class="op">;</span></span>
+<span id="cb25-10"><a href="#cb25-10" aria-hidden="true" tabindex="-1"></a>} <span class="cf">else</span> {</span>
+<span id="cb25-11"><a href="#cb25-11" aria-hidden="true" tabindex="-1"></a>  <span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="st">"La cantidad debe ser un número entero entre 0 y 100"</span>)<span class="op">;</span></span>
+<span id="cb25-12"><a href="#cb25-12" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>La comprobación del tipo evita aceptar textos como <code>"12"</code>. La operación <code>% 1</code> permite descartar números con parte decimal, y las comparaciones delimitan los valores permitidos.</p>
+<p>Pruebe el ejemplo con <code>12</code>, <code>12.5</code>, <code>-1</code>, <code>101</code> y <code>"12"</code>. Compruebe qué valores se aceptan y cuáles se rechazan.</p>
 
 
-</section>
-</section>
 </section>
 
 </main> <!-- /main -->
