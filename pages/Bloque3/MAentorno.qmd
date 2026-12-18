@@ -1,9 +1,76 @@
 ---
-title: "MA: Entorno"
+title: "MA: Entorno del navegador y `localStorage`"
 author: "Javier Ribal del Río"
-date: "2025-03-02"
+date: "2027-03-05"
 date-modified: today
 affiliation: "Hyperloop UPV"
 ---
 
 Tanto trabajando con React como con JavaScript puede ser útil leer propiedades del navegador, así como almacenar información en los dispositivos locales.
+
+## Propiedades del navegador
+
+El objeto global `window` (y su propiedad `navigator`) nos da información sobre el entorno en el que se ejecuta nuestra web:
+
+```js
+navigator.language   // Idioma del navegador, p. ej. "es-ES"
+navigator.onLine     // true si hay conexión a internet
+window.innerWidth    // Ancho de la ventana en píxeles
+window.innerHeight   // Alto de la ventana en píxeles
+
+// true si el usuario tiene configurado el tema oscuro
+window.matchMedia("(prefers-color-scheme: dark)").matches
+```
+
+---
+
+## Almacenamiento local
+
+`localStorage` permite guardar información en el navegador del usuario que **se mantiene aunque se recargue o se cierre la página**. Solo almacena *strings*, por lo que para guardar objetos o arrays se utiliza JSON.
+
+```js
+localStorage.setItem("nombre", "Ana");   // Guardar
+localStorage.getItem("nombre");          // Leer → "Ana" (null si no existe)
+localStorage.removeItem("nombre");       // Borrar
+
+// Objetos y arrays: convertir a JSON
+localStorage.setItem("tareas", JSON.stringify(["Comprar", "Estudiar"]));
+const tareas = JSON.parse(localStorage.getItem("tareas"));
+```
+
+`sessionStorage` funciona igual, pero los datos se borran al cerrar la pestaña.
+
+> No se debe guardar información sensible (contraseñas, *tokens*...) en `localStorage`: cualquier script de la página puede leerla.
+
+---
+
+## Uso en React
+
+Combinando `useState` y `useEffect` podemos conseguir que el estado sobreviva a una recarga de la página, justo lo que no era necesario en el Proyecto Subsistema:
+
+```jsx
+import { useState, useEffect } from "react";
+
+function ListaTareas() {
+  const [tareas, setTareas] = useState(
+    () => JSON.parse(localStorage.getItem("tareas")) ?? []
+  );
+
+  useEffect(() => {
+    localStorage.setItem("tareas", JSON.stringify(tareas));
+  }, [tareas]);
+
+  // ...
+}
+```
+
+- Al pasar una función a `useState`, el valor inicial se lee de `localStorage` una única vez, en el primer renderizado. Si no hay nada guardado, `getItem` devuelve `null` y se usa `[]`.
+- Cada vez que cambia `tareas`, el efecto guarda la nueva lista.
+
+---
+
+## Material
+
+- [MDN `localStorage`](https://developer.mozilla.org/es/docs/Web/API/Window/localStorage)
+- [MDN `Navigator`](https://developer.mozilla.org/es/docs/Web/API/Navigator)
+- [MDN `matchMedia`](https://developer.mozilla.org/es/docs/Web/API/Window/matchMedia)

@@ -1,17 +1,26 @@
 ---
 title: "Repaso Intensivo JS"
 author: "Javier Ribal del Río"
-date: "2025-12-12"
+date: "2026-12-18"
 date-modified: today
 affiliation: "Hyperloop UPV"
 ---
 
-**Contenido** 
+**Contenido**
 
+- Variables y tipos básicos
+- `null` vs `undefined`
+- Aritmética y operadores
+- Estructuras de control
+- Funciones
+- Arrays y objetos
+- Referencias vs valores
+- *Spread operator* (`...`)
+- Funciones de array
 
-Repaso intensivo de JavaScript, tiene como objetivo dar una introducción del lenguaje, a usuarios que ya tengan experiencia previa programando.
+Repaso intensivo de JavaScript; tiene como objetivo dar una introducción al lenguaje a usuarios que ya tengan experiencia previa programando.
 
-[Descargar archivo de código](intensivo.js) (click derecho guardar enlace como)
+[Descargar archivo de código](intensivo.js) (click derecho, guardar enlace como)
 
 ---
 
@@ -21,19 +30,19 @@ Repaso intensivo de JavaScript, tiene como objetivo dar una introducción del le
 
 En JavaScript moderno se utilizan **`let`** y **`const`** (evitar `var`).
 
-* `let`: permite reasignación
-* `const`: no permite reasignación
-* `const` **NO** significa inmutable
-* JavaScript es de **tipado dinámico**
-* El tipo depende del valor, no de la variable
+- `let`: permite reasignación
+- `const`: no permite reasignación
+- `const` **NO** significa inmutable
+- JavaScript es de **tipado dinámico**
+- El tipo depende del valor, no de la variable
 
 Tipos primitivos:
 
-* `string`
-* `number`
-* `boolean`
-* `null`
-* `undefined`
+- `string`
+- `number`
+- `boolean`
+- `null`
+- `undefined`
 
 ```js
 let edad = 12;        // number
@@ -69,9 +78,9 @@ arr.push(4); // permitido
 
 ### Tipado dinámico
 
-* JavaScript es de **tipado dinámico**
-* El tipo depende del valor, no de la variable
-* Una variable puede cambiar de tipo durante la ejecución
+- JavaScript es de **tipado dinámico**
+- El tipo depende del valor, no de la variable
+- Una variable puede cambiar de tipo durante la ejecución
 
 ```js
 let x = "hola";
@@ -79,14 +88,13 @@ x = 42;      // válido
 x = true;    // válido
 ```
 
-Este comportamiento se conoce como ***shadowing*** o cambio dinámico de tipo. En el ejemplo anterior solo existe una variable X cuyo tipo pasa de `Number` a `boolean`
-
+Este comportamiento se conoce como cambio dinámico de tipo (no confundir con *shadowing*, que consiste en declarar una variable con el mismo nombre en un ámbito interior). En el ejemplo anterior solo existe una variable `x` cuyo tipo pasa de `string` a `number` y después a `boolean`.
 
 
 ## `null` vs `undefined`
 
-* `undefined`: variable declarada pero sin valor
-* `null`: ausencia intencionada de valor
+- `undefined`: variable declarada pero sin valor
+- `null`: ausencia intencionada de valor
 
 JavaScript distingue entre:
 
@@ -121,7 +129,7 @@ a *= b;
 #### Potencias
 
 ```js
-a**b  // Power
+a**b  // Potencia
 ```
 
 
@@ -143,20 +151,8 @@ a + b;
 
 ### Comparación
 
-* `==` compara valor (**evitar**)
-* `===` compara valor y tipo (**usar**)
-
-### Operadores lógicos
-
-* `&&` AND
-* `||` OR
-* `!` NOT
-
-
-### Comparaciones
-
-* `==` compara solo valor (**evitar**)
-* `===` compara valor y tipo (**usar siempre**, aunque sea innecesario)
+- `==` compara solo valor (**evitar**)
+- `===` compara valor y tipo (**usar siempre**, aunque sea innecesario)
 
 ```js
 5 == "5";   // true
@@ -166,9 +162,9 @@ a + b;
 
 ### Operadores lógicos
 
-* `&&` AND
-* `||` OR
-* `!` NOT
+- `&&` AND
+- `||` OR
+- `!` NOT
 
 ```js
 (a > 0) && (b < 10)
@@ -212,10 +208,10 @@ for (let i = 0; i < 10; i++) {
 
 ## Funciones
 
-* Encapsulan lógica reutilizable
-* Pueden recibir parámetros
-* Pueden devolver valores
-* Son ciudadanos de primera clase
+- Encapsulan lógica reutilizable
+- Pueden recibir parámetros
+- Pueden devolver valores
+- Son ciudadanos de primera clase
 
 ### Función clásica
 
@@ -254,7 +250,7 @@ ejecuta(() => { console.log("hola"); });
 ```js
 let a = "jsadfsadf ";
 a.trim();   // Suprimir espacios adicionales
-a.split('a');    // Divide el string en un array c
+a.split('a');    // Divide el string en un array cada vez que aparece 'a'
 a.length;
 ```
 
@@ -277,9 +273,9 @@ const cuadrado = (n) => {
 
 Las funciones pueden:
 
-* Asignarse a variables
-* Pasarse como argumentos
-* Devolverse como resultado
+- Asignarse a variables
+- Pasarse como argumentos
+- Devolverse como resultado
 
 ```js
 function ejecutar(f) {
@@ -292,9 +288,9 @@ ejecutar(() => console.log("Hola"));
 
 ## Arrays (base)
 
-* Lista ordenada
-* Índices empiezan en 0
-* Propiedad `length`
+- Lista ordenada
+- Índices empiezan en 0
+- Propiedad `length`
 
 ```js
 let cajon = [8, "hola", true, () => { return 7 }];
@@ -305,7 +301,7 @@ let cajon = [8, "hola", true, () => { return 7 }];
 
 ```js
 cajon[0]  // 8
-cajon[2] = "rino";       // modificamos la entrada 2  
+cajon[2] = "rino";       // modificamos la entrada 2
 ```
 
 ### Adiciones
@@ -380,7 +376,7 @@ const poblacion = gente;
 poblacion["julio"] = 8;
 ```
 
-La copia por refencia se aplica a objetos y arrays
+La copia por referencia se aplica a objetos y arrays.
 
 ```js
 let x = ["juan", "pepe"];
@@ -394,9 +390,9 @@ Ambas variables apuntan al mismo objeto.
 
 ## Spread operator (`...`)
 
-* Expande arrays u objetos
-* Permite copiar y combinar
-* Copia superficial
+- Expande arrays u objetos
+- Permite copiar y combinar
+- Copia superficial
 
 ### Arrays
 
@@ -486,4 +482,3 @@ y
 
 > Este estilo es **declarativo**: describimos *qué* queremos hacer con los datos,
 > no *cómo* recorrerlos.
-

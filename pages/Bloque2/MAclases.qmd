@@ -1,14 +1,18 @@
 ---
 title: "MA: Clases ES6"
 author: "Javier Ribal del Río"
-date: "2025-12-13"
+date: "2026-12-18"
 date-modified: today
 affiliation: "Hyperloop UPV"
 ---
 
-
-
 **Contenido**
+
+- Clases, instancias y métodos
+- Propiedades, *getters* y *setters*
+- Herencia (`extends` y `super`)
+- Métodos estáticos y campos privados (`#`)
+- Clases frente a objetos literales y prototipos
 
 Repaso intensivo de **clases en JavaScript (ES6+)**, orientado a usuarios con experiencia previa en programación y familiarizados con funciones, objetos y arrays.
 
@@ -18,9 +22,9 @@ Repaso intensivo de **clases en JavaScript (ES6+)**, orientado a usuarios con ex
 
 JavaScript es un lenguaje **basado en prototipos**, pero desde ES6 introduce la sintaxis `class`, que:
 
-* Es **azúcar sintáctico** sobre el sistema de prototipos
-* Facilita la escritura y lectura de código OO
-* No convierte a JS en un lenguaje basado en clases clásicas
+- Es **azúcar sintáctico** sobre el sistema de prototipos
+- Facilita la escritura y lectura de código OO
+- No convierte a JS en un lenguaje basado en clases clásicas
 
 ---
 
@@ -37,9 +41,9 @@ class Persona {
 }
 ```
 
-* `class`: palabra clave
-* `constructor`: método especial de inicialización
-* `this`: referencia a la instancia actual
+- `class`: palabra clave
+- `constructor`: método especial de inicialización
+- `this`: referencia a la instancia actual
 
 ---
 
@@ -50,8 +54,8 @@ const p1 = new Persona("Javier", 45);
 const p2 = new Persona("Ana", 32);
 ```
 
-* `new` crea un nuevo objeto
-* Ejecuta automáticamente `constructor`
+- `new` crea un nuevo objeto
+- Ejecuta automáticamente `constructor`
 
 ---
 
@@ -97,8 +101,8 @@ class MalEjemplo {
 }
 ```
 
-* Rompe el modelo prototípico
-* Mayor consumo de memoria
+- Rompe el modelo prototípico
+- Mayor consumo de memoria
 
 ---
 
@@ -174,8 +178,8 @@ class Empleado extends Persona {
 }
 ```
 
-* `extends`: herencia
-* `super()`: llama al constructor padre (obligatorio)
+- `extends`: herencia
+- `super()`: llama al constructor padre (obligatorio)
 
 ---
 
@@ -189,7 +193,7 @@ class Empleado extends Persona {
 }
 ```
 
-* Si el método existe en la clase hija, **sobrescribe** al del padre
+- Si el método existe en la clase hija, **sobrescribe** al del padre
 
 ---
 
@@ -251,8 +255,8 @@ class Cuenta {
 }
 ```
 
-* `#saldo` es **realmente privado**
-* No accesible fuera de la clase
+- `#saldo` es **realmente privado**
+- No accesible fuera de la clase
 
 ---
 
@@ -271,9 +275,9 @@ Es equivalente conceptualmente a **una instancia única**.
 
 Usar `class` cuando:
 
-* Hay múltiples instancias
-* Existe estado y comportamiento común
-* Se necesita herencia o abstracción
+- Hay múltiples instancias
+- Existe estado y comportamiento común
+- Se necesita herencia o abstracción
 
 ---
 
@@ -285,23 +289,22 @@ En este repaso **no entraremos en detalle** en este modelo.
 
 Basta con saber que:
 
-* Las clases ES6 **no sustituyen** al modelo prototípico
-* Son una **capa de abstracción** sobre él
-* Todo el comportamiento sigue resolviéndose vía prototipos
+- Las clases ES6 **no sustituyen** al modelo prototípico
+- Son una **capa de abstracción** sobre él
+- Todo el comportamiento sigue resolviéndose vía prototipos
 
 Para profundizar:
 
-* [https://developer.mozilla.org/es/docs/Web/JavaScript/Inheritance_and_the_prototype_chain](https://developer.mozilla.org/es/docs/Web/JavaScript/Inheritance_and_the_prototype_chain)
+- [https://developer.mozilla.org/es/docs/Web/JavaScript/Inheritance_and_the_prototype_chain](https://developer.mozilla.org/es/docs/Web/JavaScript/Inheritance_and_the_prototype_chain)
 
 ```js
 function Persona(nombre) {
-this.nombre = nombre;
+  this.nombre = nombre;
 }
 
 Persona.prototype.saludar = function () {
-return this.nombre;
+  return this.nombre;
 };
-
 ```
 
 vs
@@ -317,5 +320,3 @@ class Persona {
   }
 }
 ```
-
-

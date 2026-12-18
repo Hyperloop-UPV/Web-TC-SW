@@ -2,25 +2,40 @@
 title: "DOM"
 subtitle: "Árbol de DOM, selectores"
 author: "Javier Ribal del Río"
-date: "2025-12-19"
+date: "2027-02-05"
 date-modified: today
 affiliation: "Hyperloop UPV"
 
 format:
   html: default
-  revealjs: 
+  revealjs:
     history: false
     chalkboard: true
-    output-file: dom.html
+    output-file: DOM-reveal.html
     parallax-background-image: ../../img/fondo.png
-    parallax-background-size: "cover" 
+    parallax-background-size: "cover"
   pdf: default
-format-links: 
+format-links:
   - pdf
   - format: revealjs
     text: Presentación
     icon: file-slides
 ---
+
+**Contenido**
+
+- ¿Qué es el DOM?
+- El DOM como árbol
+- Acceso al DOM y selectores
+- Leer y modificar elementos
+- Eventos
+- Ejemplos
+
+::: {.content-visible when-format="revealjs"}
+
+---
+
+:::
 
 ## ¿Qué es el DOM?
 
@@ -77,7 +92,7 @@ document
 
 ## Acceso al DOM desde JavaScript
 
-El navegador nos proporciona  el objeto global `document`, que permite:
+El navegador nos proporciona el objeto global `document`, que permite:
 
 - Buscar elementos
 - Leer su contenido
@@ -120,6 +135,7 @@ document.querySelectorAll(".item")
 ```
 
 Notas:
+
 - `querySelector` devuelve el **primer** elemento
 - `querySelectorAll` devuelve una **lista**
 - Usan la misma sintaxis que CSS
@@ -194,8 +210,11 @@ btn.addEventListener("click", () => {
 });
 ```
 
+::: {.content-visible when-format="revealjs"}
+
 ---
 
+:::
 
 ## Más ejemplos
 

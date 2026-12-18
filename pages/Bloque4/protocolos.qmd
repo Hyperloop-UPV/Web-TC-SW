@@ -2,20 +2,20 @@
 title: "Protocolos de Comunicación"
 subtitle: "HTTP, WebSockets, Hooks personalizados y Recharts"
 author: "Javier Ribal del Río"
-date: "2026-03-13"
+date: "2027-04-09"
 date-modified: today
 affiliation: "Hyperloop UPV"
 
 format:
   html: default
-  revealjs: 
+  revealjs:
     history: false
     chalkboard: true
-    output-file: Protocolos.html
+    output-file: protocolos-reveal.html
     parallax-background-image: ../../img/fondo.png
-    parallax-background-size: "cover" 
+    parallax-background-size: "cover"
   pdf: default
-format-links: 
+format-links:
   - pdf
   - format: revealjs
     text: Presentación
@@ -36,7 +36,8 @@ format-links:
 
 :::
 
-## HTTP 
+## HTTP
+
 ### ¿Qué es HTTP?
 
 HTTP (*HyperText Transfer Protocol*) es el protocolo fundamental de la web.
@@ -116,7 +117,7 @@ GET /users
 
 Uso típico en React:
 
-```jsx
+```js
 fetch("/api/users")
 ```
 
@@ -126,7 +127,7 @@ fetch("/api/users")
 
 :::
 
-### POST
+#### POST
 
 - Envía datos al servidor
 - Crea recursos nuevos
@@ -140,7 +141,7 @@ fetch("/api/users")
 
 Ejemplo:
 
-```jsx
+```js
 fetch("/api/users", {
   method: "POST",
   body: JSON.stringify({ name: "Ana" }),
@@ -154,7 +155,7 @@ fetch("/api/users", {
 
 :::
 
-### PUT
+#### PUT
 
 - Actualiza completamente un recurso existente
 - Idempotente
@@ -169,7 +170,7 @@ PUT /users/3
 
 :::
 
-### DELETE
+#### DELETE
 
 - Elimina un recurso
 
@@ -183,7 +184,7 @@ DELETE /users/3
 
 :::
 
-### HEAD
+#### HEAD
 
 - Igual que GET
 - No devuelve cuerpo
@@ -270,8 +271,8 @@ No se crea una nueva conexión por mensaje.
 
 ### Creación de un WebSocket en JavaScript
 
-```jsx
-const socket = new WebSocket("ws://localhost:8080");
+```js
+const socket = new WebSocket("ws://localhost:3002");
 ```
 
 Eventos principales:
@@ -312,7 +313,8 @@ socket.send("Hola servidor");
 ---
 
 :::
-## Hook Personalizado
+
+## Hooks personalizados
 
 Si usamos WebSockets directamente dentro del componente:
 
@@ -320,7 +322,7 @@ Si usamos WebSockets directamente dentro del componente:
 - Código difícil de reutilizar
 - Problemas de ciclo de vida
 
-Solución: **Hook personalizado**
+Solución: ***Hook* personalizado**
 
 ::: {.content-visible when-format="revealjs"}
 
@@ -328,9 +330,9 @@ Solución: **Hook personalizado**
 
 :::
 
-### Hook personalizado
+### ¿Qué es un *hook* personalizado?
 
-Un hook personalizado es:
+Un *hook* personalizado es:
 
 > Una función que utiliza hooks internos para encapsular lógica reutilizable
 
@@ -395,7 +397,7 @@ export function useWebSocket(url) {
 ```jsx
 function Monitor() {
 
-  const data = useWebSocket("ws://localhost:8080");
+  const data = useWebSocket("ws://localhost:3002");
 
   return (
     <div>
@@ -414,11 +416,11 @@ function Monitor() {
 
 Flujo:
 
-1. Componente se renderiza  
-2. Hook abre conexión  
-3. Llegan datos  
-4. Estado cambia  
-5. Nuevo render  
+1. Componente se renderiza
+2. Hook abre conexión
+3. Llegan datos
+4. Estado cambia
+5. Nuevo render
 
 ::: {.content-visible when-format="revealjs"}
 
@@ -533,7 +535,7 @@ Objetivo:
 ```jsx
 function Dashboard() {
 
-  const data = useWebSocket("ws://localhost:8080");
+  const data = useWebSocket("ws://localhost:3002");
 
   const chartData = data
     ? JSON.parse(data)
@@ -572,10 +574,12 @@ Arquitectura típica de sistemas en tiempo real.
 
 ## Material
 
-Servidor de testing de _Python_: [Enlace](Server.py).
+Servidor de testing en *Python*: [Enlace](Server.py) (click derecho, guardar enlace como). Expone HTTP en el puerto `3001` (acepta GET, POST, PUT, DELETE y HEAD) y WebSocket en el puerto `3002`, que envía cada segundo un array con los últimos 20 puntos `{ time, value }`.
 
-Instalar `websockets` con `pip install websockets` 
+Se ejecuta con `python Server.py`.
 
-Tester de prueba: [Enlace](tester_http_ws_basic.html) (click derecho guardar enlace como)
+Instalar `websockets` con `pip install websockets`.
 
-[https://recharts.github.io/](https://recharts.github.io/)
+Tester de prueba: [Enlace](tester_http_ws_basic.html) (click derecho, guardar enlace como)
+
+Documentación de Recharts: [recharts.github.io](https://recharts.github.io/)

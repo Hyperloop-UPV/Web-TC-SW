@@ -18,7 +18,7 @@ class TestHandler(BaseHTTPRequestHandler):
 
     def _set_cors_headers(self):
         self.send_header("Access-Control-Allow-Origin", "*")
-        self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+        self.send_header("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, HEAD, OPTIONS")
         self.send_header("Access-Control-Allow-Headers", "Content-Type")
 
     # ----------- OPTIONS (PRE-FLIGHT) -----------
@@ -30,7 +30,7 @@ class TestHandler(BaseHTTPRequestHandler):
 
     # ----------- COMMON HANDLER -----------
 
-    def _handle_request(self):
+    def _handle_request(self, send_body=True):
         content_length = int(self.headers.get('Content-Length', 0))
         body = self.rfile.read(content_length) if content_length > 0 else b''
 
@@ -47,13 +47,24 @@ class TestHandler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", "text/plain")
         self.end_headers()
 
-        self.wfile.write(b"OK")
+        if send_body:
+            self.wfile.write(b"OK")
 
     def do_GET(self):
         self._handle_request()
 
     def do_POST(self):
         self._handle_request()
+
+    def do_PUT(self):
+        self._handle_request()
+
+    def do_DELETE(self):
+        self._handle_request()
+
+    # HEAD: igual que GET pero sin cuerpo en la respuesta
+    def do_HEAD(self):
+        self._handle_request(send_body=False)
 
     def log_message(self, format, *args):
         return

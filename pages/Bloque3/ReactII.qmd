@@ -1,0 +1,468 @@
+---
+title: "React II"
+subtitle: "Estado, `useState` y comunicación entre componentes"
+author: "Javier Ribal del Río"
+date: "2027-02-26"
+date-modified: today
+affiliation: "Hyperloop UPV"
+
+format:
+  html: default
+  revealjs:
+    history: false
+    chalkboard: true
+    output-file: ReactII-reveal.html
+    parallax-background-image: ../../img/fondo.png
+    parallax-background-size: "cover"
+  pdf: default
+format-links:
+  - pdf
+  - format: revealjs
+    text: Presentación
+    icon: file-slides
+---
+
+**Contenido**
+
+- Motivación: ¿por qué no basta con una variable?
+- Estado en React
+- *Hook* `useState`
+- Actualizar el estado: valores, arrays y objetos
+- Renderizado condicional
+- Comunicación entre componentes: *props* y estado
+
+::: {.content-visible when-format="revealjs"}
+
+---
+
+:::
+
+## Motivación
+
+### ¿Por qué no basta con una variable?
+
+En la semana del DOM construimos un contador que sumaba uno cada vez que se pulsaba un botón. Intentemos hacer lo mismo en React con lo que sabemos hasta ahora:
+
+```{.jsx code-line-numbers="|3|5-8|11"}
+function Contador() {
+
+  let contador = 0;
+
+  function sumar() {
+    contador++;
+    console.log(contador);
+  }
+
+  return (
+    <button onClick={sumar}>Clicks: {contador}</button>
+  );
+}
+```
+
+::: {.content-visible when-format="revealjs"}
+
+---
+
+:::
+
+Al pulsar el botón la consola muestra 1, 2, 3... pero en pantalla siempre aparece `Clicks: 0`.
+
+¿Por qué?
+
+1. Modificar una variable local **no avisa a React** de que algo ha cambiado, por lo que no vuelve a renderizar el componente.
+2. Aunque React volviese a renderizar, la función `Contador` se ejecutaría de nuevo y `let contador = 0` reiniciaría el valor.
+
+::: {.content-visible when-format="revealjs"}
+
+---
+
+:::
+
+Necesitamos una variable que:
+
+- **Persista** entre renderizados
+- **Avise a React** cuando cambie, para que vuelva a renderizar el componente
+
+A esto lo llamamos **estado** (*state*).
+
+::: {.content-visible when-format="revealjs"}
+
+---
+
+:::
+
+## Estado en React
+
+### ¿Qué es el estado?
+
+El estado es la **memoria de un componente**: los datos que pueden cambiar durante la ejecución y que determinan lo que se muestra en pantalla.
+
+> La interfaz es una función del estado: cuando el estado cambia, React vuelve a renderizar el componente.
+
+Ejemplos de estado:
+
+- El valor de un contador
+- Si un menú está abierto o cerrado
+- La lista de tareas de una aplicación
+- La pregunta actual de un quiz
+
+::: {.content-visible when-format="revealjs"}
+
+---
+
+:::
+
+### *Props* frente a estado
+
+|                      | *Props*                              | Estado                            |
+|----------------------|--------------------------------------|-----------------------------------|
+| ¿Quién lo define?    | El componente padre                  | El propio componente              |
+| ¿Se puede modificar? | No, son de solo lectura              | Sí, mediante su función *setter*  |
+| ¿Para qué sirve?     | Configurar el componente desde fuera | Recordar datos que cambian        |
+
+::: {.content-visible when-format="revealjs"}
+
+---
+
+:::
+
+## `useState`
+
+### Sintaxis
+
+`useState` es el *hook* que permite añadir estado a un componente funcional.
+
+```{.jsx code-line-numbers="|1|4"}
+import { useState } from "react";
+
+function Componente() {
+  const [valor, setValor] = useState(valorInicial);
+  // ...
+}
+```
+
+`useState` devuelve un array con dos elementos, que extraemos mediante desestructuración:
+
+1. `valor`: el valor actual del estado
+2. `setValor`: la función que permite modificarlo y que provoca un nuevo renderizado
+
+El argumento `valorInicial` solo se utiliza en el primer renderizado.
+
+::: {.content-visible when-format="revealjs"}
+
+---
+
+:::
+
+### Ejemplo: contador
+
+```{.jsx code-line-numbers="|1|4|7|10"}
+import { useState } from "react";
+
+function Contador() {
+  const [contador, setContador] = useState(0);
+
+  function sumar() {
+    setContador(contador + 1);
+  }
+
+  return <button onClick={sumar}>Clicks: {contador}</button>;
+}
+```
+
+::: {.content-visible when-format="revealjs"}
+
+---
+
+:::
+
+Flujo conceptual:
+
+1. Primer render: `contador` vale `0`
+2. El usuario pulsa el botón
+3. `setContador(1)` guarda el nuevo valor y avisa a React
+4. React vuelve a ejecutar `Contador`, ahora `contador` vale `1`
+5. React actualiza en el DOM únicamente el texto del botón
+
+Compárese con la versión del DOM: ya no buscamos elementos ni modificamos `textContent`, solo describimos la interfaz en función del estado.
+
+::: {.content-visible when-format="revealjs"}
+
+---
+
+:::
+
+### Reglas de los *hooks*
+
+- Solo se llaman **dentro de componentes** (o de otros *hooks*)
+- Siempre en el **nivel superior** del componente: nunca dentro de condicionales, bucles o funciones anidadas
+- Su nombre empieza siempre por `use`
+
+```jsx
+function Incorrecto({ visible }) {
+  if (visible) {
+    const [x, setX] = useState(0); // Error: hook dentro de un condicional
+  }
+}
+```
+
+::: {.content-visible when-format="revealjs"}
+
+---
+
+:::
+
+### Varios estados
+
+Un componente puede tener tantos estados como necesite:
+
+```jsx
+function Perfil() {
+  const [nombre, setNombre] = useState("Ana");
+  const [edad, setEdad] = useState(20);
+  const [esMiembro, setEsMiembro] = useState(false);
+  // ...
+}
+```
+
+::: {.content-visible when-format="revealjs"}
+
+---
+
+:::
+
+## Actualizar el estado
+
+### El valor no cambia inmediatamente
+
+El *setter* no modifica la variable en ese momento: programa un nuevo renderizado con el nuevo valor.
+
+```jsx
+function sumar() {
+  setContador(contador + 1);
+  console.log(contador); // Sigue mostrando el valor anterior
+}
+```
+
+::: {.content-visible when-format="revealjs"}
+
+---
+
+:::
+
+### Actualización a partir del valor anterior
+
+Si el nuevo valor depende del anterior, es preferible pasar una **función** al *setter*:
+
+```jsx
+function sumarTres() {
+  setContador(c => c + 1);
+  setContador(c => c + 1);
+  setContador(c => c + 1); // contador aumenta en 3
+}
+```
+
+Con `setContador(contador + 1)` repetido tres veces el contador solo aumentaría en 1, puesto que `contador` conserva el mismo valor durante todo el renderizado.
+
+::: {.content-visible when-format="revealjs"}
+
+---
+
+:::
+
+### Arrays y objetos: no mutar
+
+React detecta los cambios comparando referencias (recordemos la copia por referencia del repaso intensivo). Si modificamos el array original la referencia es la misma, y React **no vuelve a renderizar**.
+
+```jsx
+// Incorrecto: muta el array original
+tareas.push("Nueva tarea");
+setTareas(tareas);
+```
+
+En su lugar, creamos siempre una **copia nueva**, por ejemplo con el *spread operator*:
+
+```jsx
+setTareas([...tareas, "Nueva tarea"]);          // Añadir
+setTareas(tareas.filter(t => t !== "Comprar")); // Eliminar
+setUsuario({ ...usuario, edad: 21 });           // Modificar un objeto
+```
+
+::: {.content-visible when-format="revealjs"}
+
+---
+
+:::
+
+### Ejemplo: lista de tareas
+
+Retomemos el Proyecto Subsistema, ahora con React:
+
+```{.jsx code-line-numbers="|4,5|7-10|12-14|20-24"}
+import { useState } from "react";
+
+function ListaTareas() {
+  const [tareas, setTareas] = useState([]);
+  const [texto, setTexto] = useState("");
+
+  function anadir() {
+    setTareas([...tareas, { id: Date.now(), texto }]);
+    setTexto("");
+  }
+
+  function eliminar(id) {
+    setTareas(tareas.filter(t => t.id !== id));
+  }
+
+  return (
+    <div>
+      <input value={texto} onChange={e => setTexto(e.target.value)} />
+      <button onClick={anadir}>Añadir</button>
+      <ul>
+        {tareas.map(t => (
+          <li key={t.id} onClick={() => eliminar(t.id)}>{t.texto}</li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+```
+
+::: {.content-visible when-format="revealjs"}
+
+---
+
+:::
+
+**Análisis del ejemplo**
+
+- Cada tarea es un objeto con un `id` único, que utilizamos como `key` al renderizar la lista.
+- `anadir` y `eliminar` crean siempre un array nuevo, nunca modifican el original.
+- `onClick={() => eliminar(t.id)}`: usamos una función flecha para pasar un argumento sin ejecutar la función al renderizar (recordemos *Paso de funciones como eventos* de React I).
+- El `input` cuyo valor está ligado al estado es un *controlled input*, que veremos en detalle en React III.
+
+::: {.content-visible when-format="revealjs"}
+
+---
+
+:::
+
+## Renderizado condicional
+
+El estado suele decidir **qué** se muestra. Para ello usamos las herramientas de JavaScript dentro del JSX:
+
+```jsx
+function Menu() {
+  const [abierto, setAbierto] = useState(false);
+
+  return (
+    <div>
+      <button onClick={() => setAbierto(!abierto)}>
+        {abierto ? "Cerrar" : "Abrir"}
+      </button>
+
+      {abierto && <ul><li>Inicio</li><li>Subsistemas</li></ul>}
+    </div>
+  );
+}
+```
+
+::: {.content-visible when-format="revealjs"}
+
+---
+
+:::
+
+- `condición ? A : B`: muestra `A` o `B`
+- `condición && A`: muestra `A` solo si la condición es verdadera (recordemos los valores *truthy* y *falsy*)
+
+Cuidado: si la condición vale `0`, React mostrará un `0` en pantalla. Por eso es mejor escribir `lista.length > 0 && ...` que `lista.length && ...`.
+
+::: {.content-visible when-format="revealjs"}
+
+---
+
+:::
+
+## Comunicación entre componentes
+
+### Pasar el estado como *props*
+
+Un componente padre puede pasar su estado a los hijos como *props*. Cuando el estado cambia, los hijos se vuelven a renderizar con el nuevo valor.
+
+```jsx
+function Marcador({ puntos }) {
+  return <h2>Puntuación: {puntos}</h2>;
+}
+
+function Juego() {
+  const [puntos, setPuntos] = useState(0);
+
+  return (
+    <div>
+      <Marcador puntos={puntos} />
+      <button onClick={() => setPuntos(puntos + 1)}>Acertar</button>
+    </div>
+  );
+}
+```
+
+::: {.content-visible when-format="revealjs"}
+
+---
+
+:::
+
+### Elevar el estado (*lifting state up*)
+
+Las *props* solo viajan de padre a hijo. Si un hijo necesita **modificar** el estado, el padre le pasa también una función que lo modifica:
+
+```{.jsx code-line-numbers="|1-3|6|10,11"}
+function BotonAcierto({ onAcierto }) {
+  return <button onClick={onAcierto}>Acertar</button>;
+}
+
+function Juego() {
+  const [puntos, setPuntos] = useState(0);
+
+  return (
+    <div>
+      <Marcador puntos={puntos} />
+      <BotonAcierto onAcierto={() => setPuntos(puntos + 1)} />
+    </div>
+  );
+}
+```
+
+::: {.content-visible when-format="revealjs"}
+
+---
+
+:::
+
+Representación conceptual:
+
+```
+Juego (estado: puntos)
+ ├─ Marcador      ← recibe puntos
+ └─ BotonAcierto  ← recibe onAcierto y avisa al padre
+```
+
+- El estado vive en el **ancestro común** de los componentes que lo necesitan
+- Los datos bajan mediante *props*
+- Los eventos suben mediante funciones pasadas como *props*
+
+Este es el patrón que se pide en T10: `Quiz` guarda el estado y `Question` y `Answers` lo reciben como *props*.
+
+::: {.content-visible when-format="revealjs"}
+
+---
+
+:::
+
+## Material
+
+- [El estado: la memoria de un componente](https://es.react.dev/learn/state-a-components-memory)
+- [Actualizar arrays en el estado](https://es.react.dev/learn/updating-arrays-in-state)
+- [Renderizado condicional](https://es.react.dev/learn/conditional-rendering)
+- [Compartir estado entre componentes](https://es.react.dev/learn/sharing-state-between-components)

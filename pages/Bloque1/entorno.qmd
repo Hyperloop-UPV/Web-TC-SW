@@ -1,22 +1,21 @@
 ---
 title: "Preparación del entorno de trabajo"
-subtitle: "Instalación del VSCode, Extensión LiveServer, NodeJS, Git y GitHub"
-subject: "JavaScript"
+subtitle: "Instalación del VSCode, Extensión LiveServer, Node.js, Git y GitHub"
 author: "Javier Ribal del Río"
-date: "2025-10-11"
+date: "2026-11-27"
 date-modified: today
 affiliation: "Hyperloop UPV"
 
 format:
   html: default
-  revealjs: 
+  revealjs:
     history: false
     chalkboard: true
     output-file: entorno-reveal.html
     parallax-background-image: ../../img/fondo.png
-    parallax-background-size: "cover" 
+    parallax-background-size: "cover"
   pdf: default
-format-links: 
+format-links:
   - pdf
   - format: revealjs
     text: Presentación
@@ -28,9 +27,8 @@ format-links:
 - Concepto de IDE
 - Instalación del **Visual Studio Code** (VSCode)
 - Configuración del VSCode, extensión LiveServer
-- Instalación de NodeJS y `npm`
+- Instalación de Node.js y `npm`
 - Introducción a Git y GitHub
-
 
 
 ::: {.content-visible when-format="revealjs"}
@@ -43,7 +41,7 @@ format-links:
 
 ### ¿Qué es una IDE?
 
-Las Integrated development environment (IDE) son aplicaciones diseñadas para facilitar la programación a los programadores.
+Las *Integrated Development Environment* (IDE) son aplicaciones diseñadas para facilitar la programación a los programadores.
 
 Aunque no hay una lista de características propias de las IDE, suelen tener características comunes, por ejemplo:
 
@@ -61,7 +59,7 @@ Aunque no hay una lista de características propias de las IDE, suelen tener car
 ### ¿Cuántas IDE existen?
 
 - Android Studio
-- RStudio 
+- RStudio
 - Eclipse
 
 ::: {.content-visible when-format="revealjs"}
@@ -73,7 +71,7 @@ Aunque no hay una lista de características propias de las IDE, suelen tener car
 
 ### ¿Qué IDE utilizaremos nosotros?
 
-Principalmente trabajaremos con VSCode una IDE de proposito general que configuraremos para el desarrollo frontend
+Principalmente trabajaremos con VSCode, una IDE de propósito general que configuraremos para el desarrollo frontend.
 
 
 ::: {.content-visible when-format="revealjs"}
@@ -82,12 +80,11 @@ Principalmente trabajaremos con VSCode una IDE de proposito general que configur
 
 :::
 
-#### Instalación de VScode
+#### Instalación de VSCode
 
-![](../../img/S0-01.png)
+![](../../img/S0-01.png){fig-alt="Página de descarga de Visual Studio Code"}
 
 [Enlace](https://code.visualstudio.com/download)
-
 
 
 ::: {.content-visible when-format="revealjs"}
@@ -98,7 +95,7 @@ Principalmente trabajaremos con VSCode una IDE de proposito general que configur
 
 #### Familiarizarse con VSCode
 
-![](../../img/S0-02.png)
+![](../../img/S0-02.png){fig-alt="Interfaz de VSCode: barra lateral y área de edición"}
 
 
 ::: {.content-visible when-format="revealjs"}
@@ -128,7 +125,7 @@ Principalmente trabajaremos con VSCode una IDE de proposito general que configur
 
 ### Extensiones
 
-Las extensiones son aplicaciones software desarolladas por empresas o por particulares para modificar o agregar una nueva funcionalidad a las IDE. Pueden ir desde pequeñas modificaciones del tema o de la UI, o incorporar nuevas funcionalidades como la interacción con bases de datos.
+Las extensiones son aplicaciones software desarrolladas por empresas o por particulares para modificar o agregar una nueva funcionalidad a las IDE. Pueden ir desde pequeñas modificaciones del tema o de la UI, o incorporar nuevas funcionalidades como la interacción con bases de datos.
 
 
 ::: {.content-visible when-format="revealjs"}
@@ -139,7 +136,7 @@ Las extensiones son aplicaciones software desarolladas por empresas o por partic
 
 #### LiveServer
 
-Nosotros para el transcurso del curso utilizaremos la extensión Liveserver que nos permitirá desplegar comodamente un pequeño servidor para la programación con HTML (Ahondaremos más la próxima semana)
+Nosotros para el transcurso del curso utilizaremos la extensión LiveServer que nos permitirá desplegar cómodamente un pequeño servidor para la programación con HTML (ahondaremos más la próxima semana).
 
 
 ::: {.content-visible when-format="revealjs"}
@@ -151,8 +148,7 @@ Nosotros para el transcurso del curso utilizaremos la extensión Liveserver que 
 ##### Instalación de LiveServer
 
 
-
-![](../../img/S0-03.png)
+![](../../img/S0-03.png){fig-alt="Instalación de la extensión LiveServer desde el menú de extensiones"}
 
 
 ::: {.content-visible when-format="revealjs"}
@@ -166,17 +162,21 @@ Nosotros para el transcurso del curso utilizaremos la extensión Liveserver que 
 1. Entrar en el menú de extensiones
 2. Buscar por *liveserver*
 3. Seleccionar extensión
-4. Instalar 
+4. Instalar
 
-- Al concluir la instalación debería de aparecer en la parte derecha de la barra de estado (barra interior)
+- Al concluir la instalación debería de aparecer en la parte derecha de la barra de estado (barra inferior)
 
 :::
 
+::: {.content-visible when-format="revealjs"}
 
-## Node.JS y NPM
+---
 
-### ¿Qué es node JS?
+:::
 
+## Node.js y npm
+
+### ¿Qué es Node.js?
 
 **Node.js** es un **entorno de ejecución de JavaScript** basado en el motor V8 de Google Chrome.  
 Permite ejecutar código JavaScript directamente en el sistema operativo, sin depender de un navegador.  
@@ -189,15 +189,21 @@ De este modo, el mismo lenguaje puede usarse tanto en el frontend como en el bac
 
 :::
 
-### ¿Qué es NPM?
+### ¿Qué es npm?
 
-**NPM (Node Package Manager)** es el gestor de paquetes de Node.js.  
+**npm (Node Package Manager)** es el gestor de paquetes de Node.js.  
 Facilita la instalación, actualización y gestión de librerías que amplían las funcionalidades de los proyectos.
 
-Descarga node y npm  [nodejs.org](https://nodejs.org)
+Descarga Node.js y npm: [nodejs.org](https://nodejs.org)
 
+::: {.content-visible when-format="revealjs"}
+
+---
+
+:::
 
 ## Git y GitHub
+
 ### ¿Qué es Git?
 
 Git es un sistema de control de versiones distribuido.
@@ -210,7 +216,7 @@ Cada usuario dispone de una copia completa del repositorio, lo que facilita el t
 
 :::
 
-###  ¿Qué es GitHub?
+### ¿Qué es GitHub?
 
 GitHub es una plataforma en la nube que utiliza Git para almacenar y gestionar proyectos.
 Permite compartir código, colaborar con otros desarrolladores y mantener un control de versiones centralizado.
@@ -222,11 +228,11 @@ Permite compartir código, colaborar con otros desarrolladores y mantener un con
 
 :::
 
-### Git frente GitHub
+### Git frente a GitHub
 
-- Git es la herramienta de control de versiones.(Software Libre, Linux Fundation)
+- Git es la herramienta de control de versiones (software libre, creado por Linus Torvalds).
 
-- GitHub es la plataforma online donde se alojan los repositorios y se facilita el trabajo en equipo. (Coporativa Microsoft)
+- GitHub es la plataforma online donde se alojan los repositorios y se facilita el trabajo en equipo (propiedad de Microsoft).
 
 ::: {.content-visible when-format="revealjs"}
 
@@ -237,9 +243,9 @@ Permite compartir código, colaborar con otros desarrolladores y mantener un con
 
 ### Uso de Git y GitHub
 
-En Hyperloop UPV, tanto en los subsistemas de Software y Firmware utilizamos GitHub como herramienta de gestión de código.
+En Hyperloop UPV, tanto en el subsistema de Software como en el de Firmware utilizamos GitHub como herramienta de gestión de código.
 
-Nosotros en el TC, también trataremos de facilitarnos con esta herramienta
+Nosotros en el TC también trataremos de familiarizarnos con esta herramienta.
 
 ::: {.content-visible when-format="revealjs"}
 
@@ -249,7 +255,7 @@ Nosotros en el TC, también trataremos de facilitarnos con esta herramienta
 
 ### Instalación de Git y Cuenta de GitHub
 
-- [Instalación de Git](git-scm.com/install/)
+- [Instalación de Git](https://git-scm.com/downloads)
 - [Cuenta de GitHub](https://github.com/)
 
 
@@ -260,10 +266,9 @@ Nosotros en el TC, también trataremos de facilitarnos con esta herramienta
 :::
 
 
-
 ### Diagrama de trabajo de Git
 
-![](../../img/mapa-git.png)
+![](../../img/mapa-git.png){fig-alt="Diagrama del flujo de trabajo de Git"}
 
 ::: {.content-visible when-format="revealjs"}
 
@@ -271,6 +276,6 @@ Nosotros en el TC, también trataremos de facilitarnos con esta herramienta
 
 :::
 
-#### Git en VScode
+#### Git en VSCode
 
-![](../../img/S0-04.png)
+![](../../img/S0-04.png){fig-alt="Menú de Git en VSCode"}

@@ -1,27 +1,26 @@
 ---
 title: "React III"
-subtitle: "*Controlled fields*, `useEffect` "
+subtitle: "*Controlled fields*, `useEffect`"
 author: "Javier Ribal del Río"
-date: "2026-02-27"
+date: "2027-03-05"
 date-modified: today
 affiliation: "Hyperloop UPV"
 
 format:
   html: default
-  revealjs: 
+  revealjs:
     history: false
     chalkboard: true
-    output-file: intermedio.html
+    output-file: Intermedio-reveal.html
     parallax-background-image: ../../img/fondo.png
-    parallax-background-size: "cover" 
+    parallax-background-size: "cover"
   pdf: default
-format-links: 
+format-links:
   - pdf
   - format: revealjs
     text: Presentación
     icon: file-slides
 ---
-
 
 **Contenido**
 
@@ -29,6 +28,7 @@ format-links:
 - Concepto de Hook
 - *Hook* `useEffect`
 - Introducción a API para la descarga de datos
+- `async` y `await`
 
 
 ::: {.content-visible when-format="revealjs"}
@@ -41,7 +41,7 @@ format-links:
 
 ### Motivación
 
-Hasta ahora se ha trabajado con eventos capturando acciones del usuario.  
+Hasta ahora se ha trabajado con eventos capturando acciones del usuario.
 
 Sin embargo, al trabajar con formularios surge una cuestión fundamental:
 
@@ -55,7 +55,7 @@ Sin embargo, al trabajar con formularios surge una cuestión fundamental:
 :::
 
 
-Recordemos que en HTML puro o, el valor de un `<input>` está gestionado directamente por el DOM.  
+Recordemos que en HTML puro, el valor de un `<input>` está gestionado directamente por el DOM.
 
 En React, podemos hacer que el valor del input esté controlado por el estado del componente.
 
@@ -68,7 +68,7 @@ A esto lo llamamos **controlled input**.
 
 :::
 
-### ¿Qué es un controlled input?
+### ¿Qué es un *controlled input*?
 
 Un *controlled input* es un elemento de formulario cuyo valor:
 
@@ -79,14 +79,14 @@ Un *controlled input* es un elemento de formulario cuyo valor:
 **Única fuente de verdad (*single source of truth*).**
 
 
-
 ::: {.content-visible when-format="revealjs"}
 
 ---
 
 :::
 
-### Estructura del componente controlled
+### Estructura del componente *controlled*
+
 ```{.jsx code-line-numbers="|4|6,7,8|4,13|6,7,8,14|1,16"}
 import { useState } from "react";
 function FormularioNombre() {
@@ -99,7 +99,7 @@ function FormularioNombre() {
 
   return (
     <div>
-      <input type="text" 
+      <input type="text"
        value={nombre}
         onChange={manejarCambio}
       />
@@ -119,10 +119,10 @@ function FormularioNombre() {
 
 El valor del input se sincroniza con el estado
 
-1. Declaramos una variable de estado: nombre
-2. Asociamos el atributo value del input a ese estado
-3. Capturamos el evento onChange
-4. Actualizamos el estado con setNombre
+1. Declaramos una variable de estado: `nombre`
+2. Asociamos el atributo `value` del input a ese estado
+3. Capturamos el evento `onChange`
+4. Actualizamos el estado con `setNombre`
 
 
 ::: {.content-visible when-format="revealjs"}
@@ -132,9 +132,10 @@ El valor del input se sincroniza con el estado
 :::
 
 Cada vez que el estado cambia:
-El componente se vuelve a ejecutar
-El JSX se vuelve a generar
-El valor del input se sincroniza con el estado
+
+- El componente se vuelve a ejecutar
+- El JSX se vuelve a generar
+- El valor del input se sincroniza con el estado
 
 
 ::: {.content-visible when-format="revealjs"}
@@ -167,7 +168,7 @@ function FormularioSimple() {
 
   return (
     <form onSubmit={handleSubmit}>
-      <input 
+      <input
         type="email"
         value={email}
         onChange={handleChange}
@@ -198,8 +199,8 @@ Referencia: [https://es.react.dev/reference/react-dom/components/input#controlli
 
 - Función especial que permite modificar las propiedades internas de los componentes
 - Características avanzadas
-- Modificación del `life-cycle`
-- Normalmente forma `use____` 
+- Modificación del ciclo de vida (*life-cycle*)
+- Normalmente con la forma `use____`
 
 
 ::: {.content-visible when-format="revealjs"}
@@ -227,7 +228,7 @@ Referencia: [https://es.react.dev/reference/react-dom/components/input#controlli
 
 #### 1. Sin array de dependencias
 
-``` jsx
+```jsx
 useEffect(() => {
   console.log("Se ejecuta en cada render");
 });
@@ -235,9 +236,9 @@ useEffect(() => {
 
 **Comportamiento:**
 
--   Se ejecuta después de cada renderizado.
--   No existe control sobre la frecuencia.
--   Puede generar bucles si modifica estado sin control.
+- Se ejecuta después de cada renderizado.
+- No existe control sobre la frecuencia.
+- Puede generar bucles si modifica estado sin control.
 
 **Interpretación conceptual:**
 
@@ -252,7 +253,7 @@ El efecto acompaña siempre al render.
 
 #### 2. Con array vacío
 
-``` jsx
+```jsx
 useEffect(() => {
   console.log("Se ejecuta solo una vez");
 }, []);
@@ -260,8 +261,8 @@ useEffect(() => {
 
 **Comportamiento:**
 
--   Se ejecuta únicamente tras el primer render.
--   Equivalente conceptual al "montaje" del componente.
+- Se ejecuta únicamente tras el primer render.
+- Equivalente conceptual al "montaje" del componente.
 
 ::: {.content-visible when-format="revealjs"}
 
@@ -271,9 +272,9 @@ useEffect(() => {
 
 **Uso habitual:**
 
--   Peticiones a servidor
--   Inicializaciones
--   Suscripciones
+- Peticiones a servidor
+- Inicializaciones
+- Suscripciones
 
 **Interpretación conceptual:**
 
@@ -287,7 +288,7 @@ El efecto ocurre una única vez al crear el componente.
 
 #### 3. Con dependencias específicas
 
-``` jsx
+```jsx
 useEffect(() => {
   console.log("Se ejecuta cuando cambia contador");
 }, [contador]);
@@ -295,8 +296,8 @@ useEffect(() => {
 
 **Comportamiento:**
 
--   Se ejecuta tras el primer render.
--   Se vuelve a ejecutar cuando cambia alguna variable del array.
+- Se ejecuta tras el primer render.
+- Se vuelve a ejecutar cuando cambia alguna variable del array.
 
 ::: {.content-visible when-format="revealjs"}
 
@@ -308,8 +309,7 @@ useEffect(() => {
 
 El efecto depende del estado indicado.
 
-React compara el valor anterior con el nuevo y decide si debe ejecutar
-el efecto.
+React compara el valor anterior con el nuevo y decide si debe ejecutar el efecto.
 
 ::: {.content-visible when-format="revealjs"}
 
@@ -323,9 +323,9 @@ Hasta ahora nuestros componentes eran completamente locales.
 
 Sin embargo, en aplicaciones reales necesitamos:
 
-- Descargar datos  
-- Conectarnos a servidores  
-- Trabajar con APIs externas  
+- Descargar datos
+- Conectarnos a servidores
+- Trabajar con APIs externas
 
 Para ello utilizamos `fetch()`.
 
@@ -343,7 +343,7 @@ fetch("https://pokeapi.co/api/v2/pokemon/1")
   .then(data => console.log(data));
 ```
 
-Utiliza las *Promises* 
+Utiliza las *Promises*.
 
 
 ::: {.content-visible when-format="revealjs"}
@@ -354,9 +354,9 @@ Utiliza las *Promises*
 
 Interpretación simple:
 
-1. Se hace una petición a una URL  
-2. Se transforma la respuesta a formato JSON  
-3. Se accede a los datos  
+1. Se hace una petición a una URL
+2. Se transforma la respuesta a formato JSON
+3. Se accede a los datos
 
 ::: {.content-visible when-format="revealjs"}
 
@@ -402,9 +402,9 @@ function Pokemon() {
   return (
     <div>
       <h2>{pokemon.name}</h2>
-      <img 
-        src={pokemon.sprites.front_default} 
-        alt={pokemon.name} 
+      <img
+        src={pokemon.sprites.front_default}
+        alt={pokemon.name}
       />
     </div>
   );
@@ -419,11 +419,11 @@ function Pokemon() {
 
 ### Flujo conceptual
 
-1. Render inicial  
-2. Se ejecuta `useEffect`  
-3. Se lanza la petición  
-4. Se actualiza el estado  
-5. Nuevo render con los datos  
+1. Render inicial
+2. Se ejecuta `useEffect`
+3. Se lanza la petición
+4. Se actualiza el estado
+5. Nuevo render con los datos
 
 ::: {.content-visible when-format="revealjs"}
 
@@ -456,11 +456,15 @@ Como actualizar estado provoca render, se generará un bucle infinito.
 
 `useEffect` conecta React con el exterior.  
 `fetch()` permite traer datos del exterior.  
-El estado vuelve a controlar el render.  
+El estado vuelve a controlar el render.
 
 En la siguiente sección formalizaremos esto utilizando `async / await`.
 
+::: {.content-visible when-format="revealjs"}
 
+---
+
+:::
 
 ## `async` y `await`
 
@@ -585,9 +589,9 @@ function Pokemon() {
   return (
     <div>
       <h2>{pokemon.name}</h2>
-      <img 
-        src={pokemon.sprites.front_default} 
-        alt={pokemon.name} 
+      <img
+        src={pokemon.sprites.front_default}
+        alt={pokemon.name}
       />
     </div>
   );
@@ -600,7 +604,7 @@ function Pokemon() {
 
 :::
 
-### ¿Por qué no hacer directamente?
+### ¿Por qué no hacerlo directamente?
 
 ```jsx
 useEffect(async () => {
@@ -620,12 +624,12 @@ Por eso declaramos la función dentro y luego la ejecutamos.
 
 ### Flujo mental con `async / await`
 
-1. Render inicial  
-2. Se ejecuta `useEffect`  
-3. Se llama a la función asíncrona  
-4. `await` espera la respuesta  
-5. Se actualiza el estado  
-6. Nuevo render  
+1. Render inicial
+2. Se ejecuta `useEffect`
+3. Se llama a la función asíncrona
+4. `await` espera la respuesta
+5. Se actualiza el estado
+6. Nuevo render
 
 ::: {.content-visible when-format="revealjs"}
 
@@ -642,9 +646,14 @@ Más claro.
 Más estructurado.  
 Más fácil de mantener.
 
+::: {.content-visible when-format="revealjs"}
 
-## Ejemplo con la Pokeapi
+---
 
-[Poke-API](https://pokeapi.co/)
+:::
 
-[Download Code](./PokeAPI-Example.zip)
+## Ejemplo con la PokéAPI
+
+[PokéAPI](https://pokeapi.co/)
+
+[Descargar código](PokeAPI-Example.zip)
