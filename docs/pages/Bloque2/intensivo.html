@@ -308,8 +308,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#strings-y-concatenación" id="toc-strings-y-concatenación" class="nav-link" data-scroll-target="#strings-y-concatenación">Strings y concatenación</a></li>
   <li><a href="#comparación" id="toc-comparación" class="nav-link" data-scroll-target="#comparación">Comparación</a></li>
   <li><a href="#operadores-lógicos" id="toc-operadores-lógicos" class="nav-link" data-scroll-target="#operadores-lógicos">Operadores lógicos</a></li>
-  <li><a href="#comparaciones" id="toc-comparaciones" class="nav-link" data-scroll-target="#comparaciones">Comparaciones</a></li>
-  <li><a href="#operadores-lógicos-1" id="toc-operadores-lógicos-1" class="nav-link" data-scroll-target="#operadores-lógicos-1">Operadores lógicos</a></li>
   </ul></li>
   <li><a href="#estructuras-de-control" id="toc-estructuras-de-control" class="nav-link" data-scroll-target="#estructuras-de-control">Estructuras de control</a>
   <ul>
@@ -383,7 +381,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <div>
     <div class="quarto-title-meta-heading">Fecha de publicación</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">12 de diciembre de 2025</p>
+      <p class="date">18 de diciembre de 2026</p>
     </div>
   </div>
   
@@ -402,8 +400,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <p><strong>Contenido</strong></p>
-<p>Repaso intensivo de JavaScript, tiene como objetivo dar una introducción del lenguaje, a usuarios que ya tengan experiencia previa programando.</p>
-<p><a href="intensivo.js">Descargar archivo de código</a> (click derecho guardar enlace como)</p>
+<ul>
+<li>Variables y tipos básicos</li>
+<li><code>null</code> vs <code>undefined</code></li>
+<li>Aritmética y operadores</li>
+<li>Estructuras de control</li>
+<li>Funciones</li>
+<li>Arrays y objetos</li>
+<li>Referencias vs valores</li>
+<li><em>Spread operator</em> (<code>...</code>)</li>
+<li>Funciones de array</li>
+</ul>
+<p>Repaso intensivo de JavaScript; tiene como objetivo dar una introducción al lenguaje a usuarios que ya tengan experiencia previa programando.</p>
+<p><a href="intensivo.js">Descargar archivo de código</a> (click derecho, guardar enlace como)</p>
 <hr>
 <section id="variables-y-tipos-básicos" class="level2">
 <h2 class="anchored" data-anchor-id="variables-y-tipos-básicos">Variables y tipos básicos</h2>
@@ -456,7 +465,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">let</span> x <span class="op">=</span> <span class="st">"hola"</span><span class="op">;</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="dv">42</span><span class="op">;</span>      <span class="co">// válido</span></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="kw">true</span><span class="op">;</span>    <span class="co">// válido</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Este comportamiento se conoce como <strong><em>shadowing</em></strong> o cambio dinámico de tipo. En el ejemplo anterior solo existe una variable X cuyo tipo pasa de <code>Number</code> a <code>boolean</code></p>
+<p>Este comportamiento se conoce como cambio dinámico de tipo (no confundir con <em>shadowing</em>, que consiste en declarar una variable con el mismo nombre en un ámbito interior). En el ejemplo anterior solo existe una variable <code>x</code> cuyo tipo pasa de <code>string</code> a <code>number</code> y después a <code>boolean</code>.</p>
 </section>
 </section>
 <section id="null-vs-undefined" class="level2">
@@ -489,7 +498,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>a <span class="op">*=</span> b<span class="op">;</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <section id="potencias" class="level4">
 <h4 class="anchored" data-anchor-id="potencias">Potencias</h4>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>a<span class="op">**</span>b  <span class="co">// Power</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>a<span class="op">**</span>b  <span class="co">// Potencia</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Incrementos:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>b<span class="op">--;</span> b<span class="op">++;</span></span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="op">--</span>b<span class="op">;</span> <span class="op">++</span>b<span class="op">;</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
@@ -504,29 +513,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="comparación" class="level3">
 <h3 class="anchored" data-anchor-id="comparación">Comparación</h3>
 <ul>
-<li><code>==</code> compara valor (<strong>evitar</strong>)</li>
-<li><code>===</code> compara valor y tipo (<strong>usar</strong>)</li>
-</ul>
-</section>
-<section id="operadores-lógicos" class="level3">
-<h3 class="anchored" data-anchor-id="operadores-lógicos">Operadores lógicos</h3>
-<ul>
-<li><code>&amp;&amp;</code> AND</li>
-<li><code>||</code> OR</li>
-<li><code>!</code> NOT</li>
-</ul>
-</section>
-<section id="comparaciones" class="level3">
-<h3 class="anchored" data-anchor-id="comparaciones">Comparaciones</h3>
-<ul>
 <li><code>==</code> compara solo valor (<strong>evitar</strong>)</li>
 <li><code>===</code> compara valor y tipo (<strong>usar siempre</strong>, aunque sea innecesario)</li>
 </ul>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="dv">5</span> <span class="op">==</span> <span class="st">"5"</span><span class="op">;</span>   <span class="co">// true</span></span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="dv">5</span> <span class="op">===</span> <span class="st">"5"</span><span class="op">;</span>  <span class="co">// false</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="operadores-lógicos-1" class="level3">
-<h3 class="anchored" data-anchor-id="operadores-lógicos-1">Operadores lógicos</h3>
+<section id="operadores-lógicos" class="level3">
+<h3 class="anchored" data-anchor-id="operadores-lógicos">Operadores lógicos</h3>
 <ul>
 <li><code>&amp;&amp;</code> AND</li>
 <li><code>||</code> OR</li>
@@ -597,7 +591,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h3 class="anchored" data-anchor-id="funciones-propias-de-strings">Funciones propias de strings</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="kw">let</span> a <span class="op">=</span> <span class="st">"jsadfsadf "</span><span class="op">;</span></span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>a<span class="op">.</span><span class="fu">trim</span>()<span class="op">;</span>   <span class="co">// Suprimir espacios adicionales</span></span>
-<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>a<span class="op">.</span><span class="fu">split</span>(<span class="st">'a'</span>)<span class="op">;</span>    <span class="co">// Divide el string en un array c</span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>a<span class="op">.</span><span class="fu">split</span>(<span class="st">'a'</span>)<span class="op">;</span>    <span class="co">// Divide el string en un array cada vez que aparece 'a'</span></span>
 <span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>a<span class="op">.</span><span class="at">length</span><span class="op">;</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="funciones-flecha" class="level3">
@@ -634,7 +628,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="acceso" class="level3">
 <h3 class="anchored" data-anchor-id="acceso">Acceso</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>cajon[<span class="dv">0</span>]  <span class="co">// 8</span></span>
-<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>cajon[<span class="dv">2</span>] <span class="op">=</span> <span class="st">"rino"</span><span class="op">;</span>       <span class="co">// modificamos la entrada 2  </span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>cajon[<span class="dv">2</span>] <span class="op">=</span> <span class="st">"rino"</span><span class="op">;</span>       <span class="co">// modificamos la entrada 2</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="adiciones" class="level3">
 <h3 class="anchored" data-anchor-id="adiciones">Adiciones</h3>
@@ -683,7 +677,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Ambas variables apuntan al mismo array.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb35"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> poblacion <span class="op">=</span> gente<span class="op">;</span></span>
 <span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>poblacion[<span class="st">"julio"</span>] <span class="op">=</span> <span class="dv">8</span><span class="op">;</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
-<p>La copia por refencia se aplica a objetos y arrays</p>
+<p>La copia por referencia se aplica a objetos y arrays.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb36"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="kw">let</span> x <span class="op">=</span> [<span class="st">"juan"</span><span class="op">,</span> <span class="st">"pepe"</span>]<span class="op">;</span></span>
 <span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a><span class="kw">let</span> y <span class="op">=</span> x<span class="op">;</span></span>
 <span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a></span>

@@ -10,8 +10,8 @@
   <meta name="generator" content="quarto-1.9.38">
 
   <meta name="author" content="Javier Ribal del Río">
-  <meta name="dcterms.date" content="2026-01-16">
-  <title>Training Center SW – React I</title>
+  <meta name="dcterms.date" content="2027-03-12">
+  <title>Training Center SW – React IV</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -199,8 +199,8 @@
     <div class="slides">
 
 <section id="title-slide" class="quarto-title-block center">
-  <h1 class="title">React I</h1>
-  <p class="subtitle">Introducción a React, JSX</p>
+  <h1 class="title">React IV</h1>
+  <p class="subtitle">Ecosistema npm, <em>React Router</em>, <code>useContext</code></p>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
@@ -210,342 +210,276 @@ Javier Ribal del Río
 </div>
 </div>
 
-  <p class="date">2026-01-16</p>
+  <p class="date">2027-03-12</p>
 </section>
 <section class="slide level2">
 
 <p><strong>Contenido</strong></p>
 <ul>
-<li>Sintaxis JSX</li>
-<li>Introducción a React
-<ul>
-<li>Modulo React</li>
-<li>Componente React</li>
-<li>Interacción React - Árbol del DOM</li>
-</ul></li>
-<li>Framework
-<ul>
-<li>Concepto de Framework</li>
-<li>Uso de react a través de vite</li>
-<li>Perder el miedo a los frameworks</li>
-</ul></li>
+<li>Ecosistema React y paquetes npm</li>
+<li>Librerías externas</li>
+<li>React Router</li>
+<li>Parámetros de URL</li>
+<li><code>useContext</code></li>
 </ul>
 </section>
-<section id="sintaxis-jsx" class="slide level2">
-<h2>Sintaxis JSX</h2>
-<h3 id="qué-es-la-sintaxis-jsx">¿Qué es la sintaxis JSX?</h3>
+<section id="ecosistema-node.js" class="slide level2">
+<h2>Ecosistema Node.js</h2>
+<p>Hasta ahora hemos trabajado únicamente con <strong>React y JavaScript</strong>.</p>
+<p>Sin embargo, en el desarrollo real de aplicaciones es muy común utilizar <strong>librerías externas</strong>, para ello podemos recurrir a Node.js.</p>
+<p>React está diseñado para funcionar dentro de un <strong>ecosistema de paquetes</strong>.</p>
+</section>
+<section class="slide level2">
+
+<p>Ejemplos habituales:</p>
 <ul>
-<li><strong>JSX (JavaScript XML)</strong> es una extensión de JavaScript utilizada en <strong>React</strong>.<br>
-</li>
-<li>Permite escribir estructuras similares a HTML directamente dentro del código JavaScript.<br>
-</li>
-<li>Facilita la creación y lectura de interfaces de usuario, integrando lógica y presentación.<br>
-</li>
-<li>Aunque su apariencia es HTML, JSX se transpila a JavaScript puro antes de ejecutarse en el navegador.</li>
-<li><em>Forma cómoda de almacenar etiquetas html como variables de JS</em></li>
+<li>React Router → navegación</li>
+<li>Axios → peticiones HTTP</li>
+<li>Chart.js → gráficas</li>
+<li>Zustand / Redux → gestión de estado</li>
+<li>Librerías de UI: Tailwind, Bootstrap, Bootswatch</li>
+</ul>
+</section>
+<section id="npm" class="slide level2">
+<h2>npm</h2>
+<p>npm (<strong>Node Package Manager</strong>) es el sistema que permite instalar y gestionar librerías de JavaScript. Como su nombre indica, es el gestor de paquetes de Node.js y se instala junto con él.</p>
+<p>Cada proyecto tiene un archivo:</p>
+<pre><code>package.json</code></pre>
+<p>En este archivo se registran las <strong>dependencias del proyecto</strong>.</p>
+</section>
+<section class="slide level2">
+
+<p>Ejemplo:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource json number-lines code-with-copy"><code class="sourceCode json"><span id="cb2-1"><a></a><span class="fu">{</span></span>
+<span id="cb2-2"><a></a>  <span class="dt">"dependencies"</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb2-3"><a></a>    <span class="dt">"react"</span><span class="fu">:</span> <span class="st">"^19.0.0"</span><span class="fu">,</span></span>
+<span id="cb2-4"><a></a>    <span class="dt">"react-router-dom"</span><span class="fu">:</span> <span class="st">"^7.0.0"</span></span>
+<span id="cb2-5"><a></a>  <span class="fu">}</span></span>
+<span id="cb2-6"><a></a><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section class="slide level2">
+
+<h3 id="instalación-de-paquetes">Instalación de paquetes</h3>
+<p>Las librerías se instalan desde la terminal.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a></a><span class="ex">npm</span> install react-router-dom</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Esto hace tres cosas:</p>
+<ol type="1">
+<li>Descarga el paquete</li>
+<li>Lo guarda en <code>node_modules</code> (carpeta donde se guardan las librerías externas)</li>
+<li>Añade la dependencia en <code>package.json</code></li>
+</ol>
+</section>
+<section id="react-router" class="slide level2">
+<h2>React Router</h2>
+<p>En una aplicación web tradicional cada enlace carga <strong>una página nueva</strong>.</p>
+<p>En React normalmente trabajamos con <strong>Single Page Applications (SPA)</strong>.</p>
+<p>En una SPA:</p>
+<ul>
+<li>el navegador no recarga la página</li>
+<li>React cambia los componentes que se muestran</li>
+</ul>
+<p>Para gestionar esto utilizamos <strong>React Router</strong>.</p>
+<p><em>Realmente es la misma página, solo que el usuario lo percibe como distintas páginas</em></p>
+</section>
+<section class="slide level2">
+
+<p>El usuario percibirá que el sitio web está dividido en diferentes subpáginas:</p>
+<ul>
+<li><code>/</code></li>
+<li><code>/pokemons</code></li>
+<li><code>/pokemons/pikachu</code></li>
 </ul>
 </section>
 <section class="slide level2">
 
-<h3 id="qué-nos-ofrece-la-sintaxis-jsx">¿Qué nos ofrece la sintaxis JSX?</h3>
-<h4 id="almacenar-una-etiqueta-como-una-variable">Almacenar una etiqueta como una variable</h4>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource js number-lines code-with-copy"><code class="sourceCode javascript"><span id="cb1-1"><a></a><span class="kw">const</span> title <span class="op">=</span> <span class="op">&lt;</span>h1<span class="op">&gt;</span>Web del TC de SW<span class="op">&lt;/</span>h1<span class="op">&gt;;</span></span>
-<span id="cb1-2"><a></a></span>
-<span id="cb1-3"><a></a><span class="kw">const</span> driveIndication <span class="op">=</span> (drives)<span class="op">?</span> <span class="op">&lt;</span>p<span class="op">&gt;</span>Puede conducir<span class="op">&lt;/</span>p<span class="op">&gt;</span> <span class="op">:</span> <span class="op">&lt;</span>p<span class="op">&gt;</span>No puede conducir<span class="op">&lt;/</span>p<span class="op">&gt;;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>De esta forma la variable <code>title</code> se corresponde con una etiqueta que contiene el título. Sin embargo, como podemos podemos <em>utilizar</em> está etiqueta una vez la hemos definido como una variable.</p>
-<h4 id="renderizar-etiquetas-dentro-de-etiquetas">Renderizar etiquetas dentro de etiquetas</h4>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource jsx number-lines code-with-copy"><code class="sourceCode javascriptreact"><span id="cb2-1"><a></a><span class="kw">const</span> title <span class="op">= </span><span class="kw">&lt;h1&gt;</span>Web del TC de SW<span class="kw">&lt;/h1&gt;</span><span class="op">;</span></span>
-<span id="cb2-2"><a></a></span>
-<span id="cb2-3"><a></a><span class="kw">const</span> page <span class="op">= </span><span class="kw">&lt;div&gt;</span><span class="va">{</span>title<span class="va">}</span><span class="kw">&lt;/div&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>De esta forma estámos encapsulando la etiqueta <code>h1</code> dentro del <code>div</code>.</p>
+<h3 id="componentes-principales-de-react-router">Componentes principales de React Router</h3>
+<p>Los elementos fundamentales son:</p>
+<ul>
+<li><code>BrowserRouter</code></li>
+<li><code>Routes</code></li>
+<li><code>Route</code></li>
+<li><code>Link</code></li>
+</ul>
 </section>
 <section class="slide level2">
 
-<h4 id="renderizar-con-el-map">Renderizar con el map</h4>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource jsx number-lines code-with-copy"><code class="sourceCode javascriptreact"><span id="cb3-1"><a></a><span class="kw">const</span> profeAsi<span class="op">=</span> [[<span class="st">"Rosa"</span><span class="op">,</span> <span class="st">"Macro I"</span>]<span class="op">,</span> [<span class="st">"Gabriela"</span><span class="op">,</span> <span class="st">"FSO"</span>]<span class="op">,</span>[<span class="st">"Yolanda"</span><span class="op">,</span><span class="st">"LTP"</span>]<span class="op">,</span> [<span class="st">"Ferrán"</span><span class="op">,</span> <span class="st">"EM"</span>]<span class="op">,</span> [<span class="st">"Pepe"</span><span class="op">,</span> <span class="st">"TCO"</span>]]<span class="op">;</span></span>
-<span id="cb3-2"><a></a></span>
-<span id="cb3-3"><a></a><span class="co">// Array de li Asignatura: nombre profesor</span></span>
-<span id="cb3-4"><a></a><span class="kw">const</span> itemsProfAsi <span class="op">=</span>  profeAsi<span class="op">.</span><span class="fu">map</span>(x <span class="kw">=&gt; &lt;li&gt;</span><span class="va">{</span>x[<span class="dv">1</span>]<span class="va">}</span>: <span class="va">{</span>x[<span class="dv">0</span>]<span class="va">}</span><span class="kw">&lt;/li&gt;</span>)<span class="op">;</span></span>
-<span id="cb3-5"><a></a></span>
-<span id="cb3-6"><a></a><span class="kw">const</span> listaProfesoresAsignatura <span class="op">= </span><span class="kw">&lt;ul&gt;</span><span class="va">{</span>itemsProfAsi<span class="va">}</span><span class="kw">&lt;/ul&gt;</span><span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</section>
-<section class="slide level2">
-
-<h4 id="renderizar-con-el-map-1">Renderizar con el map</h4>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource jsx number-lines code-with-copy"><code class="sourceCode javascriptreact"><span id="cb4-1"><a></a><span class="kw">const</span> profeAsi<span class="op">=</span> [[<span class="st">"Rosa"</span><span class="op">,</span> <span class="st">"Macro I"</span>]<span class="op">,</span> [<span class="st">"Gabriela"</span><span class="op">,</span> <span class="st">"FSO"</span>]<span class="op">,</span> [<span class="st">"Yolanda"</span><span class="op">,</span><span class="st">"LTP"</span>]<span class="op">,</span> [<span class="st">"Ferrán"</span><span class="op">,</span> <span class="st">"EM"</span>]<span class="op">,</span> [<span class="st">"Pepe"</span><span class="op">,</span> <span class="st">"TCO"</span>]]<span class="op">;</span></span>
+<p>Ejemplo básico:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" data-code-line-numbers="|5,15|7,13|9,11|9|11"><pre class="sourceCode numberSource jsx number-lines code-with-copy"><code class="sourceCode javascriptreact"><span id="cb4-1"><a></a><span class="im">import</span> { BrowserRouter<span class="op">,</span> Routes<span class="op">,</span> Route } <span class="im">from</span> <span class="st">"react-router-dom"</span><span class="op">;</span></span>
 <span id="cb4-2"><a></a></span>
-<span id="cb4-3"><a></a><span class="kw">const</span> listaProfesoresAsignatura <span class="op">= </span><span class="kw">&lt;ul&gt;</span></span>
-<span id="cb4-4"><a></a><span class="va">{</span>profeAsi<span class="op">.</span><span class="fu">map</span>((x<span class="op">,</span>i) <span class="kw">=&gt; &lt;li</span> <span class="ot">key</span><span class="op">=</span><span class="va">{</span>i<span class="va">}</span><span class="kw">&gt;</span><span class="va">{</span>x[<span class="dv">1</span>]<span class="va">}</span>: <span class="va">{</span>x[<span class="dv">0</span>]<span class="va">}</span><span class="kw">&lt;/li&gt;</span>)<span class="va">}</span></span>
-<span id="cb4-5"><a></a><span class="kw">&lt;/ul&gt;</span><span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</section>
-<section id="react" class="slide level2">
-<h2>React</h2>
-<h3 id="motivación">Motivación</h3>
-<p>Hasta el momento hemos trabajado únicamente con HTML5, el cual a pesar de ser muy eficaz, presenta el inconveniente de que no implementa ninguna clase de lógica. Es decir, si queremos repetir alguna estructura previamente definida deberemos copiarla y pegarla. Otro problema, de HTML puro es la complejidad que requiere el manejo del DOM, como ya se vio en la semana anterior.</p>
-<p>Bajo este pretexto, introducimos el <em>framework</em> React diseñado por Meta.</p>
-</section>
-<section class="slide level2">
-
-<h3 id="bases-de-react">Bases de React</h3>
-<p>React es un componente basado en la sintaxis JS y en la programación funcional introducida en ES6.</p>
-</section>
-<section class="slide level2">
-
-<h3 id="componente-react">Componente React</h3>
-<p>Los componentes de React los definimos como unidades reutilizables y modulares que se implementan de esta forma: una función que devuelve un objeto de JSX</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource js number-lines code-with-copy"><code class="sourceCode javascript"><span id="cb5-1"><a></a><span class="kw">function</span> <span class="fu">Saludo</span>() {</span>
-<span id="cb5-2"><a></a>  <span class="cf">return</span> <span class="op">&lt;</span>h1<span class="op">&gt;</span>Hola<span class="op">,</span> mundo<span class="op">&lt;/</span>h1<span class="op">&gt;;</span></span>
-<span id="cb5-3"><a></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Podemos renderizar nuestro componente <code>Saludo</code> asumiendo que se comporta como una etiqueta html. Recordemos que no lo es.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource html number-lines code-with-copy"><code class="sourceCode html"><span id="cb6-1"><a></a><span class="dt">&lt;</span><span class="kw">main</span><span class="dt">&gt;</span></span>
-<span id="cb6-2"><a></a>  <span class="dt">&lt;</span><span class="kw">Saludo</span><span class="ot"> </span><span class="dt">/&gt;</span></span>
-<span id="cb6-3"><a></a><span class="dt">&lt;/</span><span class="kw">main</span><span class="dt">&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb4-3"><a></a><span class="kw">function</span> <span class="fu">App</span>() {</span>
+<span id="cb4-4"><a></a>  <span class="cf">return</span> (</span>
+<span id="cb4-5"><a></a>    <span class="fu">&lt;BrowserRouter&gt;</span></span>
+<span id="cb4-6"><a></a></span>
+<span id="cb4-7"><a></a>      <span class="fu">&lt;Routes&gt;</span></span>
+<span id="cb4-8"><a></a></span>
+<span id="cb4-9"><a></a>        <span class="fu">&lt;Route</span> <span class="ot">path</span><span class="op">=</span><span class="st">"/"</span> <span class="ot">element</span><span class="op">=</span><span class="va">{</span><span class="fu">&lt;Home</span> <span class="fu">/&gt;</span><span class="va">}</span> <span class="fu">/&gt;</span></span>
+<span id="cb4-10"><a></a></span>
+<span id="cb4-11"><a></a>        <span class="fu">&lt;Route</span> <span class="ot">path</span><span class="op">=</span><span class="st">"/pokemons"</span> <span class="ot">element</span><span class="op">=</span><span class="va">{</span><span class="fu">&lt;PokemonList</span> <span class="fu">/&gt;</span><span class="va">}</span> <span class="fu">/&gt;</span></span>
+<span id="cb4-12"><a></a></span>
+<span id="cb4-13"><a></a>      <span class="fu">&lt;/Routes&gt;</span></span>
+<span id="cb4-14"><a></a></span>
+<span id="cb4-15"><a></a>    <span class="fu">&lt;/BrowserRouter&gt;</span></span>
+<span id="cb4-16"><a></a>  )<span class="op">;</span></span>
+<span id="cb4-17"><a></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section class="slide level2">
 
-<p>Dentro de este componente podemos incluir lógica propia de JavaScript, de forma que al definir componente podemos dotarlo de lógica interna.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource js number-lines code-with-copy"><code class="sourceCode javascript"><span id="cb7-1"><a></a><span class="kw">function</span> <span class="fu">DivNúmeroAleatorio</span>() {</span>
-<span id="cb7-2"><a></a></span>
-<span id="cb7-3"><a></a>  <span class="kw">let</span> n <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">random</span>()<span class="op">;</span></span>
-<span id="cb7-4"><a></a>  <span class="cf">return</span> <span class="op">&lt;</span>div className<span class="op">=</span><span class="st">"n-random"</span><span class="op">&gt;</span>{n}<span class="op">&lt;/</span>div<span class="op">&gt;;</span></span>
-<span id="cb7-5"><a></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Elementos del código</strong></p>
+<ul>
+<li><strong><code>BrowserRouter</code></strong><br>
+Es el componente que activa el sistema de navegación de React Router. Utiliza la API de historial del navegador para cambiar la URL sin recargar la página.</li>
+<li><strong><code>Routes</code></strong><br>
+Es el contenedor donde se definen todas las rutas de la aplicación. React Router examina las rutas dentro de este componente para decidir qué componente mostrar.</li>
+<li><strong><code>Route</code></strong><br>
+Define una ruta concreta de la aplicación.</li>
+</ul>
 </section>
 <section class="slide level2">
 
-<p><em>*Nótese que aunque JS utilice camelCase para el nombre de las funciones, con React utilizaremos PascalCase para definir los componentes puesto que a pesar de que se trata de funciones, trabajaremos con ellas como si fuesen clases.</em></p>
+<ul>
+<li><strong><code>path</code></strong><br>
+Indica la URL que activa la ruta.<br>
+Ejemplo: <code>/</code> corresponde a la página principal.</li>
+<li><strong><code>element</code></strong><br>
+Es el componente de React que se renderiza cuando la URL coincide con el <code>path</code>.</li>
+<li><strong><code>&lt;Home /&gt;</code></strong><br>
+Componente que se muestra cuando el usuario accede a la ruta <code>/</code>.</li>
+<li><strong><code>&lt;PokemonList /&gt;</code></strong><br>
+Componente que se muestra cuando el usuario accede a la ruta <code>/pokemons</code>.</li>
+</ul>
 </section>
 <section class="slide level2">
 
-<h3 id="props-en-react">Props en React</h3>
-<p>Hasta ahora, los componentes definidos siempre devuelven el mismo contenido. Sin embargo, para que un componente sea realmente reutilizable, necesitamos poder pasarle información desde el exterior.</p>
-<p>En React, esta información se transmite mediante <strong>props</strong> (<em>properties</em>).</p>
-<p>Las props se definen como los <strong>parámetros de entrada</strong> de un componente y permiten personalizar su comportamiento o su contenido sin modificar su definición interna.</p>
+<h3 id="navegación">Navegación</h3>
+<p>Para navegar entre páginas utilizamos el componente <code>Link</code>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource jsx number-lines code-with-copy"><code class="sourceCode javascriptreact"><span id="cb5-1"><a></a><span class="im">import</span> { Link } <span class="im">from</span> <span class="st">"react-router-dom"</span><span class="op">;</span></span>
+<span id="cb5-2"><a></a></span>
+<span id="cb5-3"><a></a><span class="fu">&lt;Link</span> <span class="ot">to</span><span class="op">=</span><span class="st">"/"</span><span class="fu">&gt;</span>Inicio<span class="fu">&lt;/Link&gt;</span></span>
+<span id="cb5-4"><a></a></span>
+<span id="cb5-5"><a></a><span class="fu">&lt;Link</span> <span class="ot">to</span><span class="op">=</span><span class="st">"/pokemons"</span><span class="fu">&gt;</span>Pokemons<span class="fu">&lt;/Link&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>A diferencia de <code>&lt;a&gt;</code>:</p>
+<ul>
+<li><strong>no recarga la página</strong></li>
+<li>React cambia el componente visible</li>
+</ul>
 </section>
 <section class="slide level2">
 
-<h4 id="ejemplo-1-uso-de-props-forma-explícita">Ejemplo 1: uso de <code>props</code> (forma explícita)</h4>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource jsx number-lines code-with-copy"><code class="sourceCode javascriptreact"><span id="cb8-1"><a></a><span class="kw">function</span> <span class="fu">Saludo</span>(props) {</span>
-<span id="cb8-2"><a></a>  <span class="cf">return </span><span class="kw">&lt;h1&gt;</span>Hola, <span class="va">{</span>props<span class="op">.</span><span class="at">nombre</span><span class="va">}</span><span class="kw">&lt;/h1&gt;</span><span class="op">;</span></span>
-<span id="cb8-3"><a></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Uso del componente:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource jsx number-lines code-with-copy"><code class="sourceCode javascriptreact"><span id="cb9-1"><a></a><span class="fu">&lt;Saludo</span> <span class="ot">nombre</span><span class="op">=</span><span class="st">"Rosa"</span> <span class="fu">/&gt;</span></span>
-<span id="cb9-2"><a></a><span class="fu">&lt;Saludo</span> <span class="ot">nombre</span><span class="op">=</span><span class="st">"Gabriela"</span> <span class="fu">/&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<h3 id="parámetros-dinámicos">Parámetros dinámicos</h3>
+<p>Podemos crear rutas dinámicas.</p>
+<p>Ejemplo:</p>
+<pre><code>/pokemons/25
+/pokemons/7</code></pre>
+<p>Definición de la ruta:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource jsx number-lines code-with-copy"><code class="sourceCode javascriptreact"><span id="cb7-1"><a></a><span class="fu">&lt;Route</span> <span class="ot">path</span><span class="op">=</span><span class="st">"/pokemons/:id"</span> <span class="ot">element</span><span class="op">=</span><span class="va">{</span><span class="fu">&lt;PokemonDetail</span> <span class="fu">/&gt;</span><span class="va">}</span> <span class="fu">/&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section class="slide level2">
 
-<h4 id="ejemplo-2-props-desestructuradas-sintaxis-javascript">Ejemplo 2: props desestructuradas (sintaxis JavaScript)</h4>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource jsx number-lines code-with-copy"><code class="sourceCode javascriptreact"><span id="cb10-1"><a></a><span class="kw">function</span> <span class="fu">Saludo</span>({ nombre }) {</span>
-<span id="cb10-2"><a></a>  <span class="cf">return </span><span class="kw">&lt;h1&gt;</span>Hola, <span class="va">{</span>nombre<span class="va">}</span><span class="kw">&lt;/h1&gt;</span><span class="op">;</span></span>
-<span id="cb10-3"><a></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Uso del componente (idéntico al anterior):</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode numberSource jsx number-lines code-with-copy"><code class="sourceCode javascriptreact"><span id="cb11-1"><a></a><span class="fu">&lt;Saludo</span> <span class="ot">nombre</span><span class="op">=</span><span class="st">"Rosa"</span> <span class="fu">/&gt;</span></span>
-<span id="cb11-2"><a></a><span class="fu">&lt;Saludo</span> <span class="ot">nombre</span><span class="op">=</span><span class="st">"Gabriela"</span> <span class="fu">/&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<h4 id="useparams"><code>useParams</code></h4>
+<p>Para acceder al parámetro utilizamos el hook <code>useParams</code> de <em>React Router</em>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource jsx number-lines code-with-copy"><code class="sourceCode javascriptreact"><span id="cb8-1"><a></a><span class="im">import</span> { useParams } <span class="im">from</span> <span class="st">"react-router-dom"</span><span class="op">;</span></span>
+<span id="cb8-2"><a></a></span>
+<span id="cb8-3"><a></a><span class="kw">function</span> <span class="fu">PokemonDetail</span>() {</span>
+<span id="cb8-4"><a></a></span>
+<span id="cb8-5"><a></a>  <span class="kw">const</span> { id } <span class="op">=</span> <span class="fu">useParams</span>()<span class="op">;</span></span>
+<span id="cb8-6"><a></a></span>
+<span id="cb8-7"><a></a>  <span class="cf">return </span><span class="kw">&lt;p&gt;</span>Pokemon <span class="va">{</span>id<span class="va">}</span><span class="kw">&lt;/p&gt;</span><span class="op">;</span></span>
+<span id="cb8-8"><a></a></span>
+<span id="cb8-9"><a></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Este parámetro puede utilizarse para realizar peticiones a una API.</p>
+</section>
+<section id="context-api" class="slide level2">
+<h2>Context API</h2>
+<p>En aplicaciones grandes aparece un problema frecuente.</p>
+<p>Muchos componentes necesitan acceder a la <strong>misma información</strong>.</p>
+<p>Por ejemplo:</p>
+<ul>
+<li>usuario</li>
+<li>tema visual</li>
+<li>idioma</li>
+<li>configuración</li>
+</ul>
+<p>Si pasamos la información mediante <em>props</em>, los datos deben atravesar muchos componentes.</p>
 </section>
 <section class="slide level2">
 
-<h3 id="eventos-en-react">Eventos en React</h3>
-<p>En React, el manejo de eventos se basa en los eventos del DOM, pero utilizando una sintaxis propia de JSX y siguiendo el estilo de JavaScript.</p>
+<p>Representación conceptual:</p>
+<pre><code>App
+ └ Layout
+    └ Page
+       └ Component</code></pre>
+<p>Si todos necesitan <code>user</code>, debemos pasar la prop continuamente.</p>
+<p>Este problema se conoce como <strong>prop drilling</strong>.</p>
 </section>
 <section class="slide level2">
 
-<h4 id="ejemplo-básico-de-evento">Ejemplo básico de evento</h4>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode numberSource jsx number-lines code-with-copy"><code class="sourceCode javascriptreact"><span id="cb12-1"><a></a><span class="kw">function</span> <span class="fu">BotonSaludo</span>() {</span>
+<h3 id="context">Context</h3>
+<p>React proporciona una solución llamada <strong>Context</strong>.</p>
+<p>Context permite <strong>compartir información entre múltiples componentes</strong> sin pasar props manualmente.</p>
+<p>El proceso tiene tres pasos:</p>
+<ol type="1">
+<li>Crear el contexto</li>
+<li>Proveer el contexto</li>
+<li>Consumir el contexto</li>
+</ol>
+</section>
+<section class="slide level2">
+
+<h4 id="crear-un-contexto">Crear un contexto</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource jsx number-lines code-with-copy"><code class="sourceCode javascriptreact"><span id="cb10-1"><a></a><span class="im">import</span> { createContext } <span class="im">from</span> <span class="st">"react"</span><span class="op">;</span></span>
+<span id="cb10-2"><a></a></span>
+<span id="cb10-3"><a></a><span class="kw">const</span> UserContext <span class="op">=</span> <span class="fu">createContext</span>()<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Esto crea un contenedor que puede almacenar información compartida.</p>
+</section>
+<section class="slide level2">
+
+<h4 id="provider">Provider</h4>
+<p>El <code>Provider</code> permite que los componentes hijos accedan al contexto.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode numberSource jsx number-lines code-with-copy"><code class="sourceCode javascriptreact"><span id="cb11-1"><a></a><span class="fu">&lt;UserContext.Provider</span> <span class="ot">value</span><span class="op">=</span><span class="va">{</span>user<span class="va">}</span><span class="fu">&gt;</span></span>
+<span id="cb11-2"><a></a></span>
+<span id="cb11-3"><a></a>  <span class="fu">&lt;App</span> <span class="fu">/&gt;</span></span>
+<span id="cb11-4"><a></a></span>
+<span id="cb11-5"><a></a><span class="fu">&lt;/UserContext.Provider&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Todos los componentes dentro del <code>Provider</code> pueden acceder al valor.</p>
+</section>
+<section class="slide level2">
+
+<h4 id="consumir-el-contexto">Consumir el contexto</h4>
+<p>Para acceder al contexto utilizamos el hook <code>useContext</code>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode numberSource jsx number-lines code-with-copy"><code class="sourceCode javascriptreact"><span id="cb12-1"><a></a><span class="im">import</span> { useContext } <span class="im">from</span> <span class="st">"react"</span><span class="op">;</span></span>
 <span id="cb12-2"><a></a></span>
-<span id="cb12-3"><a></a>  <span class="kw">function</span> <span class="fu">manejarClick</span>() {</span>
-<span id="cb12-4"><a></a>    <span class="fu">alert</span>(<span class="st">"Hola desde React"</span>)<span class="op">;</span></span>
-<span id="cb12-5"><a></a>  }</span>
-<span id="cb12-6"><a></a></span>
-<span id="cb12-7"><a></a>  <span class="cf">return</span> (</span>
-<span id="cb12-8"><a></a>    <span class="kw">&lt;button</span> <span class="ot">onClick</span><span class="op">=</span><span class="va">{</span>manejarClick<span class="va">}</span><span class="kw">&gt;</span></span>
-<span id="cb12-9"><a></a>      Saludar</span>
-<span id="cb12-10"><a></a>    <span class="kw">&lt;/button&gt;</span></span>
-<span id="cb12-11"><a></a>  )<span class="op">;</span></span>
-<span id="cb12-12"><a></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb12-3"><a></a><span class="kw">const</span> user <span class="op">=</span> <span class="fu">useContext</span>(UserContext)<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>El componente obtiene directamente el valor almacenado en el contexto.</p>
 </section>
 <section class="slide level2">
 
-<h4 id="paso-de-funciones-como-eventos">Paso de funciones como eventos</h4>
-<p>La función asociada al evento <strong>no se ejecuta al renderizar el componente</strong>, sino únicamente cuando ocurre el evento; es decir la pasamos como un ciudadano de primera clase.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode numberSource js number-lines code-with-copy"><code class="sourceCode javascript"><span id="cb13-1"><a></a><span class="op">&lt;</span>button onClick<span class="op">=</span>{manejarClick}<span class="op">&gt;</span>Saludar<span class="op">&lt;/</span>button<span class="op">&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Incorrecto:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode numberSource js number-lines code-with-copy"><code class="sourceCode javascript"><span id="cb14-1"><a></a><span class="op">&lt;</span>button onClick<span class="op">=</span>{<span class="fu">manejarClick</span>()}<span class="op">&gt;</span>Saludar<span class="op">&lt;/</span>button<span class="op">&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</section>
-<section class="slide level2">
-
-<h4 id="eventos-más-habituales-en-react">Eventos más habituales en React</h4>
-<p>React soporta la mayoría de los eventos del DOM, adaptados a la sintaxis JSX. A continuación se listan los <strong>eventos más utilizados</strong>, clasificados por tipo.</p>
-</section>
-<section class="slide level2">
-
-<h5 id="eventos-de-ratón">Eventos de ratón</h5>
-<ul>
-<li><strong><code>onClick</code></strong></li>
-<li><code>onDoubleClick</code></li>
-<li><code>onMouseEnter</code></li>
-<li><code>onMouseLeave</code></li>
-<li><strong><code>onMouseMove</code></strong></li>
-<li><code>onMouseDown</code></li>
-<li><code>onMouseUp</code></li>
-</ul>
-</section>
-<section class="slide level2">
-
-<h5 id="eventos-de-teclado">Eventos de teclado</h5>
-<ul>
-<li><code>onKeyDown</code></li>
-<li><code>onKeyUp</code></li>
-<li><strong><code>onKeyPress</code></strong></li>
-</ul>
-</section>
-<section class="slide level2">
-
-<h5 id="eventos-de-formularios">Eventos de formularios</h5>
-<ul>
-<li><strong><code>onChange</code></strong></li>
-<li><strong><code>onSubmit</code></strong></li>
-<li><code>onFocus</code></li>
-<li><code>onBlur</code></li>
-<li><code>onInput</code></li>
-<li><code>onReset</code></li>
-</ul>
-</section>
-<section class="slide level2">
-
-<h5 id="eventos-de-carga-y-ciclo-del-elemento">Eventos de carga y ciclo del elemento</h5>
-<ul>
-<li><code>onLoad</code></li>
-<li><code>onError</code></li>
-</ul>
-</section>
-<section class="slide level2">
-
-<h5 id="eventos-de-selección-y-portapapeles">Eventos de selección y portapapeles</h5>
-<ul>
-<li><code>onSelect</code></li>
-<li><code>onCopy</code></li>
-<li><code>onCut</code></li>
-<li><code>onPaste</code></li>
-</ul>
-</section>
-<section class="slide level2">
-
-<h5 id="eventos-táctiles-dispositivos-móviles">Eventos táctiles (dispositivos móviles)</h5>
-<ul>
-<li><code>onTouchStart</code></li>
-<li><code>onTouchMove</code></li>
-<li><code>onTouchEnd</code></li>
-<li><code>onTouchCancel</code></li>
-</ul>
-<h3 id="ciclo-de-vida-de-los-componentes-y-renderizado-en-react">Ciclo de vida de los componentes y renderizado en React</h3>
-<p>En React, los componentes <strong>no se renderizan directamente sobre el DOM real</strong>, sino que siguen un proceso intermedio que permite optimizar las actualizaciones de la interfaz.</p>
-<p>La idea clave es que <strong>la interfaz se organiza como un árbol de componentes</strong>, análogo al <strong>árbol del DOM</strong>, pero a un nivel de abstracción superior.</p>
-</section>
-<section class="slide level2">
-
-<h4 id="el-árbol-de-componentes">El árbol de componentes</h4>
-<p>Cuando una aplicación React se ejecuta:</p>
-<ul>
-<li>Cada componente genera otros componentes o elementos JSX.</li>
-<li>React construye un <strong>árbol de componentes</strong>, donde:
-<ul>
-<li>El componente raíz suele ser <code>App</code></li>
-<li>Cada componente hijo ocupa una rama del árbol</li>
-</ul></li>
-</ul>
-<p>Este árbol de componentes <strong>se corresponde conceptualmente</strong> con el <strong>árbol del DOM</strong>, aunque no es el DOM real.</p>
-</section>
-<section class="slide level2">
-
-<h4 id="proceso-de-renderizado">Proceso de renderizado</h4>
-<p>El proceso general es el siguiente:</p>
-<ol type="1">
-<li>React ejecuta un componente (función).</li>
-<li>El componente devuelve JSX.</li>
-<li>El JSX se transforma en una representación interna del árbol.</li>
-<li>React compara este árbol con el anterior.</li>
-<li>Solo se actualizan en el DOM real los nodos que han cambiado.</li>
-</ol>
-<p>De esta forma, React <strong>minimiza el acceso directo al DOM</strong>, que es una operación costosa.</p>
-</section>
-<section class="slide level2">
-
-<h4 id="ciclo-de-vida-visión-simplificada">Ciclo de vida (visión simplificada)</h4>
-<p>Desde un punto de vista conceptual, un componente pasa por tres fases:</p>
-<ol type="1">
-<li><strong>Montaje</strong>
-<ul>
-<li>El componente se crea y se inserta en el DOM.</li>
-</ul></li>
-<li><strong>Actualización</strong>
-<ul>
-<li>El componente se vuelve a renderizar cuando cambian sus datos.</li>
-</ul></li>
-<li><strong>Desmontaje</strong>
-<ul>
-<li>El componente se elimina del DOM.</li>
-</ul></li>
-</ol>
-<p>En componentes funcionales modernos, este ciclo se gestiona de forma implícita mediante el renderizado y, más adelante, mediante <em>hooks</em>.</p>
-</section>
-<section class="slide level2">
-
-<h4 id="relación-con-el-dom">Relación con el DOM</h4>
-<ul>
-<li>En JavaScript puro:
-<ul>
-<li>Se modifica el DOM directamente.</li>
-</ul></li>
-<li>En React:
-<ul>
-<li>Se describe cómo debe ser la interfaz.</li>
-<li>React decide el cuándo y el cómo modificar el DOM.</li>
-</ul></li>
-</ul>
-<p>El desarrollador no recorre ni manipula el árbol del DOM, sino que trabaja sobre el <strong>árbol de componentes</strong>.</p>
-</section>
-<section id="creación-de-una-reactjs-app" class="slide level2">
-<h2>Creación de una ReactJS app</h2>
-<p>El desarrollo de aplicaciones web modernas requiere coordinar múltiples elementos: estructura del proyecto, gestión de dependencias, compilación del código y ejecución en el navegador.</p>
-<p>Un framework de desarrollo proporciona un entorno de trabajo preconfigurado que organiza estos elementos y establece una forma estándar de trabajar.</p>
-</section>
-<section class="slide level2">
-
-<h3 id="para-qué-sirve-un-framework">¿Para qué sirve un framework?</h3>
-<p>Un framework permite al desarrollador:</p>
-<ul>
-<li>Evitar configuraciones manuales complejas</li>
-<li>Seguir una estructura común de proyecto</li>
-<li>Automatizar tareas repetitivas</li>
-<li>Centrarse en la lógica de la aplicación y no en la infraestructura</li>
-</ul>
-<p>En lugar de partir de un proyecto vacío, el framework ofrece una base funcional sobre la que desarrollar.</p>
-</section>
-<section class="slide level2">
-
-<h3 id="framework-y-react">Framework y React</h3>
-<p>React se encarga de definir cómo se construye la interfaz, pero no gestiona por sí mismo:</p>
-<ul>
-<li>La estructura de archivos</li>
-<li>El arranque de la aplicación</li>
-<li>La compilación del código</li>
-<li>El servidor de desarrollo</li>
-</ul>
-<p>Por ello, React se apoya en un framework que orquesta el entorno de ejecución.</p>
-</section>
-<section class="slide level2">
-
-<h3 id="creación-de-la-aplicación">Creación de la aplicación</h3>
-<p>Para crear una nueva aplicación React utilizando un framework, se ejecuta el siguiente comando en la terminal:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb15-1"><a></a><span class="ex">npm</span> create vite@latest</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Este comando genera:</p>
-<ul>
-<li>Una estructura inicial del proyecto</li>
-<li>La configuración necesaria para trabajar con React</li>
-<li>Un entorno listo para el desarrollo</li>
-</ul>
-</section>
-<section class="slide level2">
-
+<h4 id="ejemplo-completo">Ejemplo completo</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode numberSource jsx number-lines code-with-copy"><code class="sourceCode javascriptreact"><span id="cb13-1"><a></a><span class="im">import</span> { createContext<span class="op">,</span> useContext } <span class="im">from</span> <span class="st">"react"</span><span class="op">;</span></span>
+<span id="cb13-2"><a></a></span>
+<span id="cb13-3"><a></a><span class="kw">const</span> UserContext <span class="op">=</span> <span class="fu">createContext</span>()<span class="op">;</span></span>
+<span id="cb13-4"><a></a></span>
+<span id="cb13-5"><a></a><span class="kw">function</span> <span class="fu">App</span>() {</span>
+<span id="cb13-6"><a></a></span>
+<span id="cb13-7"><a></a>  <span class="kw">const</span> user <span class="op">=</span> { <span class="dt">name</span><span class="op">:</span> <span class="st">"Javier"</span> }<span class="op">;</span></span>
+<span id="cb13-8"><a></a></span>
+<span id="cb13-9"><a></a>  <span class="cf">return</span> (</span>
+<span id="cb13-10"><a></a></span>
+<span id="cb13-11"><a></a>    <span class="fu">&lt;UserContext.Provider</span> <span class="ot">value</span><span class="op">=</span><span class="va">{</span>user<span class="va">}</span><span class="fu">&gt;</span></span>
+<span id="cb13-12"><a></a></span>
+<span id="cb13-13"><a></a>      <span class="fu">&lt;Profile</span> <span class="fu">/&gt;</span></span>
+<span id="cb13-14"><a></a></span>
+<span id="cb13-15"><a></a>    <span class="fu">&lt;/UserContext.Provider&gt;</span></span>
+<span id="cb13-16"><a></a></span>
+<span id="cb13-17"><a></a>  )<span class="op">;</span></span>
+<span id="cb13-18"><a></a>}</span>
+<span id="cb13-19"><a></a></span>
+<span id="cb13-20"><a></a><span class="kw">function</span> <span class="fu">Profile</span>() {</span>
+<span id="cb13-21"><a></a></span>
+<span id="cb13-22"><a></a>  <span class="kw">const</span> user <span class="op">=</span> <span class="fu">useContext</span>(UserContext)<span class="op">;</span></span>
+<span id="cb13-23"><a></a></span>
+<span id="cb13-24"><a></a>  <span class="cf">return </span><span class="kw">&lt;h1&gt;</span><span class="va">{</span>user<span class="op">.</span><span class="at">name</span><span class="va">}</span><span class="kw">&lt;/h1&gt;</span><span class="op">;</span></span>
+<span id="cb13-25"><a></a></span>
+<span id="cb13-26"><a></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 
 
 </section>
